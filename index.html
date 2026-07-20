@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUNTER ACADEMY — Vente IT B2B</title>
+<!-- v1.0 — Corentin · ADV Compufirst by Xefi · source : hunter_academy_contenu.md (17/07/2026) -->
+<meta name="theme-color" content="#14100d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ACADEMY">
+<!-- Écran d'accueil iPhone : apple-touch-icon = PNG carré opaque. Icônes servies par GitHub Pages. -->
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#14100d;
+  --glass:rgba(255,255,255,.065); --glass2:rgba(255,255,255,.035); --glass3:rgba(255,255,255,.10);
+  --line:rgba(255,255,255,.12); --edge:rgba(255,255,255,.16); --edge2:rgba(255,255,255,.28);
+  --txt:#f5f2ec; --mut:rgba(245,242,236,.60); --dim:rgba(245,242,236,.40);
+  --acc:#f08a4b; --acc2:#e06a33; --ok:#4ed8c8; --warn:#f5c86e; --bad:#ff6b6b;
+  --vente:#FF7A18; --data:#38BDF8; --infra:#A78BFA; --energie:#F5D547;
+  --r-lg:26px; --r-md:18px; --r-sm:12px;
+  --blur:blur(22px) saturate(150%);
+  --fhead:'Inter',-apple-system,'SF Pro Display','Segoe UI',sans-serif;
+  --fbody:'Inter',-apple-system,'SF Pro Text','Segoe UI',system-ui,sans-serif;
+  --shadow:0 18px 44px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:rgba(255,255,255,.22) transparent}
+body{margin:0;font-family:var(--fbody);font-size:15px;color:var(--txt);min-height:100vh;overflow-x:hidden;
+  background:var(--bg);
+  background-image:
+    radial-gradient(900px 700px at 12% 96%, rgba(232,140,64,.30), transparent 62%),
+    radial-gradient(700px 560px at 4% 12%,  rgba(74,104,62,.30),  transparent 64%),
+    radial-gradient(760px 640px at 96% 22%, rgba(70,96,128,.30),  transparent 64%),
+    radial-gradient(560px 460px at 78% 92%, rgba(120,90,180,.16), transparent 64%),
+    radial-gradient(1400px 900px at 50% 40%, rgba(46,36,28,.9),   #100c09);
+  background-attachment:fixed}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(340px 260px at 15% 92%, rgba(255,178,92,.16), transparent 70%),
+    radial-gradient(1200px 800px at 50% 0%, rgba(255,255,255,.03), transparent 60%)}
+main,header{position:relative;z-index:2}
+a{color:var(--acc)}
+h1,h2,h3{margin:0 0 .4em}
+::selection{background:rgba(240,138,75,.35)}
+
+/* ====== HEADER ====== */
+header{padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  background:linear-gradient(180deg,rgba(30,24,19,.72),rgba(24,19,15,.55));
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border-bottom:1px solid rgba(255,255,255,.10);position:sticky;top:0;z-index:30;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .gem{width:38px;height:38px;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800;
+  border-radius:12px;background:linear-gradient(160deg,#f49c5e,#e06a33);
+  box-shadow:0 8px 18px rgba(224,106,51,.40), inset 0 1px 0 rgba(255,255,255,.35)}
+.brand .bt{font-family:var(--fhead);font-weight:700;letter-spacing:.5px;font-size:17px;color:var(--txt)}
+.brand small{display:block;font-size:10px;letter-spacing:2.5px;color:var(--dim);font-weight:600;text-transform:uppercase}
+.online{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:5px;animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;padding:5px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+nav button{font-family:var(--fbody);background:transparent;border:none;color:var(--mut);padding:8px 15px;cursor:pointer;
+  font-size:13px;font-weight:600;letter-spacing:.3px;border-radius:999px;transition:.18s;position:relative}
+nav button:hover{color:var(--txt);background:rgba(255,255,255,.08)}
+nav button.active{color:#fff;background:linear-gradient(160deg,#f49c5e,#e06a33);
+  box-shadow:0 6px 16px rgba(224,106,51,.38), inset 0 1px 0 rgba(255,255,255,.30)}
+nav button .nb{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;margin-left:6px;border-radius:999px;
+  background:var(--bad);color:#fff;font-size:9.5px;font-weight:800;vertical-align:1px}
+
+main{padding:26px 20px 90px;max-width:1180px;margin:0 auto}
+.screen{display:none;animation:screenin .32s ease}
+.screen.active{display:block}
+@keyframes screenin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.muted{color:var(--mut)}.dim{color:var(--dim)}
+.sp{margin-top:16px}
+
+/* ====== PANEL ====== */
+.panel{position:relative;border-radius:var(--r-lg);padding:22px;
+  background:linear-gradient(165deg,var(--glass3),var(--glass2));
+  border:1px solid var(--line);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  box-shadow:var(--shadow)}
+.panel h3{font-family:var(--fhead);font-size:16px;font-weight:700;letter-spacing:.2px;color:var(--txt);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h3 .hx{margin-left:auto;font-size:12px;font-weight:600;color:var(--dim)}
+
+/* ====== BUTTONS / INPUTS ====== */
+.btn{font-family:var(--fbody);background:linear-gradient(160deg,#f49c5e,#e06a33);
+  border:none;color:#fff;padding:11px 20px;cursor:pointer;font-weight:600;letter-spacing:.3px;
+  font-size:13.5px;border-radius:999px;transition:.18s;
+  box-shadow:0 8px 20px rgba(224,106,51,.35), inset 0 1px 0 rgba(255,255,255,.30)}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--mut);box-shadow:none;
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur)}
+.btn.ghost:hover{color:var(--txt);border-color:var(--edge2)}
+.btn.sm{padding:7px 13px;font-size:12px}
+.btn.danger{background:linear-gradient(160deg,#ff8a7a,#e05545);box-shadow:0 8px 20px rgba(224,85,69,.30), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.go{background:linear-gradient(160deg,#5fe0cf,#2fb8a6);color:#08231f;box-shadow:0 8px 20px rgba(47,184,166,.30), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.warn{background:linear-gradient(160deg,#f7d98a,#e0b04e);color:#2b2110;box-shadow:0 8px 20px rgba(224,176,78,.28), inset 0 1px 0 rgba(255,255,255,.30)}
+input,select,textarea{font-family:var(--fbody);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:var(--txt);padding:9px 12px;font-size:14px;border-radius:var(--r-sm)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(240,138,75,.7);box-shadow:0 0 0 3px rgba(240,138,75,.18)}
+select option{background:#221a14}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--dim);font-weight:700}
+label.f input,label.f select{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--txt)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+th{font-family:var(--fbody);color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+.tw{overflow-x:auto}
+
+/* ====== HERO ====== */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;overflow:hidden}
+.lvlwrap{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.lvlwrap::before{content:'';position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from -90deg,#f49c5e,#e06a33 var(--p,0%),rgba(255,255,255,.10) var(--p,0%));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.lvlwrap::after{content:'';position:absolute;inset:10px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.lvlbadge{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;z-index:1;
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 14px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.22)}
+.lvlbadge .lab{font-size:9.5px;letter-spacing:3px;color:var(--dim);font-weight:700}
+.lvlbadge .num{font-family:var(--fhead);font-size:46px;font-weight:800;line-height:1.05}
+.player-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.player-name{font-family:var(--fhead);font-size:25px;font-weight:800;letter-spacing:.3px}
+.rankchip{font-family:var(--fhead);font-weight:800;letter-spacing:1px;padding:4px 15px;border:1px solid rgba(240,138,75,.55);
+  font-size:14px;display:inline-block;border-radius:999px;color:#ffbd8f;background:rgba(240,138,75,.14)}
+.title-chip{font-size:12px;letter-spacing:.6px;color:var(--mut);border:1px solid rgba(255,255,255,.16);padding:4px 13px;
+  font-weight:600;background:rgba(255,255,255,.06);border-radius:999px}
+.xpbar{height:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);overflow:hidden;position:relative;border-radius:999px;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.30);margin-top:12px}
+.xpbar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f7ae72,#e06a33);position:relative;
+  transition:width .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px rgba(240,138,75,.55), inset 0 1px 0 rgba(255,255,255,.35)}
+.xpbar>i::after{content:'';position:absolute;top:0;bottom:0;width:70px;border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.40),transparent);animation:sheen 2.6s linear infinite}
+@keyframes sheen{from{left:-80px}to{left:100%}}
+.herostats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px}
+.hs{display:flex;flex-direction:column;gap:1px}
+.hs b{font-family:var(--fhead);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.hs span{font-size:10px;letter-spacing:1.6px;color:var(--dim);font-weight:700;text-transform:uppercase}
+
+/* ====== DOMAINES ====== */
+.zonelist{flex:1;min-width:300px;display:grid;gap:9px}
+.zrow{display:grid;grid-template-columns:150px 1fr 96px;gap:12px;align-items:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:var(--r-md);padding:10px 14px;transition:.2s;
+  cursor:pointer}
+.zrow:hover{border-color:var(--edge2);background:rgba(255,255,255,.075)}
+.zrow .zl{font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.zrow .zd{width:9px;height:9px;border-radius:50%;flex-shrink:0;box-shadow:0 0 8px currentColor}
+.zbar{height:9px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.28)}
+.zbar>i{display:block;height:100%;border-radius:999px;transition:width .6s ease}
+.zrow .zp{font-size:12px;color:var(--dim);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.pill{display:inline-block;padding:3px 11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  font-size:12px;font-weight:500;margin:2px;border-radius:999px}
+.tag{font-family:var(--fbody);font-size:10px;padding:3px 10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  display:inline-block;border-radius:999px;white-space:nowrap}
+.tag.methode{background:rgba(240,138,75,.14);color:#ffb185;border:1px solid rgba(240,138,75,.42)}
+.tag.notion{background:rgba(143,184,255,.13);color:#aecbff;border:1px solid rgba(143,184,255,.42)}
+.tag.reflexe{background:rgba(78,216,200,.14);color:var(--ok);border:1px solid rgba(78,216,200,.40)}
+.tag.calcul{background:rgba(167,139,250,.14);color:#c6b1ff;border:1px solid rgba(167,139,250,.42)}
+.tag.piege{background:rgba(255,107,107,.13);color:#ff9f9f;border:1px solid rgba(255,107,107,.40)}
+.tag.n1{background:rgba(255,255,255,.05);color:var(--dim);border:1px solid rgba(255,255,255,.14)}
+.tag.n2{background:rgba(245,200,110,.10);color:var(--warn);border:1px solid rgba(245,200,110,.32)}
+.tag.n3{background:rgba(255,122,24,.14);color:#ffb185;border:1px solid rgba(255,122,24,.45)}
+
+/* ====== ETIQUETAGE FIABILITE ====== */
+.lab{font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;
+  white-space:nowrap;cursor:help}
+.lab::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor}
+.lab.g{color:#5fe0a8;background:rgba(95,224,168,.10);border:1px solid rgba(95,224,168,.32)}
+.lab.y{color:var(--warn);background:rgba(245,200,110,.10);border:1px solid rgba(245,200,110,.32)}
+.lab.o{color:#ffb185;background:rgba(255,122,24,.10);border:1px solid rgba(255,122,24,.35)}
+.lab.r{color:#ff9f9f;background:rgba(255,107,107,.10);border:1px solid rgba(255,107,107,.35)}
+
+/* ====== BANDEAU RESERVE ====== */
+.banner{display:flex;align-items:center;gap:13px;border-radius:var(--r-md);padding:12px 16px;margin-bottom:18px;
+  background:linear-gradient(100deg,rgba(245,200,110,.10),rgba(245,200,110,.03));
+  border:1px solid rgba(245,200,110,.28);font-size:13px;color:var(--warn)}
+.banner .bi{font-size:17px;flex-shrink:0}
+.banner b{color:#ffe0a0}
+.banner .bx{margin-left:auto}
+.note{font-size:13px;color:var(--warn);background:rgba(245,200,110,.08);border:1px solid rgba(245,200,110,.28);
+  padding:13px 15px;border-radius:var(--r-md);line-height:1.55}
+.note.dark{color:var(--mut);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
+.note.dark b{color:var(--txt)}
+
+/* ====== MODULES ====== */
+.modhead{font-family:var(--fhead);font-size:16px;font-weight:700;margin:30px 0 4px;display:flex;align-items:center;gap:12px}
+.modhead .mtag{font-size:11px;letter-spacing:1.5px;color:var(--dim);font-weight:600;text-transform:uppercase}
+.modhead::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.20),transparent)}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.modcard{position:relative;border-radius:var(--r-md);overflow:hidden;cursor:pointer;
+  background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.11);
+  padding:16px 18px 16px 21px;transition:.2s;display:flex;flex-direction:column;gap:9px;
+  box-shadow:0 10px 26px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.10)}
+.modcard:hover{border-color:var(--edge2);transform:translateY(-2px)}
+.modcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#f08a4b);opacity:.9}
+.modcard.done{border-color:rgba(78,216,200,.42)}
+.modcard.done::after{content:'MAÎTRISÉ';position:absolute;top:12px;right:-30px;transform:rotate(38deg);font-size:8.5px;
+  letter-spacing:2px;font-weight:800;color:#0c2622;background:var(--ok);padding:3px 34px;box-shadow:0 4px 12px rgba(78,216,200,.40)}
+.mc-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mc-n{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--dim)}
+.mc-t{font-weight:700;font-size:16.5px;line-height:1.25;font-family:var(--fhead)}
+.mc-o{font-size:13px;color:var(--mut);line-height:1.45}
+.mc-f{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:4px}
+.mc-bar{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.mc-bar>i{display:block;height:100%;border-radius:999px;background:var(--c);transition:width .5s ease}
+.mc-p{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;font-weight:700}
+
+/* ====== CARTE (recto/verso) ====== */
+.cardlist{display:grid;gap:11px}
+.ccard{border-radius:var(--r-md);border:1px solid rgba(255,255,255,.11);overflow:hidden;transition:.2s;
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.025));position:relative}
+.ccard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,#f08a4b);opacity:.85}
+.ccard:hover{border-color:var(--edge2)}
+.ccard.ok{border-color:rgba(78,216,200,.35)}
+.ccard.ok::before{background:var(--ok)}
+.cc-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 16px 13px 19px;cursor:pointer}
+.cc-id{font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--dim);min-width:34px}
+.cc-t{font-weight:700;font-size:14.5px;flex:1;min-width:140px}
+.cc-x{font-size:11px;color:var(--ok);font-weight:800;font-variant-numeric:tabular-nums}
+.cc-box{font-size:9.5px;font-weight:800;letter-spacing:1px;color:var(--dim);border:1px solid rgba(255,255,255,.14);
+  padding:2px 8px;border-radius:999px}
+.cc-box.b3{color:var(--ok);border-color:rgba(78,216,200,.42)}
+.cc-b{display:none;padding:0 16px 15px 19px;font-size:14px;line-height:1.6}
+.ccard.open .cc-b{display:block}
+.cc-q{color:var(--mut);font-style:italic;border-left:2px solid rgba(255,255,255,.16);padding-left:11px;margin-bottom:11px}
+.cc-a{color:var(--txt)}
+.cc-a b{color:#ffc79e}
+.cc-a code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:13px}
+.cc-src{margin-top:10px;font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ====== DRILL ====== */
+.drill{max-width:720px;margin:0 auto}
+.dcard{border-radius:var(--r-lg);padding:34px 30px;min-height:270px;display:flex;flex-direction:column;gap:16px;
+  background:linear-gradient(165deg,var(--glass3),var(--glass2));border:1px solid var(--line);
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.dcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#f08a4b)}
+.d-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.d-mod{font-size:10.5px;letter-spacing:1.6px;color:var(--dim);font-weight:700;text-transform:uppercase}
+.d-q{font-family:var(--fhead);font-size:23px;font-weight:700;line-height:1.35}
+.d-a{font-size:15.5px;line-height:1.65;color:var(--txt);border-top:1px solid rgba(255,255,255,.12);padding-top:16px;
+  animation:screenin .3s ease}
+.d-a b{color:#ffc79e}
+.d-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.d-prog{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:12px;color:var(--dim)}
+.d-prog .pb{flex:1;height:6px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}
+.d-prog .pb>i{display:block;height:100%;background:linear-gradient(90deg,#f7ae72,#e06a33);border-radius:999px;transition:width .4s}
+.empty{text-align:center;padding:50px 20px;color:var(--mut)}
+.empty .eb{font-size:44px;margin-bottom:12px;opacity:.5}
+
+/* ====== CHECKLIST ====== */
+.cl{display:grid;gap:8px}
+.cli{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;border-radius:var(--r-sm);cursor:pointer;transition:.16s;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);font-size:14px;line-height:1.5}
+.cli:hover{border-color:var(--edge2);background:rgba(255,255,255,.065)}
+.cli .bx{width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(255,255,255,.28);flex-shrink:0;margin-top:1px;
+  display:grid;place-items:center;font-size:11px;color:transparent;transition:.16s;font-weight:800}
+.cli.on{border-color:rgba(78,216,200,.38);background:rgba(78,216,200,.07)}
+.cli.on .bx{background:var(--ok);border-color:var(--ok);color:#08231f}
+.cli.on .cltxt{color:var(--mut)}
+.cli b{color:#ffc79e}
+.cli i{color:var(--dim);font-size:13px}
+
+/* ====== PHRASES / TERRAIN ====== */
+.phrase{border-radius:var(--r-md);padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  display:flex;gap:14px;align-items:flex-start;transition:.2s}
+.phrase:hover{border-color:var(--edge2)}
+.phrase .pn{font-family:var(--fhead);width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  font-weight:800;font-size:14px;background:linear-gradient(160deg,#f49c5e,#e06a33);color:#fff;
+  box-shadow:0 6px 14px rgba(224,106,51,.35), inset 0 1px 0 rgba(255,255,255,.3)}
+.phrase .pt{font-size:15px;line-height:1.55;font-style:italic}
+.phrase .pt b{color:#ffc79e;font-style:normal}
+.chain td:first-child{font-weight:700;color:var(--txt)}
+.chain .no{color:#ff9f9f}
+.chain .yes{color:var(--ok)}
+
+/* ====== OUTILS ====== */
+.calc{display:grid;gap:14px}
+.calcrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.calcrow label.f{flex:1;min-width:130px}
+.out{border-radius:var(--r-md);padding:16px 18px;background:linear-gradient(100deg,rgba(78,216,200,.09),rgba(78,216,200,.02));
+  border:1px solid rgba(78,216,200,.26);font-size:14px;line-height:1.7}
+.out .big{font-family:var(--fhead);font-size:28px;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums;line-height:1.2}
+.out b{color:#9df0e4}
+.out.warn{background:linear-gradient(100deg,rgba(245,200,110,.09),rgba(245,200,110,.02));border-color:rgba(245,200,110,.28)}
+.out.warn .big{color:var(--warn)}
+.out.bad{background:linear-gradient(100deg,rgba(255,107,107,.09),rgba(255,107,107,.02));border-color:rgba(255,107,107,.28)}
+.out.bad .big{color:var(--bad)}
+.kv{display:flex;gap:8px;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-size:13.5px}
+.kv:last-child{border:none}
+.kv span{color:var(--mut)}
+.kv b{font-variant-numeric:tabular-nums}
+
+/* ====== RANKS ====== */
+.ranks{display:flex;flex-direction:column;gap:10px}
+.rankcard{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);
+  border-radius:var(--r-md);padding:13px 17px;position:relative;overflow:hidden;transition:.2s}
+.rankcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.rankcard.cur{border-color:var(--c);background:rgba(255,255,255,.08)}
+.rbadge{font-family:var(--fhead);width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;
+  font-size:19px;font-weight:800;color:rgba(0,0,0,.75);box-shadow:0 8px 18px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.35);
+  flex-shrink:0;border:2px solid rgba(255,255,255,.28)}
+.rankcard.s .rbadge{animation:rglow 2s ease-in-out infinite}
+@keyframes rglow{0%,100%{box-shadow:0 0 14px #FFD700}50%{box-shadow:0 0 30px #FFD700,0 0 50px rgba(255,215,0,.35)}}
+.rinfo{flex:1}
+.rlabel2{font-family:var(--fhead);font-size:15px;font-weight:700;color:var(--c);letter-spacing:.5px}
+.rdesc2{font-size:12.5px;color:var(--mut);margin-top:2px}
+.rcur{font-size:9.5px;font-weight:800;letter-spacing:1.5px;color:var(--c);border:1px solid var(--c);padding:4px 12px;border-radius:999px}
+
+/* ====== BARCHART ====== */
+.barchart{display:flex;align-items:flex-end;gap:7px;height:150px;padding:10px 0 24px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 30px)}
+.barchart .b{flex:1;min-width:8px;background:linear-gradient(180deg,#f7ae72,#e06a33);position:relative;transition:.2s;
+  border-radius:8px 8px 3px 3px;box-shadow:0 4px 12px rgba(224,106,51,.28), inset 0 1px 0 rgba(255,255,255,.30)}
+.barchart .b.z{background:rgba(255,255,255,.07);box-shadow:none}
+.barchart .b:hover{filter:brightness(1.15)}
+.barchart .b span{position:absolute;bottom:-19px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--dim);white-space:nowrap}
+.barchart .b em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9.5px;color:var(--mut);font-style:normal;
+  font-weight:700;white-space:nowrap}
+
+/* ====== TOAST ====== */
+.toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-16px);border-radius:var(--r-md);
+  background:linear-gradient(165deg,rgba(60,48,38,.88),rgba(38,30,24,.88));
+  backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+  border:1px solid rgba(255,255,255,.16);color:#fff;min-width:300px;max-width:90vw;z-index:100;opacity:0;pointer-events:none;transition:.3s;
+  box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .th{font-size:10px;letter-spacing:2px;font-weight:800;color:var(--acc);padding:9px 16px 6px;
+  border-bottom:1px solid rgba(255,255,255,.10);display:flex;align-items:center;gap:8px}
+.toast .th::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.toast .tb{padding:10px 16px 13px;font-size:14.5px;font-weight:500}
+
+/* ====== RANK UP ====== */
+.lvlup{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(12,9,7,.72);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden}
+.lvlup.show{display:grid}
+.lvlup .rays{position:absolute;width:900px;height:900px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 10deg,rgba(240,138,75,.08) 10deg 14deg,transparent 14deg 30deg,rgba(245,200,110,.07) 30deg 34deg,transparent 34deg 60deg);
+  animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lvlup .box{position:relative;text-align:center;padding:44px 56px;border-radius:var(--r-lg);
+  background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.20);box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22);
+  animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.lvlup .k{font-size:11px;letter-spacing:5px;color:var(--acc);font-weight:800;margin-bottom:10px}
+.lvlup .v{font-family:var(--fhead);font-size:76px;font-weight:800;line-height:1;
+  background:linear-gradient(160deg,#ffd9b0,#e06a33);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvlup .d{color:var(--mut);margin-top:12px;font-size:14px}
+
+/* ====== SUB NAV ====== */
+.subnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.fbtn{font-family:var(--fbody);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:var(--mut);
+  padding:7px 14px;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.3px;border-radius:999px;transition:.18s}
+.fbtn:hover{color:var(--txt);border-color:var(--edge2)}
+.fbtn.on{color:#fff;border-color:transparent;background:linear-gradient(160deg,#f49c5e,#e06a33);
+  box-shadow:0 5px 14px rgba(224,106,51,.34), inset 0 1px 0 rgba(255,255,255,.26)}
+.fbtn.on[data-d=vente]{background:linear-gradient(160deg,#ff9c4d,#e06a12)}
+.fbtn.on[data-d=data]{background:linear-gradient(160deg,#6fd0fb,#1e90c8);color:#04222f}
+.fbtn.on[data-d=infra]{background:linear-gradient(160deg,#c0abff,#8265e0)}
+.fbtn.on[data-d=energie]{background:linear-gradient(160deg,#ffe98a,#d9b62e);color:#2b2110}
+.fbtn.on[data-d=soft]{background:linear-gradient(160deg,#fda4bd,#e84f78);color:#3a0f1c}
+.fbtn.on[data-d=metier]{background:linear-gradient(160deg,#6ee7b7,#1fae7a);color:#042b1e}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .zrow{grid-template-columns:1fr;gap:6px}
+  .zrow .zp{text-align:left}
+  nav{width:100%;margin-left:0;justify-content:center}
+  main{padding:18px 12px 80px}
+  .panel{padding:17px}
+  .d-q{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="gem"><span>HA</span></div>
+    <div>
+      <div class="bt">HUNTER ACADEMY</div>
+      <small><span class="online"></span>Vente IT B2B · Compufirst</small>
+    </div>
+  </div>
+  <nav id="nav">
+    <button data-s="dash" class="active">Dashboard</button>
+    <button data-s="mods">Modules</button>
+    <button data-s="drill">Drill<span class="nb" id="nbdue" style="display:none">0</span></button>
+    <button data-s="terrain">Terrain</button>
+    <button data-s="outils">Outils</button>
+    <button data-s="rap">Rapports</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- =============== DASHBOARD =============== -->
+<section class="screen active" id="s-dash">
+  <div class="banner">
+    <div class="bi">⚠</div>
+    <div>Ce dashboard contient des <b>réserves permanentes</b> : configs exactes, conditions distributeurs, tables d'autonomie.
+      Rien de tout ça ne s'affirme à un client sans vérification à la source.</div>
+    <button class="btn ghost sm bx" onclick="go('terrain');setTimeout(()=>document.getElementById('reserves').scrollIntoView({behavior:'smooth'}),120)">Voir</button>
+  </div>
+
+  <div class="panel hero">
+    <div class="lvlwrap" id="lvlwrap">
+      <div class="lvlbadge">
+        <div>
+          <div class="lab">RANG</div>
+          <div class="num" id="rankNum">D</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <div class="player-row">
+        <div class="player-name">Corentin</div>
+        <span class="rankchip" id="rankChip">RANG D</span>
+        <span class="title-chip" id="titleChip">Apprenti</span>
+      </div>
+      <div class="muted" style="font-size:13.5px">ADV Compufirst by Xefi — objectif : la crédibilité technique qui fait acheter.</div>
+      <div class="xpbar"><i id="xpFill" style="width:0%"></i></div>
+      <div class="dim" style="font-size:11.5px;margin-top:6px" id="xpTxt">0 / 200 XP</div>
+      <div class="herostats">
+        <div class="hs"><b id="stXp">0</b><span>XP total</span></div>
+        <div class="hs"><b id="stAcq">0</b><span>Cartes acquises</span></div>
+        <div class="hs"><b id="stDue">0</b><span>À réviser</span></div>
+        <div class="hs"><b id="stStreak">0</b><span>Jours de suite</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row sp">
+    <div class="panel" style="flex:2;min-width:330px">
+      <h3>Progression par domaine <span class="hx" id="globPct">0 %</span></h3>
+      <div class="zonelist" id="domList"></div>
+    </div>
+    <div class="panel" style="flex:1;min-width:270px">
+      <h3>Prochaine action</h3>
+      <div id="nextAction"></div>
+    </div>
+  </div>
+
+  <div class="row sp">
+    <div class="panel" style="flex:1;min-width:300px">
+      <h3>Les rangs</h3>
+      <div class="ranks" id="rankList"></div>
+    </div>
+    <div class="panel" style="flex:1;min-width:300px">
+      <h3>XP des 14 derniers jours</h3>
+      <div class="barchart" id="chart14"></div>
+      <div class="dim" style="font-size:11.5px;margin-top:6px">Une carte n'accorde son XP qu'une fois — à l'acquisition (boîte 3).</div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== MODULES =============== -->
+<section class="screen" id="s-mods">
+  <div class="subnav" id="domFilter"></div>
+  <div id="modWrap"></div>
+</section>
+
+<!-- =============== DRILL =============== -->
+<section class="screen" id="s-drill">
+  <div class="drill">
+    <div class="panel" style="margin-bottom:18px">
+      <h3>Drill — révision espacée</h3>
+      <div class="muted" style="font-size:13.5px;line-height:1.6">
+        Boîtes de Leitner : une carte réussie remonte d'une boîte et revient plus tard (1 j → 2 j → 4 j → 8 j → 16 j).
+        Ratée, elle retombe à zéro. L'XP tombe à la <b style="color:#ffc79e">boîte 3</b> — quand tu la sors sans réfléchir.
+      </div>
+      <div class="subnav" style="margin:14px 0 0" id="drillFilter"></div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn" onclick="startDrill('due')">Réviser ce qui est dû (<span id="dDue">0</span>)</button>
+        <button class="btn ghost" onclick="startDrill('new')">Cartes neuves (<span id="dNew">0</span>)</button>
+        <button class="btn ghost" onclick="startDrill('all')">Tout mélanger</button>
+      </div>
+    </div>
+    <div id="drillZone"></div>
+  </div>
+</section>
+
+<!-- =============== TERRAIN =============== -->
+<section class="screen" id="s-terrain">
+  <div class="panel">
+    <h3>Le fil rouge — la chaîne de protection serveur</h3>
+    <div class="muted" style="font-size:13.5px;margin-bottom:14px">Chaque brique répond à une panne différente. C'est ce tableau qui te fait vendre la ligne suivante sans la forcer.</div>
+    <div class="tw"><table class="chain">
+      <thead><tr><th>Brique</th><th class="yes">Protège de</th><th class="no">Ne protège pas de</th></tr></thead>
+      <tbody>
+        <tr><td>RAID</td><td>la panne d'un disque</td><td>ransomware, effacement, incendie, vol</td></tr>
+        <tr><td>Sauvegarde 3-2-1</td><td>ransomware, erreur humaine, sinistre du site</td><td>l'indisponibilité longue si le RTO n'est pas travaillé</td></tr>
+        <tr><td>Virtualisation</td><td>la lenteur de remise en service (VM = fichier redémarrable ailleurs)</td><td>la perte de données (snapshot ≠ sauvegarde)</td></tr>
+        <tr><td>Onduleur</td><td>la coupure / l'anomalie électrique</td><td>tout le reste</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="row sp">
+    <div class="panel" style="flex:1;min-width:330px">
+      <h3>Les 4 phrases qui font la crédibilité <span class="hx" id="phraseScore"></span></h3>
+      <div class="muted" style="font-size:13px;margin-bottom:13px">À réciter jusqu'à ce qu'elles sortent seules. Coche quand tu l'as placée en clientèle.</div>
+      <div class="cl" id="phraseList"></div>
+    </div>
+    <div class="panel" style="flex:1;min-width:300px">
+      <h3>Les 3 questions qui ouvrent le plus de chiffre</h3>
+      <div class="cl" id="q3List" style="margin-bottom:14px"></div>
+      <div class="note dark">Ces trois-là ne se préparent pas : elles se déclenchent. Si tu les poses dans 100 % de tes devis serveur, switch et disques, le reste suit.</div>
+    </div>
+  </div>
+
+  <div class="panel sp">
+    <h3>Checklists & séquences de découverte</h3>
+    <div class="subnav" id="clFilter"></div>
+    <div id="clWrap"></div>
+  </div>
+
+  <div class="panel sp" id="reserves">
+    <h3>Réserves permanentes — ne jamais affirmer sans vérifier</h3>
+    <div class="cl" id="resList"></div>
+    <h3 style="margin-top:22px">Étiquetage de nature</h3>
+    <div class="cardlist">
+      <div class="note dark"><span class="lab g">Sourcé</span> &nbsp;normes IEEE / IETF, documentation Microsoft, Intel, HPE, Eaton, fiches constructeur. <b>Tu peux l'affirmer.</b></div>
+      <div class="note dark"><span class="lab y">Consensus de praticien</span> &nbsp;RAID 5 sur gros disques, sauvegarde non testée, adoption Proxmox, cross-sell moins cher que la conquête, 3-2-1-1-0. <b>À présenter comme « ce qu'on observe sur le terrain ».</b></div>
+      <div class="note dark"><span class="lab o">Analyse raisonnée</span> &nbsp;le classement des 4 leviers, l'ordre de rentabilité des actions. <b>C'est un raisonnement, pas une étude.</b></div>
+      <div class="note dark"><span class="lab r">Revendiqué, non vérifiable</span> &nbsp;les ~35 000 entretiens de Rackham, la corrélation négative du closing agressif. <b>Attribuer à l'auteur, jamais présenter comme un fait.</b></div>
+    </div>
+  </div>
+
+  <div class="panel sp">
+    <h3>Branches à construire</h3>
+    <div class="muted" style="font-size:13.5px;line-height:1.8">
+      <b style="color:#ffc79e">Décodage EPYC</b> — logique de nommage AMD (ex. « EPYC 9354 »), différente d'Intel → complèterait le module 09.<br>
+      <b style="color:#ffc79e">WiFi en profondeur</b> — bandes 2,4/5/6 GHz, canaux, couverture vs densité, roaming, SSID liés aux VLAN → modules 03 et 08.<br>
+      <b style="color:#ffc79e">Dimensionnement appliqué</b> — une config réelle de bout en bout (ML110 + switch + box), du relevé de charge au modèle → module 12.
+    </div>
+  </div>
+</section>
+
+<!-- =============== OUTILS =============== -->
+<section class="screen" id="s-outils">
+  <div class="row">
+    <div class="panel" style="flex:1;min-width:340px">
+      <h3>Calculateur RAID <span class="tag calcul">calcul</span></h3>
+      <div class="calc">
+        <div class="calcrow">
+          <label class="f">Niveau
+            <select id="rdLvl" onchange="calcRaid()">
+              <option value="0">RAID 0 — striping</option>
+              <option value="1">RAID 1 — miroir</option>
+              <option value="5" selected>RAID 5 — parité</option>
+              <option value="6">RAID 6 — double parité</option>
+              <option value="10">RAID 10 — miroir + striping</option>
+            </select>
+          </label>
+          <label class="f">Nb de disques<input type="number" id="rdN" value="4" min="1" oninput="calcRaid()"></label>
+          <label class="f">Taille unitaire (To)<input type="number" id="rdS" value="4" min="0.1" step="0.1" oninput="calcRaid()"></label>
+        </div>
+        <div id="rdOut"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="flex:1;min-width:340px">
+      <h3>Décodeur de référence <span class="tag notion">notion</span></h3>
+      <div class="calc">
+        <label class="f">Référence
+          <input type="text" id="dcIn" placeholder="ex. DL385 Gen11 · ML110 · Xeon Silver 4510 · EPYC 9354P" oninput="decode()">
+        </label>
+        <div id="dcOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row sp">
+    <div class="panel" style="flex:1;min-width:340px">
+      <h3>Coût caché de la remise <span class="tag calcul">calcul</span></h3>
+      <div class="muted" style="font-size:13px;margin-bottom:12px">La leçon d'Aguilar en chiffres : une remise sort <b>entièrement de ta marge</b>. Regarde ce qu'un « petit geste » détruit vraiment.</div>
+      <div class="calc">
+        <div class="calcrow">
+          <label class="f">Prix d'achat (€)<input type="number" id="mgA" value="80" min="0" step="1" oninput="calcMarge()"></label>
+          <label class="f">Prix de vente (€)<input type="number" id="mgV" value="100" min="0" step="1" oninput="calcMarge()"></label>
+          <label class="f">Remise accordée (%)<input type="number" id="mgR" value="10" min="0" max="100" step="1" oninput="calcMarge()"></label>
+        </div>
+        <div id="mgOut"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="flex:1;min-width:340px">
+      <h3>Devis anti-oubli <span class="tag reflexe">réflexe</span></h3>
+      <div class="muted" style="font-size:13px;margin-bottom:12px">Choisis la ligne de base : voici les compléments à ne pas oublier, la question qui les ouvre, et les familles voisines. Coche au fur et à mesure.</div>
+      <label class="f" style="margin-bottom:12px">Produit de base
+        <select id="dvSel" onchange="buildDevis()">
+          <option value="serveur">Serveur ML110</option>
+          <option value="portable">Portable 14"</option>
+          <option value="switch">Switch</option>
+          <option value="ap">Points d'accès WiFi</option>
+          <option value="disques">Disques / SSD</option>
+        </select>
+      </label>
+      <div id="dvOut"></div>
+    </div>
+  </div>
+
+  <div class="panel sp">
+    <h3>Estimateur achat vs leasing <span class="tag calcul">calcul</span></h3>
+    <div class="muted" style="font-size:13px;margin-bottom:12px">Pour visualiser la <b>mensualité</b> et le <b>surcoût</b> — l'argument trésorerie du module 24. Estimation pédagogique : le loyer réel dépend de l'organisme financier.</div>
+    <div class="calc">
+      <div class="calcrow">
+        <label class="f">Montant du projet (€)<input type="number" id="lsM" value="15000" min="0" step="100" oninput="calcLease()"></label>
+        <label class="f">Durée (mois)
+          <select id="lsD" onchange="calcLease()">
+            <option value="12">12 mois</option><option value="24">24 mois</option>
+            <option value="36" selected>36 mois</option><option value="48">48 mois</option>
+          </select>
+        </label>
+        <label class="f">Coût de financement estimé (%/an)<input type="number" id="lsR" value="5" min="0" max="30" step="0.5" oninput="calcLease()"></label>
+      </div>
+      <div id="lsOut"></div>
+    </div>
+  </div>
+
+  <div class="panel sp">
+    <h3>Dimensionnement onduleur — les 7 étapes <span class="tag calcul">calcul</span></h3>
+    <div class="calc">
+      <div class="calcrow">
+        <label class="f">Charge mesurée (W)<input type="number" id="upW" value="600" min="1" oninput="calcUps()"></label>
+        <label class="f">Facteur de puissance
+          <select id="upPf" onchange="calcUps()">
+            <option value="0.9" selected>0,90 — IT mixte non mesuré</option>
+            <option value="0.95">0,95 — alims PFC récentes</option>
+            <option value="0.99">0,99 — mesuré, PFC actif</option>
+            <option value="0.7">0,70 — onduleur d'entrée de gamme</option>
+          </select>
+        </label>
+        <label class="f">Marge
+          <select id="upM" onchange="calcUps()">
+            <option value="1.25" selected>×1,25 — critique</option>
+            <option value="1.4">×1,40 — croissance prévue</option>
+          </select>
+        </label>
+      </div>
+      <div class="calcrow">
+        <label class="f">Autonomie cible (min)<input type="number" id="upT" value="10" min="1" oninput="calcUps()"></label>
+        <label class="f">Tension batterie (V)
+          <select id="upV" onchange="calcUps()">
+            <option value="12">12 V</option><option value="24">24 V</option>
+            <option value="48" selected>48 V</option><option value="96">96 V</option>
+          </select>
+        </label>
+        <label class="f">Rendement<input type="number" id="upR" value="0.9" min="0.5" max="1" step="0.01" oninput="calcUps()"></label>
+        <label class="f">DoD (prof. décharge)<input type="number" id="upD" value="0.8" min="0.3" max="1" step="0.05" oninput="calcUps()"></label>
+      </div>
+      <div id="upOut"></div>
+      <div class="note">
+        <b>⚠ Ce résultat est optimiste — il n'engage pas.</b> Effet Peukert (décharge rapide au plomb, exposant 1,1-1,3) : <b>−15 à −25 %</b> d'autonomie réelle.
+        Température : ~1 % de capacité perdue par °C sous 25 °C. L'autonomie décroît de façon non linéaire aux fortes charges.
+        <b>La valeur qui engage vient de la table d'autonomie du constructeur</b> (APC, Eaton, Vertiv), Peukert déjà intégré. Ce tableur sert à estimer et comparer.
+      </div>
+      <div class="note dark">
+        <b>Étape 1, celle qu'on saute :</b> mesurer la charge réelle au wattmètre ou à la pince. Les étiquettes constructeur surestiment — s'y fier surdimensionne de <b>30 à 50 %</b>.<br>
+        <b>Étape 3 :</b> viser 60-80 % de charge (rendement optimal), absorber l'inrush au démarrage (3 à 10× le nominal pendant quelques ms), et <b>vérifier le rating en Watts</b>, pas seulement les VA.<br>
+        <b>Étape 5 :</b> l'autonomie cible est une <b>décision client</b> — 10-15 min pour sauvegarder et arrêter proprement, ou un pont vers un groupe électrogène. C'est le RPO/RTO du module 06 appliqué à l'électricité.
+      </div>
+    </div>
+  </div>
+
+  <div class="row sp">
+    <div class="panel" style="flex:1;min-width:330px">
+      <h3>Mémo topologies onduleur</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Topologie</th><th>Transfert</th><th>Pour qui</th></tr></thead>
+        <tbody>
+          <tr><td>Standby / offline</td><td>lent</td><td class="muted">basique — hors entreprise</td></tr>
+          <tr><td>Line-interactive</td><td>2-10 ms</td><td class="muted">postes, petits serveurs, réseau — jusqu'à ~5000 VA</td></tr>
+          <tr><td>Online double conversion</td><td><b style="color:#4ed8c8">nul</b></td><td class="muted">serveurs critiques, baies, secteur « sale »</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="panel" style="flex:1;min-width:330px">
+      <h3>Mémo PoE & PCIe</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Norme</th><th>Puissance / débit</th></tr></thead>
+        <tbody>
+          <tr><td>802.3af</td><td>≈ 15 W / port</td></tr>
+          <tr><td>802.3at (PoE+)</td><td>≈ 30 W / port</td></tr>
+          <tr><td>802.3bt (PoE++)</td><td>60-90 W / port</td></tr>
+          <tr><td>PCIe Gen3</td><td>8 GT/s ≈ 1 Go/s par lane</td></tr>
+          <tr><td>PCIe Gen4</td><td>16 GT/s ≈ 2 Go/s</td></tr>
+          <tr><td>PCIe Gen5</td><td>32 GT/s ≈ 4 Go/s — x16 ≈ 64 Go/s</td></tr>
+          <tr><td>PCIe Gen6</td><td>64 GT/s ≈ 8 Go/s</td></tr>
+        </tbody>
+      </table></div>
+      <div class="dim" style="font-size:11.5px;margin-top:8px">Valeurs de norme. La puissance côté équipement est un peu inférieure (pertes câble). Budget PoE total du switch = à vérifier sur la fiche.</div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== RAPPORTS =============== -->
+<section class="screen" id="s-rap">
+  <div class="panel">
+    <h3>Indicateurs personnels — le relevé hebdo</h3>
+    <div class="muted" style="font-size:13.5px;margin-bottom:14px">
+      Le levier n°4, c'est la fiabilité opérationnelle : la rapidité et la tenue des promesses. Elle ne se ressent pas, elle se mesure.
+      Cible affichée dans le module 01 : <b style="color:#ffc79e">devis simple retourné en moins de 24 h</b>.
+    </div>
+    <div class="calcrow">
+      <label class="f">Semaine<input type="week" id="ipWk"></label>
+      <label class="f">Délai moyen de devis (h)<input type="number" id="ipDel" step="0.5" min="0" placeholder="18"></label>
+      <label class="f">Taux de transformation (%)<input type="number" id="ipTx" step="1" min="0" max="100" placeholder="32"></label>
+      <label class="f">Panier moyen (€)<input type="number" id="ipPm" step="10" min="0" placeholder="1450"></label>
+      <button class="btn" onclick="addIndic()">Enregistrer</button>
+    </div>
+  </div>
+
+  <div class="row sp">
+    <div class="panel" style="flex:1;min-width:300px">
+      <h3>Délai moyen de devis <span class="hx">cible &lt; 24 h</span></h3>
+      <div class="barchart" id="chDel"></div>
+    </div>
+    <div class="panel" style="flex:1;min-width:300px">
+      <h3>Taux de transformation</h3>
+      <div class="barchart" id="chTx"></div>
+    </div>
+  </div>
+
+  <div class="panel sp">
+    <h3>Historique <span class="hx" id="ipCount"></span></h3>
+    <div class="tw"><table>
+      <thead><tr><th>Semaine</th><th>Délai devis</th><th>Transfo</th><th>Panier moyen</th><th></th></tr></thead>
+      <tbody id="ipBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="panel sp">
+    <h3>Sauvegarde</h3>
+    <div class="muted" style="font-size:13.5px;margin-bottom:14px">Tout est en localStorage sur cette machine. Un export régulier, c'est le « 1 hors site » de ta propre progression.</div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn ghost" onclick="expo()">Exporter en JSON</button>
+      <button class="btn ghost" onclick="document.getElementById('impf').click()">Importer</button>
+      <input type="file" id="impf" accept=".json" style="display:none" onchange="impo(this)">
+      <button class="btn danger" onclick="reset()">Tout réinitialiser</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"><div class="th" id="toastH">SYSTÈME</div><div class="tb" id="toastB"></div></div>
+<div class="lvlup" id="lvlup" onclick="this.classList.remove('show')">
+  <div class="rays"></div>
+  <div class="box">
+    <div class="k">RANG SUPÉRIEUR</div>
+    <div class="v" id="luV">B</div>
+    <div class="d" id="luD"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ══════════════════════ DONNÉES ══════════════════════
+   Source : hunter_academy_contenu.md v1.0 · 17/07/2026
+   lab : g=sourcé · y=consensus praticien · o=analyse raisonnée · r=revendiqué non vérifiable  */
+
+const DOMS={
+  vente:{n:'Vente IT',c:'#FF7A18'},
+  soft:{n:'Posture & Vente pure',c:'#FB7185'},
+  data:{n:'Données & Logiciel',c:'#38BDF8'},
+  infra:{n:'Matériel & Infra',c:'#A78BFA'},
+  energie:{n:'Énergie',c:'#F5D547'},
+  metier:{n:'Métier & ADV',c:'#34D399'}
+};
+const LABN={g:'Sourcé',y:'Consensus de praticien',o:'Analyse raisonnée',r:'Revendiqué, non vérifiable'};
+
+const MODULES=[
+{id:'01',t:'Les 4 leviers',d:'vente',obj:"Savoir où placer son effort en revente IT, dans l'ordre de rentabilité.",
+ lab:'o',labn:"Ce classement est une analyse raisonnée, pas un résultat d'étude.",
+ reserve:"Conditions exactes des programmes distributeurs → non publiques, à confirmer auprès de TD Synnex / Ingram / Also.",
+ cards:[
+ {id:'L01',t:'Crédibilité technique',ty:'reflexe',n:1,xp:20,q:"Quel est le levier n°1 en revente IT ?",
+  a:"La <b>crédibilité technique</b>. Le client achète à celui qui comprend ce qu'il vend.<br><br><b>Action :</b> carnet des 20-30 familles les plus vendues + les 3 critères de décision de chacune.",lab:'o'},
+ {id:'L02',t:'Développement de compte',ty:'reflexe',n:1,xp:20,q:"Où se trouve la marge la plus facile ?",
+  a:"Dans les <b>comptes existants</b> — vendre plus coûte moins que conquérir (praxis métier).<br><br><b>Action :</b> cross-sell réflexe, max 2 compléments par devis.",lab:'y'},
+ {id:'L03',t:'Levier fournisseur',ty:'reflexe',n:2,xp:30,q:"Comment améliorer sa marge sans toucher au prix de vente ?",
+  a:"En <b>baissant le prix d'achat</b> : deal registration / special bid / <b>prix projet</b> chez TD Synnex, Ingram, Also.<br><br><b>Réflexe :</b> le demander sur chaque devis à enjeu.",lab:'o'},
+ {id:'L04',t:'Fiabilité opérationnelle',ty:'reflexe',n:1,xp:20,q:"À produits identiques, qu'est-ce qui fait rester un client ?",
+  a:"La <b>rapidité</b> et la <b>tenue des promesses</b>.<br><br><b>Indicateur :</b> délai moyen de retour de devis — cible <b>&lt; 24 h</b> sur les demandes simples.",lab:'o'}
+ ],
+ check:{t:'Rituel hebdo',items:["3 fiches produit ajoutées au carnet technique","Prix projet demandé sur tous les devis &gt; seuil défini","Délai moyen de devis relevé","Aucune relance en retard"]}
+},
+{id:'02',t:'Méthode SPIN',d:'vente',obj:"Conduire un appel de réactivation de compte sans pitcher.",
+ src:"Neil Rackham, <i>SPIN Selling</i> (1988). Les questions concrètes sont une adaptation au contexte Compufirst, pas des citations du livre.",
+ reserve:"Les ~35 000 entretiens revendiqués par Rackham/Huthwaite ne sont pas des données publiques → à présenter comme une affirmation de l'auteur, pas comme un fait établi.",
+ cards:[
+ {id:'S01',t:'Ouverture',ty:'methode',n:1,xp:10,q:"Comment ouvrir un appel de réactivation ?",
+  a:"Par un <b>prétexte factuel</b> — dernier achat, âge du parc, vérifié <i>avant</i> l'appel.<br><br>Jamais « je vous appelle pour voir si vous avez des besoins » : question fermée qui appelle « non ».",lab:'g'},
+ {id:'S02',t:'S — Situation',ty:'methode',n:1,xp:10,q:"Combien de questions de situation, et pourquoi si peu ?",
+  a:"<b>2-3 max.</b> Trop de questions de situation lassent l'acheteur — fais tes devoirs avant.<br><br>Parc et âge ? Fournisseur actuel ? Projets cette année ?",lab:'g'},
+ {id:'S03',t:'P — Problème',ty:'methode',n:1,xp:10,q:"L'angle de réactivation parc PC le plus fort en 2026 ?",
+  a:"<b>Windows 10 : fin du support standard le 14/10/2025</b> → plus de correctifs de sécurité hors ESU payant.<br><br>Puis : pannes / lenteurs ? délais du fournisseur actuel ?",lab:'g'},
+ {id:'S04',t:'I — Implication',ty:'methode',n:3,xp:30,q:"Quelle étape les commerciaux juniors sautent-ils, et pourquoi est-elle décisive ?",
+  a:"L'<b>Implication</b> : elle fait chiffrer le coût du problème <b>par le client lui-même</b>.<br><br>« Un poste HS une demi-journée ? »<br>« Des postes sans correctifs, vs votre assurance cyber ? »<br>« Tout renouveler d'un coup dans 2 ans, budgétairement ? »",lab:'g'},
+ {id:'S05',t:'N — Need-payoff',ty:'methode',n:2,xp:20,q:"Qui doit formuler la valeur de la solution ?",
+  a:"<b>Le client, pas toi.</b><br><br>« Un renouvellement lissé sur 12-18 mois, ça vous simplifierait quoi ? »<br>« Un chiffrage sous 24-48 h ? »",lab:'g'},
+ {id:'S06',t:'Clôture = advance',ty:'reflexe',n:2,xp:30,q:"Comment clôturer un appel à enjeu ?",
+  a:"Par un <b>micro-engagement petit et daté</b> — « je vous chiffre X d'ici jeudi » — pas un closing dur.",lab:'g'},
+ {id:'S07',t:'Le closing agressif',ty:'piege',n:2,xp:20,q:"Le closing agressif améliore-t-il le taux de succès en vente complexe ?",
+  a:"<b>Non</b> : il y corrèle <b>négativement</b>.<br><br>C'est l'intuition inverse du sens commun — d'où le piège.<br><br><i>Attention : affirmation Rackham/Huthwaite basée sur des observations internes non publiques → non vérifiable indépendamment. À attribuer à l'auteur.</i>",lab:'r'},
+ {id:'S08',t:'La lettre qui porte le deal',ty:'notion',n:2,xp:20,q:"Quelle lettre de SPIN porte la valeur du deal ?",
+  a:"Le <b>I</b> (Implication) <b>prépare</b>, le <b>N</b> (Need-payoff) <b>fait formuler</b>.<br><br>Sans I, le N tombe à plat : le client n'a pas encore chiffré son problème.",lab:'g'}
+ ]
+},
+{id:'03',t:'Matrice cross-sell',d:'vente',obj:"Transformer chaque devis en occasion légitime de compléter le besoin.",
+ rule:"Max <b>2 compléments par devis</b>, formulés en conseil <b>avec la raison</b>, en ligne « option ». Le client garde le contrôle, toi la crédibilité.",
+ reserve:"Compatibilité dock (Thunderbolt 4 vs USB-C simple) · rails rack inclus ou non · budget PoE du modèle · compatibilité marque des SFP · abonnements de gestion cloud → fiche technique / distributeur.",
+ cards:[
+ {id:'X01',t:'Portable 14"',ty:'reflexe',n:1,xp:20,q:"Un portable 14\" (Ultra 5 / 16 Go / 512 Go) : quels compléments, et par quelle question ?",
+  a:"<b>Compléments :</b> dock USB-C · écran 24-27\" · garantie site 3 ans · M365.<br><br><b>Découverte :</b> « Vos utilisateurs travaillent sur écran externe au bureau ? »<br>puis « Si un portable tombe en panne, vous avez du spare, ou la personne est bloquée ? »",lab:'o'},
+ {id:'X02',t:'Serveur ML110',ty:'reflexe',n:2,xp:30,q:"Un serveur ML110 : quels compléments, et LA question ?",
+  a:"<b>Compléments :</b> <b>sauvegarde</b> · onduleur · Windows Server + CAL · disques/RAID · garantie NBD.<br><br><b>La question la plus rentable de toute la matrice :</b><br>« <b>Si le serveur meurt lundi matin, vous récupérez vos données comment, et en combien de temps ?</b> »",lab:'o'},
+ {id:'X03',t:'Switchs',ty:'reflexe',n:2,xp:30,q:"Un switch : quels compléments, et la question anti-SAV ?",
+  a:"<b>Compléments :</b> version PoE + budget · modules SFP + jarretières · onduleur de baie · second switch.<br><br><b>La question anti-SAV :</b><br>« <b>Qu'est-ce qui sera branché dessus ? Bornes WiFi, téléphones IP, caméras ?</b> »",lab:'o'},
+ {id:'X04',t:"Points d'accès",ty:'reflexe',n:2,xp:20,q:"Des points d'accès : quels compléments, et la question ?",
+  a:"<b>Compléments :</b> switch PoE ou injecteurs · kit de fixation · licences de gestion cloud · câblage.<br><br><b>Découverte :</b> « Vous avez de quoi alimenter les bornes en PoE ? »",lab:'o'},
+ {id:'X05',t:'Disques / SSD',ty:'reflexe',n:3,xp:30,q:"Des disques : quels compléments, et la question qui trie ?",
+  a:"<b>Compléments :</b> gamme NAS/entreprise · sauvegarde · NAS · renouvellement de parc.<br><br><b>Découverte :</b> « <b>C'est pour remplacer un disque en panne, étendre du stockage, ou équiper des machines ?</b> »",lab:'o'},
+ {id:'X06',t:'Le disque est un symptôme',ty:'reflexe',n:3,xp:30,q:"Pourquoi un achat de disques n'est jamais l'objet réel de la demande ?",
+  a:"Parce que chaque motif ouvre une autre famille :<br><br><b>Panne</b> → « le RAID a tenu ? sauvegarde à jour ? » → ouverture <b>sauvegarde / NAS</b><br><b>Extension</b> → « vous saturez à quel rythme ? » → ouverture <b>NAS / serveur de stockage</b><br><b>Upgrade SSD dans de vieux PC</b> → signal de <b>parc vieillissant</b> → ouverture <b>renouvellement</b>",lab:'o'},
+ {id:'X07',t:'Le maillage',ty:'reflexe',n:3,xp:30,q:"Quel est le principe qui relie toutes les familles ?",
+  a:"<b>Chaque devis dans une famille contient une question qui ouvre une famille voisine.</b><br><br>Portable → dock → écran<br>Switch ↔ AP (chacun vend l'autre)<br>Disques → sauvegarde → serveur<br>Serveur → onduleur → baie → switch",lab:'o'},
+ {id:'X08',t:'La règle des 2',ty:'methode',n:1,xp:10,q:"Combien de compléments par devis, et sous quelle forme ?",
+  a:"<b>Max 2</b>, formulés en <b>conseil avec la raison</b>, en <b>ligne « option »</b>.<br><br>Le client garde le contrôle, toi la crédibilité. Au-delà, tu passes de conseiller à vendeur de tapis.",lab:'o'}
+ ]
+},
+{id:'04',t:'Licences',d:'data',obj:"Ne jamais livrer un devis serveur amputé de ses licences d'accès.",
+ src:"Documentation licensing Microsoft.",
+ reserve:"Règles exactes de décompte (par cœur, minimums par serveur), tarifs et paliers → évoluent : à confirmer au devis auprès du distributeur.",
+ cards:[
+ {id:'C01',t:'CAL',ty:'notion',n:1,xp:20,q:"La licence Windows Server suffit-elle à faire travailler 15 personnes ?",
+  a:"<b>Non.</b> Elle fait <b>tourner l'OS</b> ; chaque utilisateur <b>ou</b> périphérique qui y accède doit une <b>CAL</b> (Client Access Licence).<br><br><i>Analogie : le manège est acheté, chaque enfant a besoin de son ticket.</i>",lab:'g'},
+ {id:'C02',t:'Utilisateur vs périphérique',ty:'notion',n:2,xp:20,q:"Quand choisir la CAL périphérique ?",
+  a:"<b>CAL utilisateur</b> : 1 par personne, multi-appareils (PC + portable).<br><b>CAL périphérique</b> : 1 par machine → postes partagés, équipes en rotation.",lab:'g'},
+ {id:'C03',t:'Standard vs Datacenter',ty:'notion',n:3,xp:30,q:"Combien de VM Windows couvre une licence Standard ?",
+  a:"<b>2 VM</b> (2 OSE) par licence correctement dimensionnée.<br><b>Datacenter</b> = illimité sur l'hôte.<br><br>Dans les deux cas, <b>les CAL restent dues</b>.",lab:'g'},
+ {id:'C04',t:'Réflexe devis',ty:'reflexe',n:2,xp:30,q:"Les deux questions à poser avant tout devis serveur ?",
+  a:"« <b>Combien de personnes accéderont au serveur ?</b> »<br>« <b>Combien de VM Windows ?</b> »<br><br>L'oubli fait exploser le budget après coup — et c'est toi qui prends le reproche.",lab:'g'}
+ ]
+},
+{id:'05',t:'RAID',d:'data',obj:"Répondre sans hésiter à « quel RAID ? » sur un devis ML110.",
+ src:"Concepts standards, documentation contrôleurs (ex. HPE Smart Array).",
+ reserve:"Les niveaux réellement disponibles dépendent du <b>contrôleur</b> installé — certains modèles d'entrée de gamme ne font pas de RAID 6. Vérifier la config exacte.",
+ cards:[
+ {id:'R01',t:'RAID 0',ty:'notion',n:1,xp:10,q:"RAID 0 : principe, minimum, tolérance ?",
+  a:"<b>Striping.</b> Min <b>2</b> disques · capacité utile <b>100 %</b> · tolérance <b>0</b>.<br><br><b>Jamais en production.</b> Un disque tombe, tout est perdu.",lab:'g'},
+ {id:'R02',t:'RAID 1',ty:'notion',n:1,xp:10,q:"RAID 1 : principe, minimum, tolérance ?",
+  a:"<b>Miroir.</b> Min <b>2</b> disques · capacité utile <b>50 %</b> · tolérance <b>1 disque</b>.<br><br>Usage type : <b>l'OS du serveur</b>.",lab:'g'},
+ {id:'R03',t:'RAID 5',ty:'notion',n:2,xp:20,q:"RAID 5 : principe, minimum, capacité utile ?",
+  a:"<b>Parité distribuée.</b> Min <b>3</b> disques · capacité utile <b>n−1</b> · tolérance <b>1 disque</b>.<br><br>Économique, mais <b>prudence sur les gros disques</b> (voir R06).",lab:'g'},
+ {id:'R04',t:'RAID 6',ty:'notion',n:2,xp:20,q:"RAID 6 : principe, minimum, capacité utile ?",
+  a:"<b>Double parité.</b> Min <b>4</b> disques · capacité utile <b>n−2</b> · tolérance <b>2 disques</b>.<br><br>Usage : stockage volumineux.",lab:'g'},
+ {id:'R05',t:'RAID 10',ty:'notion',n:2,xp:20,q:"RAID 10 : principe, minimum, tolérance ?",
+  a:"<b>Miroir + striping.</b> Min <b>4</b> disques · capacité utile <b>50 %</b> · tolérance <b>1 par paire</b>.<br><br>Usage : <b>BDD, ERP, VM actives</b>.",lab:'g'},
+ {id:'R06',t:'Le risque RAID 5',ty:'piege',n:3,xp:30,q:"Pourquoi éviter le RAID 5 dès que les disques sont gros ?",
+  a:"Pendant la <b>reconstruction</b> — longue sur gros disques — tous les disques restants sont sollicités à fond.<br>Si un <b>2<sup>e</sup> disque</b> lâche à ce moment-là → <b>tout est perdu</b>.<br><br>D'où le <b>RAID 6</b> dès que les disques sont gros ou nombreux.<br><br><i>Consensus de terrain largement répandu, pas une norme officielle chiffrée.</i>",lab:'y'},
+ {id:'R07',t:'La phrase qui ouvre la sauvegarde',ty:'reflexe',n:2,xp:30,q:"La phrase à sortir dès qu'on parle RAID ?",
+  a:"« <b>Le RAID protège d'une panne de disque, pas d'un ransomware, d'un effacement ou d'un incendie — c'est pour ça qu'il faut une sauvegarde en plus.</b> »",lab:'g'},
+ {id:'R08',t:'Hot spare',ty:'notion',n:2,xp:20,q:"Qu'est-ce qu'un hot spare, et quand le mettre au devis ?",
+  a:"Un <b>disque de secours</b> qui prend automatiquement le relais.<br><br>Ligne de devis pertinente <b>dès le RAID 5</b>.",lab:'g'},
+ {id:'R09',t:'Les calculs',ty:'calcul',n:2,xp:20,q:"RAID 5 avec 4×4 To · RAID 6 avec 6×4 To · RAID 10 avec 4×4 To — combien d'utile ?",
+  a:"<b>RAID 5</b>, 4 × 4 To → (4−1) × 4 = <b>12 To utiles</b><br><b>RAID 6</b>, 6 × 4 To → (6−2) × 4 = <b>16 To utiles</b><br><b>RAID 10</b>, 4 × 4 To → <b>8 To utiles</b>",lab:'g'}
+ ]
+},
+{id:'06',t:'Sauvegarde',d:'data',obj:"La ligne la plus rentable de la matrice ML110.",
+ src:"Règle 3-2-1 recommandée notamment par CISA et ANSSI.",
+ reserve:"Durées de rétention natives des services cloud (variables, évolutives) · licensing des solutions (Veeam, Acronis, Synology Active Backup) → vérifier à la source avant d'avancer un chiffre.",
+ cards:[
+ {id:'B01',t:'Sauvegarde ≠ synchro',ty:'piege',n:1,xp:20,q:"OneDrive protège-t-il du ransomware ?",
+  a:"<b>Non.</b> C'est une <b>synchronisation</b> : un fichier chiffré ou supprimé l'est <b>partout</b>, quasi instantanément.<br><br><b>Phrase client :</b> « OneDrive protège contre la perte du PC, pas contre le ransomware ni contre l'erreur d'il y a trois semaines. »",lab:'g'},
+ {id:'B02',t:'Règle 3-2-1',ty:'methode',n:1,xp:20,q:"Que couvre le « 1 » de 3-2-1 ?",
+  a:"<b>3</b> copies · <b>2</b> supports · <b>1 hors site</b>.<br><br>Le hors-site couvre incendie, dégât des eaux, vol — et le ransomware qui chiffre tout ce qui est accessible en réseau local.",lab:'g'},
+ {id:'B03',t:'3-2-1-1-0',ty:'notion',n:3,xp:30,q:"Que rajoute la variante moderne 3-2-1-1-0 ?",
+  a:"<b>+1</b> copie <b>hors ligne ou immuable</b> (inaltérable même par un ransomware qui aurait les droits admin)<br><b>0</b> erreur au <b>test de restauration</b>.<br><br><i>Extension popularisée par les éditeurs (Veeam) — praticien, pas norme.</i>",lab:'y'},
+ {id:'B04',t:'Complète / incrém. / différ.',ty:'notion',n:2,xp:20,q:"Pourquoi l'incrémentale est-elle fragile ?",
+  a:"Restauration = complète + <b>toute la chaîne</b> ; un maillon corrompu casse tout.<br><br><b>Différentielle</b> = complète + la dernière seulement.<br><b>Schéma PME :</b> complète le week-end + incrémentales quotidiennes.",lab:'g'},
+ {id:'B05',t:'RPO / RTO',ty:'methode',n:3,xp:40,q:"Les deux questions qui dimensionnent le devis ?",
+  a:"<b>RPO</b> = combien d'<b>heures de travail perdues</b> sont acceptables (ancienneté max de la dernière sauvegarde).<br><b>RTO</b> = combien de <b>temps sans serveur</b>.<br><br><i>Ce sont tes questions d'Implication SPIN en version technique : c'est le client qui fixe le niveau, toi tu chiffres la conséquence.</i>",lab:'g'},
+ {id:'B06',t:'NAS + cloud',ty:'notion',n:2,xp:20,q:"NAS ou cloud ?",
+  a:"<b>Les deux</b> — c'est la règle 3-2-1.<br><br><b>NAS :</b> restauration rapide, mais <b>brûle avec le site</b>.<br><b>Cloud :</b> couvre le hors-site, mais <b>restauration longue</b> selon le débit → <b>à annoncer avant, pas après le sinistre</b>.",lab:'g'},
+ {id:'B07',t:'Restauration testée',ty:'reflexe',n:3,xp:40,q:"La question qui ouvre une prestation de service ?",
+  a:"« <b>Quand avez-vous testé une restauration pour la dernière fois ?</b> »<br><br>Si « jamais » → <b>une sauvegarde non testée est une hypothèse, pas une protection</b>.<br><br><i>Consensus de terrain, pas de statistique sourcée.</i>",lab:'y'}
+ ],
+ check:{t:'Séquence de découverte sauvegarde',items:["« Aujourd'hui, vous sauvegardez comment ? »","« Cette sauvegarde, elle est où <b>physiquement</b> ? » <i>— teste le hors-site</i>","« Vous pouvez perdre combien d'heures de travail, et rester combien de temps sans serveur ? » <i>— RPO/RTO</i>","« Dernière restauration testée ? »"]}
+},
+{id:'07',t:'Virtualisation',d:'data',obj:"Comprendre pourquoi la virtualisation change la sauvegarde et le devis serveur.",
+ src:"Documentation éditeurs (VMware/Broadcom, Microsoft, Proxmox).",
+ reserve:"Conditions commerciales actuelles VMware/Broadcom, support payant Proxmox, éditions Windows Server 2025 → non vérifiées, à confirmer auprès des distributeurs. Les concepts, eux, sont stables.",
+ cards:[
+ {id:'V01',t:'VM & hyperviseur',ty:'notion',n:1,xp:20,q:"L'analogie de référence ?",
+  a:"L'<b>immeuble d'appartements</b>.<br><br>Le serveur physique est l'<b>immeuble</b>, chaque <b>VM</b> un appartement isolé avec son OS, l'<b>hyperviseur</b> le syndic qui répartit CPU, RAM, stockage et réseau.",lab:'g'},
+ {id:'V02',t:'Les 3 acteurs',ty:'notion',n:2,xp:20,q:"ESXi, Hyper-V, Proxmox — le contexte 2026 ?",
+  a:"<b>VMware ESXi/vSphere</b> : licensing basculé en abonnement depuis le rachat <b>Broadcom</b> (finalisé fin 2023) → migrations PME.<br><b>Hyper-V</b> : rôle inclus dans Windows Server.<br><b>Proxmox VE</b> : open source, forte adoption <i>(tendance de terrain)</i>.",lab:'y'},
+ {id:'V03',t:'La VM est un fichier',ty:'notion',n:3,xp:30,q:"Pourquoi ça change tout pour la restauration ?",
+  a:"Sauvegarder la VM = sauvegarder l'<b>ordinateur entier</b> (OS + applis + réglages + données).<br>Restaurer = <b>redémarrer la VM ailleurs</b>, même sur un matériel différent → <b>RTO en heures au lieu de jours</b>.<br><br><i>C'est l'argument qui justifie le budget.</i>",lab:'g'},
+ {id:'V04',t:'Snapshot ≠ sauvegarde',ty:'piege',n:2,xp:30,q:"Un snapshot protège-t-il d'une panne de stockage ?",
+  a:"<b>Non</b> : il vit <b>sur le même stockage</b> que la VM. Si le stockage meurt, le snapshot meurt avec.<br><br><i>Même logique que « RAID ≠ sauvegarde ».</i>",lab:'g'},
+ {id:'V05',t:'Impact devis ML110',ty:'reflexe',n:3,xp:30,q:"Comment dimensionner un ML110 qui virtualise ?",
+  a:"<b>RAM / disques</b> = somme des besoins des VM + marge hyperviseur.<br><b>RAID 10</b> souvent, si les VM sont actives.<br><b>Licensing</b> : Standard (2 VM) vs Datacenter, selon le nombre de VM Windows.",lab:'g'}
+ ],
+ check:{t:'Questions de découverte virtualisation',items:["« Votre serveur est virtualisé, ou tout tourne directement dessus ? » <i>— situe la maturité</i>","« Vous êtes sous VMware ? Le passage Broadcom a changé quelque chose pour vous ? » <i>— peut ouvrir un projet complet : serveur + hyperviseur + sauvegarde + prestation</i>","« Si ce serveur physique meurt, vous redémarrez vos VM où ? » <i>— ouvre la réplication</i>"]}
+},
+{id:'08',t:'Réseau',d:'infra',obj:"Justifier techniquement un switch manageable/PoE et les modules associés.",
+ src:"IEEE 802.1Q (VLAN), IEEE 802.3af/at/bt (PoE), RFC 1918 (IETF).",
+ note:"Face à une DSI, ce module sert surtout à <b>choisir la bonne référence</b>, pas à vulgariser.",
+ reserve:"Capacités exactes (nombre de VLAN, L3, budget PoE, débit VPN) → dépendent du modèle, fiche technique constructeur. Exigences des assurances cyber : tendance réelle mais détail contractuel non garanti — à faire préciser par le client.",
+ cards:[
+ {id:'N01',t:'IP & sous-réseau',ty:'notion',n:1,xp:10,q:"L'analogie IP / sous-réseau ?",
+  a:"La <b>rue</b> (le sous-réseau, /24) et le <b>numéro</b> (l'IP).<br>Même rue = on se parle directement ; autre rue = il faut le routeur.<br><br><b>Adresses privées RFC 1918 :</b> 192.168.x.x · 10.x.x.x · 172.16-31.x.x",lab:'g'},
+ {id:'N02',t:'VLAN (802.1Q)',ty:'notion',n:2,xp:20,q:"Deux appareils sur le même switch peuvent-ils être incapables de se parler ?",
+  a:"<b>Oui</b>, s'ils sont sur des <b>VLAN</b> différents — des cloisons logiques, ID 1 à 4094.<br><br><b>Usages :</b> WiFi invités, caméras, ToIP, postes — chacun son VLAN.",lab:'g'},
+ {id:'N03',t:'Le critère de vente VLAN',ty:'reflexe',n:2,xp:30,q:"Quel besoin impose un switch manageable ?",
+  a:"Tout besoin de <b>segmentation</b>.<br><br>« Vous voulez séparer le WiFi des visiteurs de votre réseau interne ? » → si oui, <b>switch manageable obligatoire</b>.<br><br>Ça monte le devis <b>pour une bonne raison</b>.",lab:'g'},
+ {id:'N04',t:'Switch L2 vs L3',ty:'notion',n:3,xp:30,q:"À quoi sert un switch niveau 3 ?",
+  a:"Il <b>route entre VLAN</b> directement, sans renvoyer tout le trafic au routeur (le « router-on-a-stick »).<br><br>Pertinent en PME multi-VLAN avec du trafic inter-VLAN.",lab:'g'},
+ {id:'N05',t:'PoE (802.3)',ty:'notion',n:2,xp:20,q:"Les trois niveaux de PoE ?",
+  a:"<b>af</b> ≈ 15 W/port · <b>at</b> (PoE+) ≈ 30 W/port · <b>bt</b> (PoE++) 60-90 W/port.<br><br><i>Valeurs de norme ; la puissance côté équipement est un peu inférieure — pertes câble.</i>",lab:'g'},
+ {id:'N06',t:'Le piège du budget PoE',ty:'piege',n:3,xp:40,q:"L'erreur qui fait un retour SAV ?",
+  a:"Ne pas vérifier le <b>budget PoE total</b> du switch (en watts) face à la <b>consommation cumulée</b> des équipements.<br><br>→ les dernières bornes branchées <b>ne s'allument pas</b>.",lab:'g'},
+ {id:'N07',t:'SFP',ty:'notion',n:3,xp:30,q:"Pourquoi les SFP existent-ils ?",
+  a:"Le cuivre RJ45 est limité à <b>100 m</b> → au-delà (bâtiments, baies éloignées), fibre + module SFP qui fait la conversion.<br><br><b>SFP</b> 1G · <b>SFP+</b> 10G · <b>SFP28</b> 25G<br><b>SX/SR</b> multimode (courte) · <b>LX/LR</b> monomode (~10 km)",lab:'g'},
+ {id:'N08',t:'Les 2 pièges SFP',ty:'piege',n:3,xp:40,q:"Ce qu'on oublie sur un devis switch ?",
+  a:"<b>(a)</b> Les modules ne sont <b>quasi jamais inclus</b> — il en faut <b>un à chaque extrémité</b> + la jarretière.<br><br><b>(b)</b> Le module doit être <b>compatible avec la marque</b> du switch (verrouillage fréquent).",lab:'g'},
+ {id:'N09',t:'Routeur / NAT / firewall',ty:'notion',n:2,xp:20,q:"Le rôle de chacun ?",
+  a:"<b>Routeur :</b> relie les sous-réseaux, fait le <b>NAT</b> (adresses privées → une adresse publique).<br><b>Firewall :</b> filtre selon des règles (stateful).<br><b>NGFW/UTM :</b> ajoute l'inspection de contenu, le filtrage web, l'IPS, le VPN.",lab:'g'},
+ {id:'N10',t:'VPN',ty:'notion',n:1,xp:10,q:"Les deux usages du VPN ?",
+  a:"<b>Nomade</b> (télétravailleur → réseau) et <b>site-à-site</b> (deux bureaux reliés en permanence).<br><br>Tunnel chiffré à travers Internet, souvent porté par le firewall/routeur.",lab:'g'}
+ ],
+ check:{t:'Séquence de découverte réseau',items:["« Combien de sites, combien d'utilisateurs ? »","« Vous avez du WiFi visiteurs, des caméras IP, de la téléphonie sur IP ? » <i>— déclenche VLAN → switch manageable</i>","« Vos télétravailleurs se connectent comment ? » <i>— VPN</i>","« Votre pare-feu date de quand ? Votre assurance cyber impose-t-elle quelque chose ? » <i>— NGFW</i>"]}
+},
+{id:'09',t:'Serveurs',d:'infra',obj:"Décoder une référence serveur et arbitrer un format.",
+ src:"HPE (positionnement gammes), Wikipedia (générations ProLiant), Intel ARK (Xeon Silver 4510), comparatifs constructeurs 2025-2026.",
+ reserve:"Configurations exactes (sockets, baies disque, niveaux RAID selon contrôleur) · numéros de génération disponibles en 2026 (Gen12, R760+, SR650 V3+) et stocks → configurateur constructeur / distributeurs.",
+ cards:[
+ {id:'P01',t:'Tour vs rack',ty:'notion',n:1,xp:20,q:"La vraie différence entre tour et rack ?",
+  a:"La <b>destination d'installation</b>.<br><br><b>Tour (ML)</b> : au sol, aucune baie requise → PME sans salle serveur.<br><b>Rack (DL)</b> : baie <b>19\"</b>, hauteur en <b>U</b> (1U ≈ 4,45 cm) → salle serveur, densité.",lab:'g'},
+ {id:'P02',t:'Réflexes rack',ty:'reflexe',n:2,xp:30,q:"Ce qu'un devis DL doit contenir en plus ?",
+  a:"Les <b>rails</b> de montage (pas toujours inclus selon le canal) + un <b>onduleur rackable</b>.<br><br><b>Question :</b> « Vous avez une baie 19\" ? »",lab:'g'},
+ {id:'P03',t:'Les lettres HPE',ty:'notion',n:1,xp:20,q:"ML, DL, BL, EL — que veulent dire ces lettres ?",
+  a:"<b>ML</b> = tour<br><b>DL</b> = rack<br><b>BL</b> = lames (remplacé par Synergy)<br><b>MicroServer</b> = compact, petits bureaux<br><b>EL</b> = edge / rugged",lab:'g'},
+ {id:'P04',t:'Le 1er chiffre',ty:'notion',n:2,xp:20,q:"Que dit le premier chiffre d'un ProLiant ?",
+  a:"La <b>gamme</b> :<br><b>100</b> = entrée (charges légères)<br><b>300</b> = milieu (équilibre perf/évolutivité)<br><b>500+</b> = haute performance / critique",lab:'g'},
+ {id:'P05',t:'Le 3e chiffre ⭐',ty:'notion',n:3,xp:40,q:"Pourquoi DL380 et DL385 ?",
+  a:"Depuis Gen9, le 3<sup>e</sup> chiffre identifie le <b>fabricant du CPU</b> :<br><b>380 = Intel Xeon</b> · <b>385 = AMD EPYC</b>.<br><br>Même châssis 2U, même positionnement, philosophie CPU différente.",lab:'g'},
+ {id:'P06',t:'Les générations',ty:'notion',n:2,xp:20,q:"Où en est-on des générations ProLiant ?",
+  a:"Gen10 (Q4 2017, arrivée des options EPYC) → Gen10 Plus (2021) → Gen11 (nov. 2022) → <b>Gen12 (Q4 2024, génération actuelle)</b>.",lab:'g'},
+ {id:'P07',t:'ML110 vs DL385',ty:'reflexe',n:2,xp:30,q:"Comment trancher entre ML110 et DL385 ?",
+  a:"<b>ML110</b> : tour, Intel, généralement <b>mono-socket</b> → PME, première virtualisation, pas de baie.<br><b>DL385</b> : rack 2U, AMD, <b>bi-socket</b> → densité, beaucoup de VM, salle serveur.<br><br><b>Questions :</b> « Vous avez une baie ? » puis « combien de VM ? »",lab:'g'},
+ {id:'P08',t:'Mono vs bi-socket',ty:'notion',n:2,xp:20,q:"Qu'apporte le 2e socket ?",
+  a:"Plus de <b>cœurs cumulés</b>, plus de <b>canaux mémoire</b> (chaque CPU « possède » ses barrettes) → plus de VM, plus de charge.",lab:'g'},
+ {id:'P09',t:'Le piège du bi-socket ⭐',ty:'piege',n:3,xp:40,q:"Le coût caché du bi-socket ?",
+  a:"Le <b>licensing au cœur ou au socket</b> (Windows Server, VMware, bases de données).<br><br>Un bi-socket bien rempli peut faire <b>exploser la facture logicielle</b> au-delà du coût matériel.<br><br><b>Question avant de proposer :</b> « quel OS / hyperviseur, et son mode de licensing ? »",lab:'g'},
+ {id:'P10',t:'EPYC',ty:'notion',n:3,xp:30,q:"La philosophie AMD EPYC ?",
+  a:"<b>Densité de cœurs et bande passante.</b><br><br>Jusqu'à <b>192 cœurs/socket</b> (série 9005 « Turin »), <b>12 canaux DDR5</b>, <b>128 lignes PCIe 5.0</b>/socket, architecture <b>chiplet</b>, meilleure perf/watt.<br><br>→ virtualisation dense, cloud, bases parallèles.",lab:'g'},
+ {id:'P11',t:'Xeon',ty:'notion',n:3,xp:30,q:"La philosophie Intel Xeon ?",
+  a:"<b>Perf par cœur + écosystème + accélérateurs.</b><br><br>Xeon 6 en deux lignes : <b>Granite Rapids</b> (P-cores, jusqu'à 128) et <b>Sierra Forest</b> (E-cores, jusqu'à 288).<br>Accélérateurs <b>QAT</b> (chiffrement/compression), <b>AMX</b> (IA).<br>Gammes <b>Bronze &lt; Silver &lt; Gold &lt; Platinum</b>.<br><br>→ latence, applis métier, compatibilité certifiée.",lab:'g'},
+ {id:'P12',t:'Pas de gagnant',ty:'reflexe',n:2,xp:30,q:"Xeon ou EPYC ?",
+  a:"<b>Ça dépend de la charge.</b><br><br><b>EPYC :</b> + de cœurs/socket, + de bande passante, + de lignes PCIe, souvent − de conso.<br><b>Xeon :</b> + de perf mono-cœur, écosystème mature, support logiciel large.",lab:'g'},
+ {id:'P13',t:'Ce qui départage vraiment',ty:'reflexe',n:3,xp:40,q:"À classe égale, qu'est-ce qui départage HPE, Dell et Lenovo ?",
+  a:"Le <b>matériel brut est très proche</b> (mêmes Xeon/EPYC, même DDR5, mêmes disques). Ça se joue sur l'<b>écosystème de gestion</b> et le <b>modèle de service</b> :<br><br><b>Dell</b> — iDRAC/OpenManage mature, <b>mises à jour firmware gratuites sans contrat</b><br><b>HPE</b> — écosystème iLO, posture sécurité (Silicon Root of Trust) ; certaines mises à jour firmware <b>requièrent un abonnement actif</b><br><b>Lenovo</b> — rapport prix/config souvent plus agressif<br><br><i>C'est l'argument qu'une DSI peut te sortir : il faut le connaître avant elle.</i>",lab:'y'},
+ {id:'P14',t:'Les équivalences',ty:'notion',n:2,xp:20,q:"L'équivalent du DL380 chez Dell et Lenovo, et leur outil de gestion ?",
+  a:"<b>HPE</b> — ProLiant DL380 · pendant AMD : DL385 · gestion <b>iLO</b><br><b>Dell</b> — PowerEdge <b>R7x0</b> (R740 → R750 → R760…) · AMD : R7x25 (ex. R7625) · gestion <b>iDRAC</b><br><b>Lenovo</b> — ThinkSystem <b>SR650</b> (V3…) · AMD : SR665 · gestion <b>XClarity Controller</b>",lab:'g'},
+ {id:'P15',t:'Décoder « Xeon Silver 4510 »',ty:'calcul',n:3,xp:40,q:"Que dit chaque position de « Xeon Silver 4510 » ?",
+  a:"<b>Silver</b> = gamme (Bronze &lt; Silver &lt; Gold &lt; Platinum)<br><b>4</b> = niveau du processeur (3≈Bronze, 4≈Silver, 5-6≈Gold, 8-9≈Platinum)<br><b>5</b> = <b>la génération</b> ← le chiffre clé (5 = 5<sup>e</sup> gén « Emerald Rapids », 4 = 4<sup>e</sup> gén « Sapphire Rapids »)<br><b>10</b> = position dans la gamme<br><b>suffixe</b> : <b>Y</b> = Speed Select-Performance · <b>H</b> = BDD/analytique, configs 4S et 8S<br><br><b>Specs du 4510 :</b> 12 cœurs / 24 threads · 2,40 GHz base / 4,1 GHz turbo · 30 Mo de cache · TDP 150 W · DDR5-4400, 8 canaux · <b>PCIe 5.0, 80 lignes</b> · évolutivité 2S · Q4 2023 · 676 $ conseillé.<br><br><i>Décodage position par position : reconstruction appuyée sur des exemples réels sourcés, pas une citation directe du tableau Intel.</i>",lab:'y'},
+ {id:'P16',t:'Le piège du branding ⭐',ty:'piege',n:3,xp:40,q:"Un « 5e génération » est-il toujours du silicium 5e gén ?",
+  a:"<b>Non.</b> Certains SKU <b>Bronze/Silver estampillés « 5<sup>e</sup> génération »</b> utilisent en réalité du <b>silicium Sapphire Rapids (4<sup>e</sup> gén)</b> et conservent 1,875 Mo de cache L3 par cœur.<br><br>Le « 5 » reflète le <b>branding commercial</b>, pas toujours la génération technique.<br><br>À savoir si un client compare finement deux références.",lab:'y'},
+ {id:'P17',t:'Décoder « EPYC 9354 »',ty:'calcul',n:3,xp:40,q:"Que dit chaque position d'une référence EPYC (série 9004/9005) ?",
+  a:"<b>9</b> = <b>segment / plateforme</b> — série 9000 sur socket SP5 (le haut de gamme actuel ; l'ancienne série 7002/7003 « Rome/Milan » était en 7xxx).<br><b>3 5</b> = <b>positionnement</b> dans la série (grossièrement : plus c'est haut, plus il y a de cœurs / de perf).<br><b>4</b> = <b>la génération Zen</b> ← le chiffre clé : <b>4 = Zen 4 « Genoa »</b>, <b>5 = Zen 5 « Turin »</b>.<br><b>Suffixe</b> : <b>P</b> = optimisé mono-socket (1P) · <b>X</b> = gros cache 3D V-Cache (bases de données) · <b>F</b> = haute fréquence par cœur · <b>aucun</b> = standard.<br><br><i>Logique analogue à Intel mais inversée : chez EPYC le dernier chiffre = la génération ; chez Xeon c'est le 2<sup>e</sup>. Positionnement des chiffres du milieu = repère de terrain, à confirmer sur la fiche AMD.</i>",lab:'y'},
+ {id:'P18',t:'EPYC vs Xeon — le nom ne suffit pas',ty:'reflexe',n:2,xp:30,q:"Face à « EPYC 9354P » et « Xeon Gold 6538 », que compares-tu vraiment ?",
+  a:"Pas les noms — les <b>specs qui comptent pour la charge du client</b> : nombre de <b>cœurs</b>, <b>fréquence</b>, <b>canaux mémoire</b> (bande passante), <b>lignes PCIe</b>, <b>TDP</b> (conso/chaleur) et surtout le <b>mode de licensing</b> (au cœur → plus de cœurs = plus de licence).<br><br>Le <b>P</b> de 9354<b>P</b> dit « mono-socket » : inutile de proposer un bi-socket si un seul CPU suffit — tu économises le matériel <b>et</b> la facture logicielle (rappel du piège bi-socket P09).",lab:'g'}
+ ]
+},
+{id:'10',t:'PC & CPU client',d:'infra',obj:"Arrêter de poser la mauvaise question.",
+ src:"Guides constructeurs et comparatifs 2025-2026 (Croma, Evetech, LaptopOutlet, Acemagic).",
+ cards:[
+ {id:'U01',t:'Les 3 familles',ty:'notion',n:1,xp:10,q:"Les trois familles de postes ?",
+  a:"<b>Portable 14\" bureautique</b> — ton standard : Ultra 5 / 16 Go / 512 Go<br><b>Fixe / mini-PC</b> — penser au <b>support VESA</b> derrière l'écran (souvent oublié, très apprécié)<br><b>Workstation</b> — CPU haut de gamme + GPU pro : CAO, calcul, montage. <b>Catégorie à part.</b>",lab:'g'},
+ {id:'U02',t:'Comparer à tier égal ⭐',ty:'piege',n:3,xp:40,q:"« Ultra 7 ou Ryzen 5 ? » — que répondre ?",
+  a:"<b>La question est mal posée.</b><br><br>Les gammes sont <b>symétriques</b> : Ultra 5 ↔ Ryzen 5 · Ultra 7 ↔ Ryzen 7 · Ultra 9 ↔ Ryzen 9.<br><br>Un Ultra 7 bat un Ryzen 5 <b>parce qu'il est un cran au-dessus</b>, pas parce qu'Intel bat AMD.",lab:'g'},
+ {id:'U03',t:'À tier égal',ty:'notion',n:2,xp:20,q:"Qui gagne entre Ultra 7 et Ryzen 7 ?",
+  a:"<b>Aucun universellement.</b> Grossièrement équivalents en tier, ils se départagent <b>selon la charge de travail</b>.<br><br>→ comparer sur benchmark, pour l'application précise du client.",lab:'g'},
+ {id:'U04',t:'Les suffixes',ty:'notion',n:2,xp:20,q:"U, H, HX — que veulent dire ces suffixes ?",
+  a:"<b>U</b> = basse conso (15-28 W) → ultrabooks, <b>le standard du parc pro</b> (autonomie, chaleur maîtrisée).<br><b>H</b> = mobile haute perf (35-55 W) → gaming / créateur.<br><br>Côté AMD : <b>U / HS / HX</b> analogues.",lab:'g'},
+ {id:'U05',t:'Le NPU',ty:'notion',n:2,xp:20,q:"Ce qui change avec Core Ultra / Ryzen AI ?",
+  a:"Un <b>NPU dédié</b> à l'IA locale, à côté des cœurs performance et efficience.<br><br>→ argument qui commence à compter (Copilot, IA embarquée).",lab:'g'},
+ {id:'U06',t:'Autonomie AMD',ty:'notion',n:1,xp:10,q:"Une tendance d'autonomie à connaître ?",
+  a:"Les portables Ryzen tiennent souvent <b>1 à 2 h de plus</b> en usage mixte que les équivalents Intel, avec un fonctionnement plus frais en châssis fin.<br><br><i>Tendance de marché — dépend de l'intégration OEM, à vérifier modèle par modèle.</i>",lab:'y'},
+ {id:'U07',t:'La bonne question',ty:'reflexe',n:3,xp:40,q:"Que demander au lieu de « Intel ou AMD ? »",
+  a:"« <b>Quel usage, quelle autonomie visée, quel budget ?</b> »<br><br>→ détermine d'abord le <b>tier</b> (5 bureautique / 7 exigeant),<br>puis le <b>suffixe</b> (U en portable pro),<br>et <b>seulement ensuite</b> la marque, tranchée sur benchmark.",lab:'g'}
+ ]
+},
+{id:'11',t:'PCIe',d:'infra',obj:"Savoir si les cartes du client tiendront dans le serveur devisé.",
+ src:"Spécifications PCI-SIG / documentation technique.",
+ cards:[
+ {id:'E01',t:'Lane',ty:'notion',n:2,xp:20,q:"Qu'est-ce qu'une lane PCIe ?",
+  a:"Un canal de <b>2 paires de fils</b> — une émission, une réception → communication <b>full-duplex</b>.<br><br>Regroupées en x1, x4, x8, x16.",lab:'g'},
+ {id:'E02',t:'Le piège du slot ⭐',ty:'piege',n:3,xp:30,q:"Un slot x16 = 16 lanes ?",
+  a:"<b>Pas forcément.</b><br><br>Le slot <b>physique</b> (la taille du connecteur) ≠ les lanes <b>électriques</b> réellement câblées.<br>Un slot qui ressemble à un x16 peut n'en câbler que 4 ou 8 → vérifier la fiche de la carte mère.",lab:'g'},
+ {id:'E03',t:'Générations',ty:'calcul',n:2,xp:20,q:"Les débits par lane, génération par génération ?",
+  a:"Doublés à chaque génération :<br><b>Gen3</b> 8 GT/s (~1 Go/s)<br><b>Gen4</b> 16 GT/s (~2 Go/s)<br><b>Gen5</b> 32 GT/s (~4 Go/s ; <b>x16 ≈ 64 Go/s</b>)<br><b>Gen6</b> 64 GT/s (~8 Go/s)",lab:'g'},
+ {id:'E04',t:"L'encodage",ty:'notion',n:3,xp:30,q:"Pourquoi le saut d'efficacité en Gen3 ?",
+  a:"Changement d'encodage :<br><b>8b/10b</b> (20 % d'overhead) en Gen1/Gen2<br>→ <b>128b/130b</b> (~1,5 %) à partir de Gen3.",lab:'g'},
+ {id:'E05',t:'Compatibilité',ty:'notion',n:1,xp:10,q:"Une carte Gen3 dans un slot Gen4 ?",
+  a:"<b>Fonctionne</b> — compatibilité <b>ascendante et descendante</b>.<br><br>Mais l'ensemble tourne à la vitesse du <b>composant le plus lent</b>.",lab:'g'},
+ {id:'E06',t:'Impact devis',ty:'reflexe',n:3,xp:30,q:"Le lien entre PCIe et le devis serveur ?",
+  a:"Le nombre de <b>lignes PCIe du CPU</b> limite le nombre de cartes rapides : RAID, réseau 25/100 Gb, NVMe, GPU.<br><br><b>Ex. :</b> Xeon 4510 = <b>80 lignes PCIe 5.0</b> par CPU, cumulables en bi-socket.",lab:'g'}
+ ]
+},
+{id:'12',t:'Onduleurs',d:'energie',obj:"Dimensionner sans se tromper et sans sur-promettre.",
+ src:"Documentation Eaton (topologies), white paper Schneider/APC, guides de dimensionnement UPS 2025-2026.",
+ reserve:"PF de sortie et table d'autonomie du modèle précis → constructeur uniquement.",
+ cards:[
+ {id:'O01',t:'Les 3 topologies',ty:'notion',n:1,xp:20,q:"Les trois topologies, par protection croissante ?",
+  a:"<b>Standby / offline</b> (basique) &lt; <b>line-interactive</b> &lt; <b>online double conversion</b>.<br><br>En entreprise, le choix se fait entre les <b>deux dernières</b>.",lab:'g'},
+ {id:'O02',t:'Line-interactive',ty:'notion',n:2,xp:20,q:"Comment marche le line-interactive, et sa limite ?",
+  a:"Corrige la tension via un transformateur à prises <b>sans passer sur batterie</b> pour les petites variations ; bascule en <b>2-10 ms</b> en cas de coupure.<br>Plus efficace, moins cher, <b>jusqu'à ~5000 VA</b>.<br><br><b>Limite :</b> ne filtre pas tout (bruit, harmoniques, fréquence) et use les batteries si le secteur est instable.<br><br>→ postes, petits serveurs, réseau.",lab:'g'},
+ {id:'O03',t:'Online double conversion',ty:'notion',n:2,xp:20,q:"Ce qui rend l'online double conversion unique ?",
+  a:"Conversion <b>permanente AC → DC → AC</b> : la charge n'est <b>jamais</b> alimentée directement par le secteur.<br>→ <b>temps de transfert nul</b> + filtrage de <b>toutes</b> les anomalies.<br><br><b>Contreparties :</b> prix, consommation, chaleur (→ refroidissement).<br><br>→ serveurs critiques, baies, secteur « sale ».",lab:'g'},
+ {id:'O04',t:'VA ≠ Watts ⭐',ty:'calcul',n:3,xp:40,q:"Quelle est la relation VA / Watts, et sur quoi dimensionner ?",
+  a:"<b>W = VA × facteur de puissance (PF)</b> · <b>VA = W ÷ PF</b><br><br>Le marketing met en avant les <b>VA</b> (le chiffre le plus élevé). <b>Dimensionner sur les Watts.</b><br><br><i>Exemple :</i> « 1500 VA » à PF 0,7 → <b>1050 W</b> réels. « 1000 VA » à PF 0,95 → <b>950 W</b>. Quasi équivalents malgré 500 VA d'écart affiché.<br><br><b>PF de sortie des onduleurs :</b> souvent 0,7 à 0,9 (proche de 1,0 sur le premium).<br><b>PF des charges IT récentes</b> (alims PFC) : 0,95-0,99 ; <b>0,9</b> = estimation prudente en IT mixte non mesuré.",lab:'g'},
+ {id:'O05',t:'Autonomie',ty:'calcul',n:3,xp:40,q:"Les deux formules d'autonomie ?",
+  a:"<b>Wh = Tension (V) × Capacité (Ah) × nb batteries</b><br><b>Autonomie (h) ≈ (Wh × rendement × dérating) ÷ charge (W)</b><br><br><i>Exemple sourcé :</i> batterie 24 V / 9 Ah = <b>216 Wh</b> ; charge 100 W ; rendement 0,9 → 216 × 0,9 / 100 ≈ <b>1,94 h</b>.<br><br><i>Exemple ML110 :</i> 300 W réels, 432 Wh (24 V × 18 Ah), rendement 0,85 → 432 × 0,85 / 300 ≈ <b>1,2 h</b> — <b>mais lire O06 avant d'annoncer ce chiffre.</b>",lab:'g'},
+ {id:'O06',t:'Pourquoi le calcul est optimiste ⭐',ty:'piege',n:3,xp:50,q:"Pourquoi ne jamais s'engager sur une autonomie calculée ?",
+  a:"<b>Peukert</b> — une batterie plomb délivre <b>moins</b> de capacité en décharge rapide (un onduleur décharge en minutes = régime élevé). Exposant typique <b>1,1-1,3</b> au plomb, <b>~1,05</b> au lithium. Ignorer l'effet = <b>déficit d'autonomie de 15 à 25 %</b> en coupure réelle.<br><br><b>Température</b> — ordre de grandeur d'ingénierie : <b>~1 % de capacité perdue par °C</b> sous 25 °C.<br><br><b>Vieillissement / DoD</b> — dimensionner sur <b>80 %</b> de capacité.<br><br><b>Non-linéarité</b> — l'autonomie décroît de façon non linéaire aux charges élevées.<br><br>→ <b>La valeur engageante vient de la table d'autonomie du constructeur</b> (APC, Eaton, Vertiv), Peukert déjà intégré. Le tableur sert à <b>estimer et comparer</b>, pas à s'engager.",lab:'y'},
+ {id:'O07',t:'La formule Ah',ty:'calcul',n:3,xp:40,q:"La formule qui dimensionne la batterie ?",
+  a:"<b>Ah = (Charge W × Autonomie h) ÷ (V × rendement × DoD)</b><br><br><i>Exemple complet — charge 600 W (illustration, pas une mesure) :</i><br>VA = 600 ÷ 0,9 = <b>667 VA</b> · marge ×1,25 → <b>833 VA</b> (et rating ≥ 600 × 1,25 = <b>750 W</b>)<br>Cible 10 min = 0,167 h · batterie 48 V · rendement 0,9 · DoD 0,8<br><b>Ah = (600 × 0,167) ÷ (48 × 0,9 × 0,8) = 100 ÷ 34,56 = 2,9 Ah</b><br><br><i>Vérification inverse :</i> 48 × 2,9 = 139 Wh nominaux → utile = 139 × 0,9 × 0,8 = 100 Wh → 100 ÷ 600 = 0,167 h = <b>10 min</b> ✓",lab:'g'},
+ {id:'O08',t:"L'étape 1 qu'on saute",ty:'reflexe',n:3,xp:40,q:"Pourquoi mesurer la charge plutôt que lire les étiquettes ?",
+  a:"Les <b>étiquettes constructeur surestiment</b> : s'y fier conduit à <b>surdimensionner de 30 à 50 %</b>.<br><br>→ mesurer la charge réelle en <b>W</b>, au wattmètre ou à la pince. C'est l'étape 1, et c'est celle qu'on saute.",lab:'g'},
+ {id:'O09',t:"L'autonomie est une décision client",ty:'reflexe',n:2,xp:30,q:"Qui fixe l'autonomie cible d'un onduleur ?",
+  a:"<b>Le client.</b><br><br>10-15 min (sauvegarde du travail + arrêt propre) ou pont vers un groupe électrogène ?<br><br><i>C'est le RPO/RTO du module 06 appliqué à l'électricité : le client fixe le niveau, toi tu chiffres la conséquence.</i>",lab:'g'}
+ ],
+ check:{t:'Dimensionner un onduleur — 7 étapes',items:[
+  "<b>1 · Mesurer</b> la charge réelle en <b>W</b> au wattmètre / à la pince <i>— les étiquettes surestiment : +30 à 50 % de surdimensionnement</i>",
+  "<b>2 · Convertir</b> : VA = W ÷ PF <i>(0,9 si IT mixte non mesuré)</i>",
+  "<b>3 · Marger</b> : ×1,25 (critique) à ×1,4 (croissance) · viser 60-80 % de charge · absorber l'inrush (3 à 10× le nominal, quelques ms) · <b>vérifier le rating en Watts</b>, pas seulement les VA",
+  "<b>4 · Topologie</b> selon la criticité <i>(line-interactive vs online)</i>",
+  "<b>5 · Autonomie cible</b> = <b>décision client</b> <i>— 10-15 min, ou pont vers groupe électrogène</i>",
+  "<b>6 · Batterie</b> : Ah = (Charge W × Autonomie h) ÷ (V × rendement × DoD 0,8)",
+  "<b>7 · Valider</b> sur la <b>table d'autonomie du modèle constructeur</b>"]}
+},
+
+{id:'13',t:'Découverte & écoute active',d:'soft',obj:"Faire parler le client plus que toi, et entendre le vrai besoin derrière la demande.",
+ note:"C'est le socle de tout le reste : sans découverte, tu argumentes à l'aveugle. La méthode SPIN (module 02) en est une application vente IT.",
+ cards:[
+ {id:'D01',t:'Ouverte / fermée / alternative',ty:'methode',n:2,xp:20,q:"Les trois types de questions, et quand les utiliser ?",
+  a:"<b>Ouverte</b> (« comment… ? », « qu'est-ce qui… ? ») → fait <b>parler</b>, sert la découverte.<br><b>Fermée</b> (oui/non) → <b>verrouille</b> un point, valide, cadre.<br><b>Alternative</b> (« plutôt A ou B ? ») → <b>oriente vers un oui</b>, utile en conclusion.<br><br>Ordre type : ouvrir large, refermer pour valider.",lab:'y'},
+ {id:'D02',t:'La règle 70/30',ty:'reflexe',n:1,xp:20,q:"Qui doit parler le plus pendant un rendez-vous de découverte ?",
+  a:"Le <b>client</b> — vise ~<b>70 % lui / 30 % toi</b>.<br><br>Un vendeur qui monopolise la parole ne découvre rien et n'apprend rien à placer. Ta valeur en découverte, c'est la <b>qualité de tes questions</b>, pas ton monologue.",lab:'o'},
+ {id:'D03',t:'Écoute active & reformulation',ty:'methode',n:2,xp:20,q:"Comment prouver au client que tu l'as écouté ?",
+  a:"En <b>reformulant</b> : « Si je comprends bien, votre priorité c'est… c'est ça ? »<br><br>La reformulation : (1) prouve l'écoute, (2) fait préciser, (3) donne au client le sentiment d'être compris — la base de la confiance. Complète avec des signaux d'écoute et une vraie prise de notes.",lab:'y'},
+ {id:'D04',t:'Le silence, outil de vente',ty:'reflexe',n:2,xp:30,q:"Après une question importante, que faire ?",
+  a:"<b>Te taire.</b> Laisser le silence travailler.<br><br>Le réflexe débutant est de meubler ou de répondre à sa propre question. Le silence pousse le client à <b>développer</b> — c'est souvent la 2<sup>e</sup> phrase, après le blanc, qui contient l'information utile.",lab:'y'},
+ {id:'D05',t:'SIMAC — structurer l\'entretien',ty:'methode',n:2,xp:20,q:"Que recouvre la méthode SIMAC ?",
+  a:"Une trame d'entretien / d'argumentaire :<br><b>S</b>ituation (le contexte du client) · <b>I</b>dée (ta proposition en une phrase) · <b>M</b>écanisme (comment ça marche concrètement) · <b>A</b>vantages (bénéfices pour lui) · <b>C</b>onclusion (l'engagement).<br><br><i>Méthode d'entretien classique (héritage IBM), largement enseignée — trame, pas dogme.</i>",lab:'y'},
+ {id:'D06',t:'Besoin exprimé ≠ besoin réel',ty:'reflexe',n:3,xp:30,q:"Un client demande « un devis pour 5 disques ». Que fais-tu ?",
+  a:"Tu <b>creuses le pourquoi</b> avant de chiffrer — exactement le réflexe « le disque est un symptôme » (module 03).<br><br>La demande énoncée est rarement le besoin réel. Ton métier n'est pas de <b>prendre la commande</b>, c'est de <b>comprendre le problème</b> — c'est là que tu deviens conseiller, pas preneur d'ordres.",lab:'o'}
+ ],
+ check:{t:'Séquence de découverte universelle',items:[
+  "Contexte : « Parlez-moi de votre organisation, votre activité »",
+  "Situation actuelle : « Comment faites-vous aujourd'hui ? »",
+  "Problèmes / irritants : « Qu'est-ce qui vous agace / vous inquiète là-dedans ? »",
+  "Conséquences : « Et concrètement, ça vous coûte quoi ? » <i>(l'Implication SPIN)</i>",
+  "Projection : « Idéalement, à quoi ressemblerait la bonne solution ? »",
+  "Décision : « Qui décide, sur quels critères, dans quel délai, quel budget ? »"]}
+},
+
+{id:'14',t:'SONCAS — les 6 motivations',d:'soft',obj:"Reconnaître ce qui fait acheter CE client, et argumenter sur SON levier plutôt que sur le tien.",
+ src:"Typologie de motivations d'achat, méthode commerciale reconnue et largement enseignée. Modèle pédagogique — pas une taxonomie scientifique.",
+ cards:[
+ {id:'Y01',t:'SONCAS, c\'est quoi',ty:'notion',n:1,xp:10,q:"Que désigne l'acronyme SONCAS ?",
+  a:"Les <b>6 grands ressorts</b> qui poussent à acheter :<br><b>S</b>écurité · <b>O</b>rgueil · <b>N</b>ouveauté · <b>C</b>onfort · <b>A</b>rgent · <b>S</b>ympathie.<br>(variante <b>SONCASE</b> : + <b>É</b>cologie).<br><br>Chaque client a un ressort <b>dominant</b> et un secondaire. Vendre, c'est parler à SON ressort — pas dérouler tous tes arguments.",lab:'y'},
+ {id:'Y02',t:'S — Sécurité',ty:'notion',n:2,xp:20,q:"Comment reconnaître et adresser un profil Sécurité ?",
+  a:"<b>Besoin d'être rassuré.</b> Mots-signaux : « fiable », « garantie », « risque », « et si ça tombe en panne ? ».<br><br><b>Argumente :</b> références clients, garanties, SAV, sauvegarde, redondance, preuves. C'est le profil le plus courant chez un dirigeant de PME sur l'IT.",lab:'y'},
+ {id:'Y03',t:'O — Orgueil',ty:'notion',n:2,xp:20,q:"Comment reconnaître et adresser un profil Orgueil ?",
+  a:"<b>Besoin de valorisation, de standing.</b> Mots : « image », « leader », « haut de gamme », « le meilleur ».<br><br><b>Argumente :</b> l'exclusivité, le premium, ce que ça dit de lui, être équipé « comme les grands ». Flatter sans flagornerie.",lab:'y'},
+ {id:'Y04',t:'N — Nouveauté',ty:'notion',n:2,xp:20,q:"Comment reconnaître et adresser un profil Nouveauté ?",
+  a:"<b>Curiosité, goût du changement.</b> Mots : « nouveau », « innovant », « dernière génération », « IA ».<br><br><b>Argumente :</b> l'innovation, le NPU / Copilot, la dernière techno, le fait d'être en avance. Attention à ne pas survendre le gadget.",lab:'y'},
+ {id:'Y05',t:'C — Confort',ty:'notion',n:2,xp:20,q:"Comment reconnaître et adresser un profil Confort ?",
+  a:"<b>Recherche de simplicité et de tranquillité.</b> Mots : « simple », « pratique », « sans prise de tête », « clé en main ».<br><br><b>Argumente :</b> le gain de temps, l'installation gérée, l'infogérance, « vous n'avez plus à y penser ». Très puissant en prestation de service.",lab:'y'},
+ {id:'Y06',t:'A — Argent',ty:'notion',n:2,xp:20,q:"Comment reconnaître et adresser un profil Argent ?",
+  a:"<b>Logique de rentabilité / d'économie.</b> Mots : « prix », « budget », « rentable », « retour sur investissement ».<br><br><b>Argumente :</b> le ROI, le coût évité (une panne, une journée d'arrêt), le TCO, le lissage budgétaire. <b>Argent ≠ le moins cher</b> : c'est le meilleur rapport valeur/coût.",lab:'y'},
+ {id:'Y07',t:'S — Sympathie (+ É — Écologie)',ty:'notion',n:2,xp:20,q:"Les deux derniers ressorts ?",
+  a:"<b>Sympathie</b> : la relation, le feeling, le plaisir d'acheter à quelqu'un qu'on apprécie. Le seul levier où <b>le produit, c'est toi</b> — d'où l'importance de la posture et du suivi.<br><br><b>Écologie</b> (SONCASE) : impact environnemental, matériel durable/reconditionné, consommation. Ressort en montée, surtout côté grands comptes et collectivités.",lab:'y'},
+ {id:'Y08',t:'Détecter le levier dominant',ty:'reflexe',n:3,xp:30,q:"Comment savoir sur quel ressort appuyer ?",
+  a:"Tu ne <b>devines</b> pas, tu <b>écoutes</b> : les mots qu'il répète, ce qui le fait réagir, ses questions.<br><br>Puis tu <b>testes</b> : lance un argument Sécurité, un argument Argent — observe lequel accroche. Le ressort dominant se révèle à ses réactions, pas à son statut.",lab:'o'},
+ {id:'Y09',t:'CAP × SONCAS',ty:'reflexe',n:3,xp:40,q:"Comment combiner l'argumentation et la motivation ?",
+  a:"Tu prends ton bénéfice (CAP) et tu le <b>formules dans le ressort du client</b> :<br><br>Même produit — un serveur avec sauvegarde :<br>→ <b>Sécurité</b> : « vos données sont récupérables même après un ransomware »<br>→ <b>Argent</b> : « une journée d'arrêt vous coûte X, ça l'évite »<br>→ <b>Confort</b> : « la restauration est automatique, vous n'y pensez plus »<br><br>Un seul produit, trois discours. C'est <b>ça</b>, vendre.",lab:'y'}
+ ]
+},
+
+{id:'15',t:'CAP — argumenter juste',d:'soft',obj:"Ne jamais énoncer une caractéristique sans la traduire en bénéfice pour CE client.",
+ src:"Méthode d'argumentation classique (CAP / CAB), largement enseignée.",
+ cards:[
+ {id:'A01',t:'C — A — P',ty:'methode',n:1,xp:10,q:"Que recouvrent les trois lettres de CAP ?",
+  a:"<b>C</b>aractéristique : le fait technique brut (« 2 alimentations »).<br><b>A</b>vantage : ce que ça apporte en général (« tolérance à une panne d'alim »).<br><b>P</b>reuve : ce qui rend crédible (démo, référence, chiffre, essai).<br><br>Variante <b>CAB</b> : le B de <b>Bénéfice</b> = l'avantage traduit pour CE client précis.",lab:'y'},
+ {id:'A02',t:'On achète un bénéfice',ty:'reflexe',n:2,xp:30,q:"Pourquoi une caractéristique seule ne vend pas ?",
+  a:"Parce que le client n'achète pas un <b>fait technique</b>, il achète <b>ce que ça change pour lui</b>.<br><br>« RAID 6 » ne vend rien. « Si un disque lâche pendant la nuit, vous travaillez quand même le lendemain » vend. <b>Réflexe : à chaque caractéristique, ajoute « …ce qui veut dire pour vous que… ».</b>",lab:'y'},
+ {id:'A03',t:'La preuve',ty:'notion',n:2,xp:20,q:"Qu'est-ce qui transforme un avantage en argument crédible ?",
+  a:"La <b>preuve</b> : une démonstration, une <b>référence client</b> comparable, un chiffre vérifiable, un essai, une garantie écrite.<br><br>Sans preuve, ton avantage n'est qu'une <b>promesse de vendeur</b>. La preuve la plus forte : « une entreprise comme la vôtre, juste à côté, a fait exactement ça ».",lab:'y'},
+ {id:'A04',t:'CAP + SONCAS',ty:'reflexe',n:3,xp:30,q:"Comment personnaliser un argument CAP ?",
+  a:"En choisissant le <b>bénéfice qui parle à son ressort SONCAS</b> (module 14). La caractéristique et la preuve ne changent pas ; le <b>bénéfice</b>, si.<br><br>C'est ce qui sépare l'argumentaire récité de l'argumentation qui touche.",lab:'y'},
+ {id:'A05',t:'Un seul argument qui tue',ty:'piege',n:2,xp:20,q:"Faut-il donner tous ses arguments ?",
+  a:"<b>Non.</b> Noyer le client sous 10 arguments <b>dilue</b> le plus fort et donne l'impression de vouloir convaincre à tout prix.<br><br>Sélectionne les <b>2-3 bénéfices</b> alignés sur son ressort, appuie-les de preuves, et garde des munitions pour les objections. La force est dans le tri, pas dans le volume.",lab:'o'}
+ ]
+},
+
+{id:'16',t:'Objections & prix — CRAC',d:'soft',obj:"Transformer l'objection en avancée, et tenir son prix sans jamais s'excuser.",
+ src:"Traitement d'objection en 4 temps (CRAC), méthode largement enseignée.",
+ cards:[
+ {id:'J01',t:'L\'objection = un signal',ty:'reflexe',n:1,xp:20,q:"Que signifie une objection ?",
+  a:"Un <b>signal d'intérêt</b>, pas un refus. Celui qui objecte <b>s'implique</b> — le vrai « non » est le silence poli de celui qui ne rappellera jamais.<br><br>Accueille l'objection avec plaisir : « bonne question ». Elle te dit exactement où lever le frein.",lab:'y'},
+ {id:'J02',t:'CRAC en 4 temps',ty:'methode',n:2,xp:20,q:"Les 4 étapes du traitement d'une objection ?",
+  a:"<b>C</b>reuser : « qu'est-ce qui vous fait dire ça ? » — comprendre la vraie objection.<br><b>R</b>eformuler : « si je comprends, votre crainte c'est… » — montrer qu'on a compris, isoler.<br><b>A</b>rgumenter : répondre précisément (CAP).<br><b>C</b>ontrôler : « ça répond à votre question ? » — verrouiller avant d'avancer.",lab:'y'},
+ {id:'J03',t:'« C\'est trop cher »',ty:'methode',n:2,xp:30,q:"La première chose à faire face à « c'est trop cher » ?",
+  a:"<b>Ne pas baisser le prix.</b> D'abord <b>creuser</b> : « trop cher par rapport à quoi ? » — à un concurrent ? à un budget ? à la valeur perçue ?<br><br>Chaque cas a une réponse différente. Baisser tout de suite, c'est avouer que ton prix était gonflé <b>et</b> détruire ta marge (module 19).",lab:'y'},
+ {id:'J04',t:'Fractionner / relativiser',ty:'calcul',n:2,xp:20,q:"Comment rendre un prix acceptable sans le baisser ?",
+  a:"<b>Le ramener à une échelle parlante</b> et le <b>comparer au coût du problème</b> :<br>« 3 600 € sur 3 ans, c'est <b>3,30 €/jour</b> — le prix d'un café pour que votre serveur ne s'arrête jamais. »<br>« Une journée d'arrêt vous coûte combien, déjà ? »<br><br>Tu ne changes pas le prix, tu changes le <b>point de comparaison</b>.",lab:'y'},
+ {id:'J05',t:'Ne jamais s\'excuser du prix',ty:'reflexe',n:2,xp:30,q:"Sur quel ton annonce-t-on son prix ?",
+  a:"<b>Posément, sans broncher, puis on se tait.</b> Si tu annonces ton prix en te dandinant ou en enchaînant « mais on peut voir… », tu signales toi-même qu'il est négociable et injustifié.<br><br>Ton prix est le juste reflet de la valeur que tu viens de démontrer. Assume-le.",lab:'o'},
+ {id:'J06',t:'L\'objection cachée',ty:'piege',n:3,xp:30,q:"La première objection est-elle la vraie ?",
+  a:"<b>Souvent non.</b> « C'est trop cher » cache parfois « je n'ai pas compris la valeur », « je ne décide pas seul », ou « je n'ai pas confiance ».<br><br>D'où le <b>Creuser</b> du CRAC : tant que tu n'as pas la <b>vraie</b> objection, tu argumentes à côté. « Au-delà du prix, y a-t-il autre chose qui vous retient ? »",lab:'o'}
+ ]
+},
+
+{id:'17',t:'Conclure',d:'soft',obj:"Repérer le bon moment, oser demander l'engagement, et se taire après le oui.",
+ src:"Techniques de conclusion classiques. Nuance vente complexe cohérente avec le module 02 (SPIN).",
+ cards:[
+ {id:'K01',t:'Les signaux d\'achat',ty:'reflexe',n:2,xp:30,q:"Comment savoir que c'est le moment de conclure ?",
+  a:"Le client <b>se projette</b> : il pose des questions de <b>détail</b> (délai de livraison, modalités, garantie), il dit « quand », il change de posture, il fait le tour du propriétaire.<br><br>Ces <b>signaux d'achat</b> disent : « j'y suis presque ». Arrête d'argumenter — <b>conclus</b>. Continuer à vendre après le signal, c'est risquer de rouvrir un doute.",lab:'y'},
+ {id:'K02',t:'Oser demander',ty:'reflexe',n:1,xp:20,q:"L'erreur n°1 en conclusion ?",
+  a:"<b>Ne pas demander l'engagement.</b> Beaucoup de ventes meurent parce que le vendeur, par peur du « non », ne conclut jamais explicitement et attend que le client le fasse à sa place.<br><br>Conclure, c'est <b>oser la question</b>. « On part là-dessus ? » Le pire qu'il puisse dire, c'est « pas encore » — et là tu as une objection à traiter.",lab:'o'},
+ {id:'K03',t:'La conclusion alternative',ty:'methode',n:2,xp:20,q:"Une technique pour faciliter le oui ?",
+  a:"Proposer un <b>choix entre deux oui</b> plutôt qu'un oui/non :<br>« On part sur le 16 Go ou le 32 Go ? » · « Livraison mardi ou jeudi ? »<br><br>Les deux réponses valident l'achat. À manier avec finesse : ça aide un client déjà décidé, ça braque un client qui hésite encore.",lab:'y'},
+ {id:'K04',t:'L\'engagement progressif',ty:'methode',n:2,xp:20,q:"Comment conclure une vente complexe qu'on ne signe pas en une fois ?",
+  a:"Par des <b>micro-engagements datés</b> : « je vous envoie le chiffrage jeudi, on se rappelle vendredi 14 h ? »<br><br>Chaque petit oui rapproche du grand. C'est l'<b>advance</b> de SPIN (module 02) : en vente complexe, on ne « closer » pas, on fait <b>avancer</b> étape par étape.",lab:'y'},
+ {id:'K05',t:'Se taire après le oui',ty:'piege',n:2,xp:30,q:"Que faire juste après un accord ?",
+  a:"<b>Rien. Se taire.</b> Confirmer les prochaines étapes, remercier, et <b>arrêter de vendre</b>.<br><br>Le réflexe fatal est de continuer à argumenter (« et en plus… ») : tu risques de réveiller un doute ou de rouvrir la négociation. Le oui obtenu, tu <b>verrouilles</b>, tu ne rejoues pas la partie.",lab:'y'},
+ {id:'K06',t:'Conclure ≠ forcer',ty:'reflexe',n:3,xp:30,q:"Le closing agressif est-il efficace en vente à enjeu ?",
+  a:"<b>Non</b> — rappel du module 02 : en vente complexe, la pression corrèle <b>négativement</b> avec le succès. Le client B2B a une mémoire et un lendemain.<br><br>Conclure, c'est <b>rendre le oui facile</b> (lever le dernier frein, proposer l'étape suivante), pas <b>arracher</b> une signature. La confiance vaut plus qu'une commande forcée que tu paieras au SAV.",lab:'y'}
+ ]
+},
+
+{id:'18',t:'Prospection & prise de RDV',d:'soft',obj:"Au téléphone, vendre le rendez-vous — pas le produit.",
+ note:"En prospection téléphonique, chaque phrase a un seul but : décrocher le RDV. Le produit se vend en face, pas au combiné.",
+ cards:[
+ {id:'Z01',t:'L\'objectif du phoning',ty:'reflexe',n:1,xp:20,q:"Que vends-tu au téléphone en prospection ?",
+  a:"<b>Le rendez-vous, pas le produit.</b><br><br>Dérouler ton offre au téléphone, c'est donner au prospect toutes les raisons de dire « envoyez une doc » et de raccrocher. Ton unique but : obtenir <b>20 minutes en face</b>. Tout le reste attend.",lab:'o'},
+ {id:'Z02',t:'L\'accroche en 3 temps',ty:'methode',n:2,xp:20,q:"La structure d'une accroche téléphonique ?",
+  a:"<b>(1) Contexte factuel</b> (le prétexte : « votre parc a 5 ans », « vous êtes sous Windows 10 ») +<br><b>(2) Bénéfice teasé</b> (« j'aide des PME comme la vôtre à anticiper le renouvellement sans exploser le budget ») +<br><b>(3) Demande de RDV en alternative</b> (« 20 minutes mardi ou jeudi ? »).<br><br>Court, factuel, orienté vers <b>une seule décision</b> : le créneau.",lab:'y'},
+ {id:'Z03',t:'Le barrage secrétaire',ty:'methode',n:2,xp:20,q:"Comment passer un standard qui filtre ?",
+  a:"<b>Bref, assuré, jamais menteur.</b> Le standard filtre les hésitants et les baratineurs.<br><br>Sois clair sur qui tu cherches et pourquoi, sans survendre ni te justifier longuement. L'assurance tranquille passe mieux que la ruse — et ne te grille pas pour la suite.",lab:'y'},
+ {id:'Z04',t:'« Envoyez une doc » / « pas le temps »',ty:'reflexe',n:2,xp:30,q:"Comment traiter les deux objections reines du phoning ?",
+  a:"<b>« Envoyez une doc »</b> → « Je pourrais, mais une doc générique ne vous concerne qu'à moitié. 20 minutes et je vous montre ce qui touche <b>votre</b> parc — mardi ou jeudi ? »<br><br><b>« Pas le temps »</b> → « Justement, c'est précisément pour vous en faire gagner que j'appelle. 20 minutes maintenant peuvent vous éviter une grosse tuile plus tard. »<br><br>Dans les deux cas : reconnaître, puis <b>ramener au RDV</b>.",lab:'y'},
+ {id:'Z05',t:'La loi des grands nombres',ty:'notion',n:2,xp:20,q:"Pourquoi la régularité bat l'intensité en prospection ?",
+  a:"Parce que la prospection est un <b>tunnel</b> : X appels → Y RDV → Z ventes. Les ratios sont assez stables ; ce qui varie, c'est le <b>volume d'entrée</b> que tu alimentes.<br><br>Prospecter un peu <b>tous les jours</b> bat le sprint occasionnel : le pipeline ne se dessèche jamais. Un « non » n'est pas un échec, c'est un pas vers le prochain « oui » — statistiquement.",lab:'o'}
+ ]
+},
+
+{id:'19',t:'Négociation',d:'soft',obj:"Défendre sa marge et ne rien lâcher sans contrepartie.",
+ src:"BATNA/ancrage : concepts sourcés (Harvard Negotiation Project ; biais d'ancrage, Tversky & Kahneman). Adages de terrain étiquetés comme tels.",
+ cards:[
+ {id:'G01',t:'Jamais de concession sans contrepartie',ty:'reflexe',n:2,xp:30,q:"La règle d'or de la négociation ?",
+  a:"<b>Toute concession s'échange, jamais ne se donne.</b><br><br>« Je peux faire un geste sur le prix <b>si</b> vous vous engagez sur le volume / la durée / le paiement comptant / une référence. »<br><br>Un rabais offert sans contrepartie enseigne au client que tes prix sont mous — et il en redemandera à chaque fois.",lab:'y'},
+ {id:'G02',t:'L\'ancrage',ty:'notion',n:3,xp:30,q:"Pourquoi le premier chiffre annoncé pèse autant ?",
+  a:"C'est l'<b>effet d'ancrage</b> : le premier nombre posé sur la table oriente inconsciemment toute la négociation autour de lui.<br><br>Conséquence : <b>annonce ta valeur haute en premier</b> (avec sa justification), plutôt que de laisser le client ancrer bas. <i>Biais cognitif documenté (Tversky & Kahneman, 1974).</i>",lab:'g'},
+ {id:'G03',t:'BATNA / MESORE',ty:'notion',n:3,xp:30,q:"Que dois-tu connaître avant d'entrer en négociation ?",
+  a:"Ta <b>MESORE</b> (meilleure solution de rechange, <i>BATNA</i> en anglais) : ce que tu fais <b>si ça ne se conclut pas</b>.<br><br>Plus ta solution de rechange est solide, plus tu négocies <b>détendu</b> — et ça se sent. Connaître aussi ton <b>point de rupture</b> (le prix sous lequel tu dis non). <i>Concept du Harvard Negotiation Project (Fisher & Ury).</i>",lab:'g'},
+ {id:'G04',t:'Le silence après le prix',ty:'reflexe',n:2,xp:30,q:"Que faire juste après avoir annoncé ton prix en négociation ?",
+  a:"<b>Te taire et soutenir le silence.</b> Le premier qui parle après l'annonce se met en position de faiblesse.<br><br>Si tu enchaînes nerveusement (« mais c'est négociable… »), tu négocies <b>contre toi-même</b> avant même que le client ait réagi.",lab:'y'},
+ {id:'G05',t:'Le coût caché de la remise',ty:'calcul',n:3,xp:40,q:"Une remise de 10 % coûte-t-elle 10 % ?",
+  a:"<b>Bien plus</b> — parce qu'elle sort <b>entièrement de ta marge</b>.<br><br>Produit vendu 100 €, acheté 80 € → marge 20 €. Une remise de 10 % (−10 €) fait tomber la marge à <b>10 € : tu perds la moitié de ta marge pour 10 % de rabais</b>. Pour gagner autant, il faudrait <b>doubler le volume</b>.<br><br>D'où le module 01 : plutôt que rogner ta marge, <b>baisse ton prix d'achat</b> (prix projet distributeur). <i>Voir l'outil « Coût de la remise ».</i>",lab:'o'},
+ {id:'G06',t:'Négocier la valeur, pas le prix',ty:'reflexe',n:2,xp:30,q:"Quand le client ne veut parler que du prix, que fais-tu ?",
+  a:"Tu <b>ramènes le débat sur la valeur</b> : ce qui est inclus, le service, le risque évité, le SAV, la relation.<br><br>Si tu acceptes de ne discuter que du chiffre, tu deviens une <b>commodité</b> comparable au moins-disant. Ta marge se défend par la <b>différence</b>, pas par l'alignement.",lab:'o'}
+ ]
+},
+
+{id:'20',t:'Mental & posture',d:'soft',obj:"Encaisser le refus, rester assertif, et transmettre la conviction.",
+ note:"Le fond technique se travaille ; la posture aussi. C'est elle qui fait la différence entre deux vendeurs qui savent la même chose.",
+ cards:[
+ {id:'W01',t:'Le refus n\'est pas personnel',ty:'reflexe',n:1,xp:20,q:"Comment encaisser un « non » ?",
+  a:"En te rappelant qu'on refuse <b>une proposition, à un instant T</b> — pas toi.<br><br>Le prospect dit non à un budget, un timing, un contexte. Le prendre personnellement, c'est se saborder pour le prochain appel. Le vendeur d'élite <b>dissocie</b> son estime de ses résultats du jour.",lab:'o'},
+ {id:'W02',t:'Ni paillasson ni hérisson',ty:'notion',n:2,xp:20,q:"C'est quoi, une posture assertive ?",
+  a:"<b>Affirmé et respectueux à la fois.</b><br>Ni <b>paillasson</b> (soumis, qui brade et dit oui à tout par peur de perdre le client), ni <b>hérisson</b> (agressif, qui force et braque).<br><br>L'assertivité : défendre son prix et son avis avec calme, dire non quand il faut, sans jamais manquer de respect. C'est ce qui inspire <b>confiance</b>.",lab:'y'},
+ {id:'W03',t:'Vendre = transférer une conviction',ty:'reflexe',n:2,xp:30,q:"Ce qui passe vraiment dans une vente, au-delà des arguments ?",
+  a:"Ton <b>enthousiasme</b> et ta <b>conviction</b>. Si tu ne crois pas à ce que tu vends, ça s'entend ; si tu y crois, ça se transmet — c'est la <b>congruence</b>.<br><br><i>« La vente est un transfert d'enthousiasme » — formule attribuée à plusieurs formateurs (dont Michael Aguilar), pas un fait mesuré. Vraie sur le terrain, à porter comme un principe, pas une preuve.</i>",lab:'r'},
+ {id:'W04',t:'Préparation = confiance',ty:'reflexe',n:1,xp:20,q:"D'où vient l'assurance en rendez-vous ?",
+  a:"De la <b>préparation</b>, pas du charisme inné.<br><br>Connaître le client, son secteur, son parc, tes chiffres, tes réponses aux objections probables : c'est ça qui te rend calme et crédible. L'improvisation se voit ; la maîtrise se sent. C'est aussi tout le sens de cette Academy.",lab:'o'},
+ {id:'W05',t:'La fortune est dans le suivi',ty:'reflexe',n:2,xp:30,q:"Où se joue une grande partie des ventes B2B ?",
+  a:"Dans le <b>suivi</b> et la <b>relance</b>, pas dans le premier contact.<br><br>La plupart des ventes demandent plusieurs relances — et la plupart des vendeurs abandonnent avant. Relancer avec méthode (daté, avec une raison, sans harceler) te met devant l'immense majorité. <i>Rappel du levier « fiabilité opérationnelle » (module 01).</i>",lab:'y'},
+ {id:'W06',t:'Ton ratio d\'activité',ty:'calcul',n:2,xp:20,q:"Comment piloter ta performance sans subir les hauts et les bas ?",
+  a:"En suivant ton <b>tunnel</b> : appels → RDV → devis → ventes. Une fois tes ratios connus, tu <b>pilotes par l'activité</b> — « pour 1 vente il me faut ~N devis », donc tu sais combien prospecter.<br><br>Ça transforme un « mauvais mois » en simple question de volume d'entrée à corriger. <i>Alimente l'onglet Rapports.</i>",lab:'o'}
+ ]
+},
+
+{id:'21',t:'WiFi',d:'infra',obj:"Choisir la bonne borne et le bon nombre, sans promettre une couverture qu'on n'a pas mesurée.",
+ src:"IEEE 802.11 (a/n/ac/ax/be), bandes U-NII ; guides de déploiement WiFi entreprise.",
+ reserve:"La couverture réelle dépend des murs, des interférences et de la densité d'usage → seul un relevé sur site (site survey) engage. Ne jamais promettre « ça couvrira tout » sans mesure.",
+ cards:[
+ {id:'F01',t:'Les 3 bandes',ty:'notion',n:1,xp:20,q:"2,4 / 5 / 6 GHz — l'arbitrage de base ?",
+  a:"<b>2,4 GHz</b> : longue portée, traverse mieux les murs, mais <b>lente et saturée</b> (four, Bluetooth, voisins).<br><b>5 GHz</b> : rapide, beaucoup de canaux, mais <b>portée plus courte</b>. Le standard du parc pro.<br><b>6 GHz</b> (WiFi 6E) : très rapide, spectre <b>propre</b>, mais portée courte → forte densité, environnements neufs.",lab:'g'},
+ {id:'F02',t:'Le piège des canaux 2,4 GHz',ty:'piege',n:2,xp:30,q:"Pourquoi le 2,4 GHz est-il si souvent saturé ?",
+  a:"Parce qu'il n'a que <b>3 canaux réellement non superposés</b> : <b>1, 6 et 11</b>.<br><br>Deux bornes (ou le voisin) sur des canaux qui se chevauchent <b>s'interfèrent</b> et s'effondrent. En pro on planifie 1/6/11, ou on privilégie le 5 GHz. C'est LA cause n°1 d'un « WiFi qui rame ».",lab:'g'},
+ {id:'F03',t:'Largeur de canal',ty:'notion',n:3,xp:30,q:"20, 40, 80, 160 MHz — plus large = mieux ?",
+  a:"Plus large = <b>plus de débit crête</b>, mais <b>moins de canaux disponibles</b> et plus d'interférences en environnement dense.<br><br>En 2,4 GHz on reste en 20 MHz. En 5 GHz, 40-80 MHz est un bon compromis ; 160 MHz se réserve aux zones peu encombrées. <b>Large n'est pas toujours mieux</b> : en open space bondé, c'est souvent pire.",lab:'g'},
+ {id:'F04',t:'Couverture vs densité',ty:'reflexe',n:3,xp:30,q:"Une grande borne surpuissante ou plusieurs petites ?",
+  a:"En entreprise, presque toujours <b>plusieurs bornes moins puissantes</b>, avec la puissance <b>réduite</b> et bien réparties.<br><br>Une borne trop forte « s'entend » loin mais ne « comprend » pas les appareils lointains (ils émettent faiblement) → connexions qui décrochent. La densité maîtrisée bat la puissance brute. C'est le critère qui monte le devis <b>pour une bonne raison</b>.",lab:'y'},
+ {id:'F05',t:'Roaming (802.11 k/v/r)',ty:'notion',n:2,xp:20,q:"Comment un utilisateur passe-t-il d'une borne à l'autre sans coupure ?",
+  a:"Par le <b>roaming</b> géré (extensions 802.11 <b>k / v / r</b>) : l'appareil bascule de borne en marchant, sans perdre l'appel ou la session.<br><br>Argument clé pour un client mobile (entrepôt, plusieurs étages, ToIP sur mobile). Sans roaming propre, l'utilisateur reste « collé » à une borne lointaine.",lab:'g'},
+ {id:'F06',t:'SSID ↔ VLAN',ty:'reflexe',n:2,xp:30,q:"Comment isoler le WiFi invité du réseau interne ?",
+  a:"Un <b>SSID par usage</b>, <b>mappé sur un VLAN</b> : SSID « Invités » → VLAN isolé qui ne voit qu'Internet ; SSID « Interne » → VLAN des postes.<br><br>C'est le pont direct avec le module 08 : « vous voulez séparer le WiFi visiteurs de votre réseau ? » → <b>switch manageable + bornes gérées</b>. Un besoin légitime qui structure tout le devis réseau.",lab:'g'},
+ {id:'F07',t:'WiFi 6 / 6E / 7',ty:'notion',n:2,xp:20,q:"Ce qu'apportent les dernières normes, et le point d'alimentation ?",
+  a:"<b>WiFi 6</b> (802.11ax) : <b>OFDMA</b> + <b>MU-MIMO</b> → gère bien la <b>densité</b> (beaucoup d'appareils à la fois), pas seulement le débit d'un seul.<br><b>6E</b> ouvre la bande 6 GHz. <b>WiFi 7</b> (802.11be) émerge (canaux très larges, multi-lien).<br><br><b>Réflexe devis :</b> les bornes s'alimentent en <b>PoE</b> → vérifier le budget PoE du switch (module 08).",lab:'g'},
+ {id:'F08',t:'« Une box suffit ? »',ty:'piege',n:2,xp:30,q:"La box de l'opérateur suffit-elle en entreprise ?",
+  a:"<b>Rarement.</b> Elle couvre un pavillon, pas des bureaux avec murs, densité, invités à isoler et itinérance.<br><br>Le vrai besoin pro : bornes gérées + VLAN + roaming + PoE. La box qui « rame dès qu'ils sont dix » est un excellent point d'entrée — mais le diagnostic honnête passe par un <b>relevé sur site</b>, jamais par une promesse en l'air.",lab:'o'}
+ ],
+ check:{t:'Séquence de découverte WiFi',items:[
+  "« Combien d'utilisateurs simultanés, sur quelle surface, combien d'étages ? » <i>— densité</i>",
+  "« Qu'est-ce qui passe sur le WiFi ? Bureautique, ToIP, mobiles qui se déplacent ? » <i>— roaming</i>",
+  "« Vous avez besoin d'un accès visiteurs séparé ? » <i>— SSID + VLAN → switch manageable</i>",
+  "« Aujourd'hui, ça rame où et quand ? » <i>— situe le problème réel</i>",
+  "« Vos bornes seront alimentées comment ? » <i>— PoE → budget du switch</i>"]}
+},
+
+{id:'22',t:'Le devis complet — cas PME',d:'vente',obj:"Dérouler un besoin de bout en bout sans oublier une ligne, sur un cas réel.",
+ note:"Synthèse : ce module mobilise presque tous les autres. L'outil « Devis anti-oubli » (onglet Outils) fait le même travail en interactif.",
+ cards:[
+ {id:'T01',t:'Le cas',ty:'notion',n:1,xp:10,q:"Le contexte de départ ?",
+  a:"<b>PME de 15 personnes.</b> Un serveur unique qui a 6 ans et rame, une sauvegarde « on croit que ça marche », un WiFi qui décroche dès que la salle de réu se remplit, pas d'onduleur. Ils appellent pour… <b>« un devis pour un nouveau serveur »</b>.<br><br>Tout est là. À toi de ne pas juste vendre un serveur.",lab:'o'},
+ {id:'T02',t:'Découvrir avant de chiffrer',ty:'reflexe',n:2,xp:30,q:"Par quoi commencer, avant tout chiffrage ?",
+  a:"Par les <b>3 questions qui ouvrent le chiffre</b> et le <b>RPO/RTO</b> :<br>« Si ce serveur meurt lundi matin, vous récupérez vos données comment, et en combien de temps ? »<br>« Vous pouvez perdre combien d'heures de travail ? Rester combien de temps à l'arrêt ? »<br><br>Ces réponses <b>dimensionnent tout le reste</b> — et font chiffrer le risque par le client lui-même (Implication SPIN).",lab:'o'},
+ {id:'T03',t:'Le serveur, ligne par ligne',ty:'methode',n:3,xp:40,q:"Que doit contenir le poste « serveur » pour ne pas être amputé ?",
+  a:"<b>Matériel :</b> format (ML110 tour, pas de baie) · CPU/RAM selon virtualisation · <b>RAID</b> adapté (souvent RAID 10 si VM) + hot spare · garantie NBD.<br><b>Logiciel :</b> Windows Server + <b>CAL</b> (une par utilisateur/périphérique — l'oubli qui explose le budget) · édition selon le nb de VM.<br><b>Données :</b> <b>sauvegarde 3-2-1</b> (la ligne la plus rentable) — NAS + cloud.<br><br>Un seul de ces blocs manquant = un devis qui te reviendra dans la figure.",lab:'y'},
+ {id:'T04',t:'Le réseau + l\'énergie',ty:'methode',n:2,xp:30,q:"Les deux postes qu'on oublie le plus ?",
+  a:"<b>Réseau :</b> si WiFi invités / caméras / ToIP → <b>switch manageable + PoE</b> (vérifier le budget PoE) + bornes gérées (VLAN, roaming) + éventuels SFP/jarretières.<br><b>Énergie :</b> un <b>onduleur</b> dimensionné (« sans onduleur, une coupure peut corrompre le RAID ») — line-interactive pour le petit parc, autonomie = décision client.<br><br>Ces deux postes transforment « un serveur » en <b>projet</b>.",lab:'y'},
+ {id:'T05',t:'Le cross-sell légitime',ty:'reflexe',n:2,xp:30,q:"Comment compléter sans faire vendeur de tapis ?",
+  a:"<b>Max 2 compléments par ligne</b>, chacun en <b>option justifiée par une raison</b> (module 03) : « je mets l'onduleur en option — sans lui, une coupure peut abîmer vos données ; vous tranchez. »<br><br>Le client garde le contrôle, toi la crédibilité. Chaque famille contient une question qui en ouvre une voisine — c'est le <b>maillage</b>.",lab:'o'},
+ {id:'T06',t:'La relecture anti-oubli',ty:'reflexe',n:3,xp:30,q:"Le dernier réflexe avant d'envoyer le devis ?",
+  a:"<b>La check-list anti-oubli</b>, ligne par ligne :<br>CAL comptées ? · sauvegarde ET son hors-site ? · onduleur ? · rails si rack ? · budget PoE vérifié ? · SFP à chaque extrémité + jarretière ? · garantie ? · délai annoncé ?<br><br>Le devis qui gagne n'est pas le moins cher : c'est le <b>complet, juste, et rendu vite</b> (levier « fiabilité », module 01). <i>L'outil « Devis anti-oubli » déroule cette relecture pour toi.</i>",lab:'o'}
+ ]
+},
+
+{id:'23',t:'Le récurrent — M365, cloud & abonnements',d:'data',obj:"Passer de la vente de boîtes à la vente d'abonnements : comprendre où va la marge et comment vendre du récurrent.",
+ src:"Documentation Microsoft 365 / Azure ; modèle économique du récurrent (praticien).",
+ reserve:"Plans, quotas et tarifs M365/Azure évoluent souvent → confirmer au devis. La sécurité et la rétention des données cloud relèvent d'une responsabilité partagée à préciser au client.",
+ cards:[
+ {id:'RC01',t:'Vendre un flux, pas un stock',ty:'reflexe',n:2,xp:30,q:"Ce qui change quand tu vends un abonnement plutôt qu'un produit ?",
+  a:"Tu passes du <b>capex</b> (le client achète une fois) à l'<b>opex</b> (il paie chaque mois).<br><br>Pour toi, chaque abonnement vendu devient du <b>revenu récurrent (MRR)</b> : un portefeuille qui rapporte mois après mois, et qui <b>valorise</b> ton fonds de commerce bien plus qu'une vente ponctuelle. Le récurrent, c'est la marge de demain.",lab:'o'},
+ {id:'RC02',t:'M365 : la logique des plans',ty:'notion',n:2,xp:20,q:"Comment sont structurés les plans Microsoft 365 pro ?",
+  a:"<b>Par siège</b> (par utilisateur), en montée de gamme :<br><b>Business Basic</b> (services en ligne : mail Exchange, Teams, OneDrive, Office web) → <b>Business Standard</b> (+ les applis Office installées) → <b>Business Premium</b> (+ sécurité et gestion des appareils).<br><br><i>Noms et contenus des plans évoluent — vérifier au devis.</i>",lab:'y'},
+ {id:'RC03',t:'Business Premium = l\'angle sécurité',ty:'reflexe',n:2,xp:30,q:"Pourquoi pousser Business Premium plutôt que Standard ?",
+  a:"Parce que Premium ajoute la brique <b>sécurité & gestion</b> (protection avancée, gestion des appareils, accès conditionnel).<br><br>C'est le pont naturel vers la cyber : « pour à peine quelques euros de plus par personne et par mois, vos postes et vos accès sont protégés et pilotés ». Argument <b>Sécurité</b> (SONCAS) imparable auprès d'un dirigeant.",lab:'y'},
+ {id:'RC04',t:'Le piège de la responsabilité partagée',ty:'piege',n:3,xp:30,q:"Microsoft sauvegarde-t-il les données de tes clients dans M365 ?",
+  a:"<b>Non — c'est LE malentendu.</b> Microsoft garantit la <b>disponibilité du service</b>, pas la <b>récupération de tes données</b> après une erreur, une suppression ou un ransomware : la rétention native est <b>limitée</b> (corbeilles, durées courtes).<br><br>D'où la vente d'une <b>sauvegarde M365 tierce</b> (Veeam, etc.). Phrase client : « votre boîte mail dans le cloud, ce n'est pas sauvegardé — c'est hébergé. Ce n'est pas pareil. »",lab:'g'},
+ {id:'RC05',t:'IaaS / PaaS / SaaS',ty:'notion',n:2,xp:20,q:"Les trois étages du cloud, simplement ?",
+  a:"L'analogie <b>pizza</b> : selon ce que tu délègues.<br><b>IaaS</b> (infrastructure) : on te loue la cuisine (serveurs, stockage) — ex. Azure VM.<br><b>PaaS</b> (plateforme) : on te loue cuisine + four prêt — tu déposes ton appli.<br><b>SaaS</b> (logiciel) : la pizza est livrée, tu manges — ex. M365, un CRM en ligne.<br><br>Plus tu montes, moins tu gères — et plus c'est de l'abonnement.",lab:'g'},
+ {id:'RC06',t:'Azure vs on-prem : le vrai arbitrage',ty:'notion',n:3,xp:30,q:"Cloud ou serveur physique — qui gagne ?",
+  a:"<b>Ça dépend du profil de charge et de la trésorerie.</b><br><b>On-prem</b> (serveur ML110) : investissement, maîtrise, rentable si charge stable et prévisible.<br><b>Cloud</b> (Azure) : pas d'investissement, élastique, facturé à l'usage — gagne si charge variable, besoin de vite démarrer, ou pas de salle serveur.<br><br>Souvent la réponse est <b>hybride</b>. Le mauvais réflexe : pousser le cloud partout « parce que c'est moderne ».",lab:'o'},
+ {id:'RC07',t:'Le réflexe MRR',ty:'reflexe',n:2,xp:30,q:"Que rattacher à chaque vente ponctuelle ?",
+  a:"Du <b>récurrent</b>. Un parc de PC vendu → M365 + sauvegarde cloud. Un serveur → sauvegarde M365 + éventuelle infogérance. Un réseau → gestion cloud des bornes.<br><br>Chaque affaire matérielle est une occasion d'<b>attacher un abonnement</b> qui te rapportera tous les mois. C'est le levier « développement de compte » (module 01) version 2026.",lab:'o'},
+ {id:'RC08',t:'« Je préfère acheter une fois »',ty:'reflexe',n:2,xp:30,q:"Comment répondre au client réticent à l'abonnement ?",
+  a:"Tu déplaces le débat de la <b>propriété</b> vers la <b>valeur d'usage</b> : mises à jour et sécurité <b>toujours à jour incluses</b>, pas d'obsolescence, montée/descente en sièges à volonté, pas de gros chèque d'un coup.<br><br>« Vous ne payez pas un logiciel qui vieillit — vous payez un service qui reste neuf. »",lab:'y'}
+ ]
+},
+
+{id:'24',t:'Financement & leasing IT',d:'vente',obj:"Débloquer les budgets en transformant un investissement en mensualité — un vrai levier de conclusion.",
+ src:"Mécanismes de financement locatif (LOA / location évolutive). Conditions à confirmer avec l'organisme partenaire.",
+ reserve:"Taux, durées, valeurs de rachat et seuils d'acceptation du dossier → dépendent de l'organisme financier partenaire. Jamais promis sans accord de financement.",
+ cards:[
+ {id:'LF01',t:'Capex vs opex',ty:'notion',n:1,xp:20,q:"La différence entre acheter et louer, côté comptable ?",
+  a:"<b>Capex</b> (achat) : une <b>immobilisation</b>, sortie de trésorerie immédiate, amortie sur plusieurs années.<br><b>Opex</b> (location) : une <b>charge</b> mensuelle, lissée, qui passe en frais d'exploitation.<br><br>Beaucoup de dirigeants préfèrent l'opex : ça préserve la trésorerie et simplifie le budget.",lab:'g'},
+ {id:'LF02',t:'La LOA / location évolutive',ty:'notion',n:2,xp:20,q:"Comment fonctionne le leasing IT ?",
+  a:"Le client <b>paie l'usage</b> du matériel sur <b>12 à 48 mois</b>, avec souvent une <b>option d'achat</b> en fin de contrat (LOA) ou un renouvellement du parc (location évolutive).<br><br>Il ne possède pas tout de suite — il utilise, et renouvelle. Idéal pour un parc qui doit rester à jour.",lab:'y'},
+ {id:'LF03',t:'L\'argument trésorerie',ty:'reflexe',n:2,xp:30,q:"La phrase qui débloque un budget serré ?",
+  a:"« Au lieu de sortir <b>15 000 € d'un coup</b>, on est sur <b>~450 € par mois</b> — votre trésorerie reste disponible pour votre activité. »<br><br>Tu ne changes pas le prix, tu changes la <b>façon de le vivre</b>. Un « non, trop cher » devient souvent « oui » une fois mensualisé. Levier de conclusion très puissant.",lab:'o'},
+ {id:'LF04',t:'Lisser le renouvellement',ty:'reflexe',n:2,xp:30,q:"Comment le leasing règle le « tout renouveler d'un coup » ?",
+  a:"En transformant le pic d'investissement tous les 4-5 ans en <b>flux régulier</b>, avec du matériel <b>renouvelé</b> à échéance.<br><br>C'est la réponse directe à l'Implication SPIN « tout renouveler d'un coup dans 2 ans, budgétairement, ça donne quoi ? » (module 02). Le financement <b>est</b> la solution que le client a lui-même chiffrée.",lab:'o'},
+ {id:'LF05',t:'Le piège du coût total',ty:'piege',n:2,xp:20,q:"Le leasing revient-il moins cher que l'achat ?",
+  a:"<b>Non, plus cher en cumul</b> (il y a un coût de financement). L'honnêteté fait ta crédibilité : <b>présente les deux</b> — coût total vs souplesse de trésorerie — et laisse le client trancher.<br><br>Vendre le leasing en cachant le surcoût, c'est se griller au premier client qui fait le calcul.",lab:'o'},
+ {id:'LF06',t:'Financer la solution, pas le matériel',ty:'reflexe',n:3,xp:30,q:"Que peut-on inclure dans un loyer mensuel ?",
+  a:"Bien plus que le matériel : <b>logiciels, prestation d'installation, services, maintenance</b> peuvent souvent entrer dans le financement.<br><br>Tu ne vends plus une facture de matériel — tu vends un <b>projet complet mensualisé</b>. Ça agrandit l'affaire tout en la rendant plus facile à dire oui.",lab:'o'},
+ {id:'LF07',t:'Quand NE PAS le proposer',ty:'reflexe',n:2,xp:20,q:"Dans quels cas le financement braque le client ?",
+  a:"<b>Petit montant</b> (le dossier ne vaut pas la paperasse), client <b>qui a la trésorerie</b> et préfère payer cash, ou profil <b>Orgueil</b> qui veut <b>posséder</b>.<br><br>Le financement est une <b>option</b>, pas une religion : proposé au mauvais profil, il ressemble à « vous n'avez pas les moyens ? ». Lis le client d'abord.",lab:'o'}
+ ],
+ check:{t:'Quand dégainer le financement',items:[
+  "Le montant est élevé et la trésorerie est un sujet <i>(le client parle budget, échéances, exercice)</i>",
+  "Le client veut du matériel toujours à jour <i>(location évolutive)</i>",
+  "Il y a un « tout renouveler d'un coup » à lisser <i>(Implication SPIN)</i>",
+  "On peut inclure services + logiciels dans le loyer <i>(projet mensualisé)</i>",
+  "⚠ Ni petit montant, ni client cash-rich, ni profil « je veux posséder »"]}
+},
+
+{id:'25',t:'Le métier d\'ADV',d:'metier',obj:"Maîtriser ta chaîne quotidienne et devenir le binôme sur qui le commercial terrain peut compter.",
+ note:"C'est ton poste actuel chez Compufirst. L'excellence ici, c'est le levier « fiabilité opérationnelle » (module 01) rendu concret, tous les jours.",
+ cards:[
+ {id:'AV01',t:'La chaîne ADV',ty:'notion',n:1,xp:10,q:"Les maillons de la chaîne, du besoin à l'encaissement ?",
+  a:"<b>Devis</b> → <b>commande</b> (bon de commande client) → <b>appro</b> (commande distributeur) → <b>livraison</b> → <b>facturation</b> → <b>relance / encaissement</b>.<br><br>Chaque maillon peut casser la promesse faite au client. Ton rôle : que la chaîne <b>tienne</b>, de bout en bout, sans mauvaise surprise.",lab:'o'},
+ {id:'AV02',t:'Le devis qui ne revient pas',ty:'reflexe',n:2,xp:30,q:"Les trois qualités d'un bon devis ?",
+  a:"<b>Complet</b> (aucune ligne oubliée — CAL, sauvegarde, onduleur…), <b>juste</b> (prix d'achat vérifié, conditions à jour), et <b>rendu vite</b> (&lt; 24 h sur une demande simple).<br><br>Un devis complet et rapide bat un devis moins cher rendu en trois jours. C'est le levier « fiabilité » qui se joue à <b>ton</b> poste. <i>Utilise l'outil « Devis anti-oubli ».</i>",lab:'o'},
+ {id:'AV03',t:'Le binôme ADV / commercial',ty:'reflexe',n:2,xp:30,q:"Quel est ton vrai rôle vis-à-vis du commercial terrain ?",
+  a:"Être ses <b>yeux et sa mémoire au bureau</b>. Anticiper, alerter sur un délai qui glisse, préparer ses relances, <b>ne jamais le laisser découvrir un problème chez le client</b>.<br><br>Un commercial qui sait que tu tiens l'arrière peut se concentrer sur le terrain. Cette confiance, c'est 80 % de la valeur d'un bon ADV.",lab:'o'},
+ {id:'AV04',t:'Suivi de commande & délais',ty:'methode',n:2,xp:20,q:"Le réflexe avant de confirmer un délai au client ?",
+  a:"<b>Vérifier le stock et le délai fournisseur AVANT de s'engager</b>, jamais après.<br><br>Et tenir le client <b>informé proactivement</b> : une mauvaise nouvelle annoncée <b>tôt</b> (« votre switch a 2 semaines de délai, je vous propose une alternative ») passe infiniment mieux que découverte <b>tard</b>. Le silence, lui, détruit la confiance.",lab:'o'},
+ {id:'AV05',t:'La marge se protège aussi à l\'ADV',ty:'reflexe',n:2,xp:30,q:"Où l'ADV joue-t-il sur la marge ?",
+  a:"Avant de figer le devis : <b>vérifier le prix d'achat</b>, <b>demander le prix projet / deal registration</b> au distributeur sur les affaires à enjeu, contrôler les conditions.<br><br>Quelques minutes chez TD Synnex / Ingram / Also peuvent gagner plus de marge qu'une négociation acharnée côté client (modules 01 & 19). La marge se construit au sourcing.",lab:'y'},
+ {id:'AV06',t:'La relance facture',ty:'methode',n:2,xp:20,q:"L'encaissement fait-il partie de la vente ?",
+  a:"<b>Oui — une vente n'est finie qu'une fois encaissée.</b><br><br>Relance <b>datée et courtoise</b> (J+2, J+5, J+15), factuelle, sans agressivité : « je me permets de vous rappeler la facture X, échue depuis… ». Cadrer sans braquer. Un bon suivi de règlement, c'est aussi ce qui te fait respecter comme pro.",lab:'o'},
+ {id:'AV07',t:'Gérer un litige',ty:'methode',n:3,xp:30,q:"La bonne séquence face à un client mécontent ?",
+  a:"<b>Écouter</b> sans se justifier → <b>reconnaître</b> le problème (« je comprends, c'est légitime ») → <b>proposer une solution datée</b> → <b>tenir</b> l'engagement.<br><br>Un litige <b>bien géré fidélise plus</b> qu'une commande sans accroc : le client retient comment tu réagis quand ça coince. La pire réponse, c'est le silence ou la défausse.",lab:'y'},
+ {id:'AV08',t:'SAV / RMA / avoir',ty:'notion',n:2,xp:20,q:"Les bases d'un retour matériel ?",
+  a:"Le <b>RMA</b> (numéro de retour), la <b>garantie</b> (constructeur vs revendeur, sur site / retour atelier / NBD), et le choix <b>avoir vs remboursement</b>.<br><br>Le réflexe : <b>ne jamais laisser un dossier retour traîner</b> — un client sans nouvelle de son SAV est un client qui part. Suivre, relancer le fournisseur, informer.",lab:'o'}
+ ],
+ check:{t:'Traiter une commande — check-list',items:[
+  "Devis complet et juste validé <i>(prix d'achat / prix projet vérifiés)</i>",
+  "Bon de commande client reçu et conforme",
+  "Stock & délai fournisseur vérifiés AVANT confirmation",
+  "Délai réaliste annoncé au client",
+  "Commande distributeur passée (deal reg / prix projet demandé si enjeu)",
+  "Client tenu informé à chaque étape",
+  "Livraison contrôlée · facturation émise",
+  "Règlement suivi et relancé si besoin"]}
+}
+];
+
+const PHRASES=[
+ "« Le RAID protège d'une panne de disque, <b>pas</b> d'un ransomware, d'un effacement ou d'un incendie. »",
+ "« Sur ce volume de disques, RAID 6 plutôt que 5 : si un disque lâche, la reconstruction prend du temps, et le RAID 6 vous couvre si un deuxième lâche pendant ce temps. »",
+ "« OneDrive protège contre la perte du PC, pas contre le ransomware ni contre l'erreur humaine d'il y a trois semaines. »",
+ "« Sans onduleur, une coupure peut corrompre le RAID. »"
+];
+const Q3=[
+ "« Si le serveur meurt lundi matin, vous récupérez vos données comment, et en combien de temps ? » <i>— sauvegarde + RPO/RTO</i>",
+ "« Qu'est-ce qui sera branché sur ce switch ? » <i>— PoE + VLAN + AP</i>",
+ "« C'est pour remplacer un disque en panne, étendre, ou équiper des machines ? » <i>— le disque est un symptôme</i>"
+];
+const RESERVES=[
+ "<b>Configurations exactes</b> : sockets, baies disque, niveaux RAID selon le contrôleur, lignes PCIe, compatibilité dock (Thunderbolt vs USB-C), rails rack inclus ou non",
+ "<b>Disponibilités et générations 2026</b> : Gen12, Dell R760+, Lenovo SR650 V3+ → stocks et délais distributeurs",
+ "<b>Conditions commerciales</b> : programmes distributeurs (deal reg, prix projet), VMware/Broadcom, licences cloud (Aruba Central), ESU Windows 10, licensing Windows Server (décompte par cœur, paliers)",
+ "<b>Onduleurs</b> : PF de sortie et table d'autonomie du modèle précis",
+ "<b>Réseau</b> : budget PoE, nombre de VLAN, capacité L3, compatibilité marque des SFP, débit VPN",
+ "<b>Assurances cyber</b> : tendance réelle, détail contractuel à faire préciser par le client",
+ "<b>Rétentions natives des services cloud</b> (OneDrive/Drive) et licensing des solutions de sauvegarde"
+];
+/* index à plat */
+const ALLCARDS=[];
+MODULES.forEach(m=>m.cards.forEach(c=>{c._m=m;c._k=m.id+'-'+c.id;ALLCARDS.push(c)}));
+const TOTALXP=ALLCARDS.reduce((s,c)=>s+c.xp,0);
+const CARDBY={};ALLCARDS.forEach(c=>CARDBY[c._k]=c);
+
+/* Rangs : seuils proportionnels au XP réellement disponible (20 / 50 / 80 %),
+   pour garder la courbe D→S quel que soit le nombre de cartes. */
+const RANKS=[
+ {r:'D',c:'#8a8378',t:'Apprenti',   d:"Tu apprends le vocabulaire. Tu écoutes plus que tu ne proposes."},
+ {r:'B',c:'#7db8e8',t:'Technicien', d:"Tu sais de quoi tu parles. Tes devis ne sont plus amputés."},
+ {r:'A',c:'#c9a0ff',t:'Conseiller', d:"Tu ouvres des familles voisines sans forcer. La DSI t'écoute."},
+ {r:'S',c:'#FFD700',t:'Chasseur',   d:"Tu connais l'argument avant que le client ne le sorte."}
+];
+[0,.2,.5,.8].forEach((lo,i)=>{RANKS[i].min=Math.round(lo*TOTALXP)+(i?1:0);
+  RANKS[i].max=i<3?Math.round([.2,.5,.8][i]*TOTALXP):1e9;});
+
+/* ══════════════════════ ÉTAT ══════════════════════ */
+const KEY='sl_academy_v1';
+const INTERVALS=[0,1,2,4,8,16];          // jours par boîte
+const MASTER=3;                          // boîte à partir de laquelle l'XP tombe
+const DAY=864e5;
+let st=load();
+
+function blank(){return{cards:{},check:{},phr:[],q3:[],res:[],log:{},indic:[],last:null,streak:0,rank:'D'}}
+function load(){
+  try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object')return Object.assign(blank(),r)}catch(e){}
+  return blank();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast('Sauvegarde impossible','ERREUR')}}
+const today=()=>new Date().toISOString().slice(0,10);
+function cs(k){return st.cards[k]||(st.cards[k]={box:0,due:0,seen:0,ok:0,ko:0,paid:false})}
+
+/* ══════════════════════ CALCULS ══════════════════════ */
+const xpTotal=()=>ALLCARDS.reduce((s,c)=>s+(st.cards[c._k]&&st.cards[c._k].paid?c.xp:0),0);
+const nAcq=()=>ALLCARDS.filter(c=>st.cards[c._k]&&st.cards[c._k].box>=MASTER).length;
+const isDue=c=>{const s=st.cards[c._k];return s&&s.box>0&&s.box<5&&s.due<=Date.now()};
+const isNew=c=>!st.cards[c._k]||st.cards[c._k].box===0;
+const dueList=()=>ALLCARDS.filter(isDue);
+const rankOf=x=>RANKS.find(r=>x>=r.min&&x<=r.max)||RANKS[0];
+function domXp(d){
+  const cs_=ALLCARDS.filter(c=>c._m.d===d);
+  return{got:cs_.reduce((s,c)=>s+(st.cards[c._k]&&st.cards[c._k].paid?c.xp:0),0),tot:cs_.reduce((s,c)=>s+c.xp,0)};
+}
+function modPct(m){
+  const g=m.cards.filter(c=>st.cards[c._k]&&st.cards[c._k].box>=MASTER).length;
+  return{g,t:m.cards.length,p:Math.round(g/m.cards.length*100)};
+}
+
+/* ══════════════════════ UI HELPERS ══════════════════════ */
+const $=id=>document.getElementById(id);
+let tT;
+function toast(msg,head){
+  $('toastH').textContent=head||'SYSTÈME';$('toastB').innerHTML=msg;
+  $('toast').classList.add('show');clearTimeout(tT);
+  tT=setTimeout(()=>$('toast').classList.remove('show'),3400);
+}
+function go(s){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id==='s-'+s));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(s==='rap')renderRap();
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+const labEl=l=>l?`<span class="lab ${l}" title="${LABN[l]}">${LABN[l]}</span>`:'';
+
+/* ══════════════════════ RENDU DASHBOARD ══════════════════════ */
+function renderDash(){
+  const xp=xpTotal(),r=rankOf(xp);
+  $('rankNum').textContent=r.r;
+  $('rankChip').textContent='RANG '+r.r;
+  $('titleChip').textContent=r.t;
+  const span=r.max>1e8?1000:r.max, into=xp-r.min, need=(r.max>1e8?1000:r.max)-r.min;
+  const pct=Math.min(100,Math.round(into/need*100));
+  $('xpFill').style.width=pct+'%';
+  $('lvlwrap').style.setProperty('--p',pct+'%');
+  $('xpTxt').textContent=r.max>1e8?`${xp} XP · rang maximal atteint`:`${xp} / ${r.max} XP — encore ${Math.max(0,r.max-xp+1)} XP pour le rang ${(RANKS[RANKS.indexOf(r)+1]||{}).r||''}`;
+  $('stXp').textContent=xp;
+  $('stAcq').textContent=nAcq()+' / '+ALLCARDS.length;
+  const d=dueList().length;$('stDue').textContent=d;
+  $('stStreak').textContent=st.streak;
+  $('nbdue').style.display=d?'inline-grid':'none';$('nbdue').textContent=d;
+  $('dDue').textContent=d;$('dNew').textContent=ALLCARDS.filter(isNew).length;
+  $('globPct').textContent=Math.round(xp/TOTALXP*100)+' % · '+xp+' / '+TOTALXP+' XP';
+
+  $('domList').innerHTML=Object.keys(DOMS).map(k=>{
+    const{got,tot}=domXp(k),p=Math.round(got/tot*100),D=DOMS[k];
+    return `<div class="zrow" onclick="go('mods');setDom('${k}')">
+      <div class="zl"><span class="zd" style="background:${D.c};color:${D.c}"></span>${D.n}</div>
+      <div class="zbar"><i style="width:${p}%;background:linear-gradient(90deg,${D.c}aa,${D.c})"></i></div>
+      <div class="zp">${got} / ${tot} XP</div></div>`;
+  }).join('');
+
+  $('rankList').innerHTML=RANKS.map(k=>`
+    <div class="rankcard ${k.r===r.r?'cur':''} ${k.r==='S'?'s':''}" style="--c:${k.c}">
+      <div class="rbadge">${k.r}</div>
+      <div class="rinfo"><div class="rlabel2">${k.t}</div><div class="rdesc2">${k.d}</div></div>
+      ${k.r===r.r?'<div class="rcur">ACTUEL</div>':`<div class="dim" style="font-size:11px;white-space:nowrap">${k.min}${k.max>1e8?'+':'-'+k.max}</div>`}
+    </div>`).join('');
+
+  // prochaine action
+  const due=dueList(),nw=ALLCARDS.filter(isNew);
+  let h='';
+  if(due.length){
+    h=`<div class="muted" style="font-size:14px;line-height:1.6;margin-bottom:14px"><b style="color:#ffc79e">${due.length} carte${due.length>1?'s':''}</b> ${due.length>1?'sont dues':'est due'} aujourd'hui. La révision espacée ne marche que si tu la fais le jour où elle tombe.</div>
+      <button class="btn" onclick="go('drill');startDrill('due')">Lancer le drill</button>`;
+  }else if(nw.length){
+    const m=nw[0]._m;
+    h=`<div class="muted" style="font-size:14px;line-height:1.6;margin-bottom:14px">Rien à réviser. Attaque du neuf : <b style="color:#ffc79e">Module ${m.id} · ${m.t}</b> — ${nw.filter(c=>c._m===m).length} cartes jamais vues.</div>
+      <button class="btn" onclick="go('drill');startDrill('new')">Découvrir des cartes</button>`;
+  }else{
+    h=`<div class="muted" style="font-size:14px;line-height:1.6;margin-bottom:14px">Tout est ancré. Passe au <b style="color:#ffc79e">Terrain</b> : les 4 phrases et les 3 questions ne valent que si elles sortent en clientèle.</div>
+      <button class="btn go" onclick="go('terrain')">Aller au terrain</button>`;
+  }
+  $('nextAction').innerHTML=h;
+
+  // chart 14 j
+  const days=[];for(let i=13;i>=0;i--){const dd=new Date(Date.now()-i*DAY).toISOString().slice(0,10);days.push([dd,st.log[dd]||0])}
+  const mx=Math.max(10,...days.map(x=>x[1]));
+  $('chart14').innerHTML=days.map(([dd,v])=>{
+    const hp=Math.max(2,Math.round(v/mx*100));
+    return `<div class="b ${v?'':'z'}" style="height:${hp}%" title="${dd} — ${v} XP">${v?`<em>${v}</em>`:''}<span>${dd.slice(8)}/${dd.slice(5,7)}</span></div>`;
+  }).join('');
+}
+
+/* ══════════════════════ RENDU MODULES ══════════════════════ */
+let curDom='all';
+function setDom(d){curDom=d;renderMods()}
+function renderMods(){
+  $('domFilter').innerHTML=`<button class="fbtn ${curDom==='all'?'on':''}" onclick="setDom('all')">Tous les domaines</button>`+
+    Object.keys(DOMS).map(k=>`<button class="fbtn ${curDom===k?'on':''}" data-d="${k}" onclick="setDom('${k}')">${DOMS[k].n}</button>`).join('')+
+    `<span class="dim" style="font-size:11.5px;margin-left:auto">Clique un module pour ouvrir ses cartes · clique une carte pour la retourner</span>`;
+
+  const ms=MODULES.filter(m=>curDom==='all'||m.d===curDom);
+  $('modWrap').innerHTML=Object.keys(DOMS).filter(k=>ms.some(m=>m.d===k)).map(k=>{
+    const list=ms.filter(m=>m.d===k);
+    return `<div class="modhead"><span class="zd" style="width:9px;height:9px;border-radius:50%;background:${DOMS[k].c};color:${DOMS[k].c};box-shadow:0 0 8px currentColor"></span>${DOMS[k].n}<span class="mtag">${list.length} modules</span></div>
+    <div class="modgrid">`+list.map(m=>{
+      const p=modPct(m);
+      return `<div class="modcard ${p.p===100?'done':''}" style="--c:${DOMS[m.d].c}" onclick="openMod('${m.id}')">
+        <div class="mc-h"><span class="mc-n">MODULE ${m.id}</span>${m.lab?labEl(m.lab):''}</div>
+        <div class="mc-t">${m.t}</div>
+        <div class="mc-o">${m.obj}</div>
+        <div class="mc-f"><div class="mc-bar"><i style="width:${p.p}%"></i></div><div class="mc-p">${p.g}/${p.t}</div></div>
+      </div>`;
+    }).join('')+`</div>`;
+  }).join('')+(openId?modDetail(openId):'');
+}
+let openId=null;
+function openMod(id){openId=(openId===id?null:id);renderMods();
+  if(openId)setTimeout(()=>{const e=$('mdet');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function modDetail(id){
+  const m=MODULES.find(x=>x.id===id);if(!m)return'';
+  const p=modPct(m),c=DOMS[m.d].c;
+  let h=`<div class="panel" id="mdet" style="margin-top:26px;border-color:${c}44">
+    <h3><span class="mc-n">MODULE ${m.id}</span> ${m.t} <span class="hx">${p.g}/${p.t} cartes acquises · ${m.cards.reduce((s,x)=>s+x.xp,0)} XP</span>
+      <button class="btn ghost sm" style="margin-left:8px" onclick="openMod('${m.id}')">Fermer</button></h3>
+    <div class="muted" style="font-size:14px;line-height:1.6;margin-bottom:12px"><b style="color:#ffc79e">Objectif :</b> ${m.obj}</div>`;
+  if(m.rule)h+=`<div class="note dark" style="margin-bottom:12px"><b>Règle transverse :</b> ${m.rule}</div>`;
+  if(m.note)h+=`<div class="note dark" style="margin-bottom:12px">${m.note}</div>`;
+  if(m.labn)h+=`<div class="note" style="margin-bottom:12px">${labEl(m.lab)} &nbsp;${m.labn}</div>`;
+  if(m.src)h+=`<div class="dim" style="font-size:12px;margin-bottom:14px"><b>Source :</b> ${m.src}</div>`;
+  h+=`<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px">
+        <button class="btn sm" onclick="startModDrill('${m.id}')">Drill ce module</button>
+        <button class="btn ghost sm" onclick="toggleAll('${m.id}')">Tout ouvrir / fermer</button></div>`;
+  h+=`<div class="cardlist" id="cl-${m.id}">`+m.cards.map(cd=>{
+    const s=cs(cd._k);
+    return `<div class="ccard ${s.box>=MASTER?'ok':''}" id="cc-${cd._k}" style="--c:${c}">
+      <div class="cc-h" onclick="document.getElementById('cc-${cd._k}').classList.toggle('open')">
+        <span class="cc-id">${cd.id}</span>
+        <span class="cc-t">${cd.t}</span>
+        <span class="tag ${cd.ty}">${cd.ty}</span>
+        <span class="tag n${cd.n}">niv ${cd.n}</span>
+        <span class="cc-x">${cd.xp} XP</span>
+        <span class="cc-box ${s.box>=MASTER?'b3':''}">B${s.box}</span>
+      </div>
+      <div class="cc-b">
+        <div class="cc-q">${cd.q}</div>
+        <div class="cc-a">${cd.a}</div>
+        <div class="cc-src">${labEl(cd.lab)}${s.seen?`<span class="dim">vue ${s.seen}× · ${s.ok} ✓ / ${s.ko} ✗</span>`:'<span class="dim">jamais vue</span>'}</div>
+      </div></div>`;
+  }).join('')+`</div>`;
+  if(m.check){
+    h+=`<h3 style="margin-top:24px">${m.check.t}</h3><div class="cl">`+m.check.items.map((it,i)=>{
+      const on=(st.check[m.id]||[])[i];
+      return `<div class="cli ${on?'on':''}" onclick="tglCheck('${m.id}',${i},this)"><div class="bx">✓</div><div class="cltxt">${it}</div></div>`;
+    }).join('')+`</div>`;
+  }
+  if(m.reserve)h+=`<div class="note" style="margin-top:20px"><b>⚠ Réserve :</b> ${m.reserve}</div>`;
+  return h+`</div>`;
+}
+function toggleAll(id){
+  const w=$('cl-'+id);if(!w)return;
+  const any=w.querySelector('.ccard:not(.open)');
+  w.querySelectorAll('.ccard').forEach(e=>e.classList.toggle('open',!!any));
+}
+function tglCheck(mid,i,el){
+  if(!st.check[mid])st.check[mid]=[];
+  st.check[mid][i]=!st.check[mid][i];
+  el.classList.toggle('on',!!st.check[mid][i]);
+  save();
+}
+
+/* ══════════════════════ DRILL ══════════════════════ */
+let queue=[],qi=0,shown=false,drillDom='all';
+function setDrillDom(d){drillDom=d;renderDrillFilter()}
+function renderDrillFilter(){
+  $('drillFilter').innerHTML=`<button class="fbtn ${drillDom==='all'?'on':''}" onclick="setDrillDom('all')">Tous</button>`+
+    Object.keys(DOMS).map(k=>`<button class="fbtn ${drillDom===k?'on':''}" data-d="${k}" onclick="setDrillDom('${k}')">${DOMS[k].n}</button>`).join('');
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function startDrill(mode){
+  let pool=ALLCARDS.filter(c=>drillDom==='all'||c._m.d===drillDom);
+  if(mode==='due')pool=pool.filter(isDue);
+  else if(mode==='new')pool=pool.filter(isNew).slice(0,12);
+  if(!pool.length){toast(mode==='due'?"Rien à réviser dans ce domaine — reviens demain.":"Aucune carte neuve ici.","DRILL");renderDrill();return}
+  queue=shuffle(pool.slice());qi=0;shown=false;go('drill');renderDrill();
+}
+function startModDrill(id){
+  const m=MODULES.find(x=>x.id===id);
+  queue=shuffle(m.cards.slice());qi=0;shown=false;go('drill');renderDrill();
+}
+function renderDrill(){
+  const z=$('drillZone');
+  if(!queue.length||qi>=queue.length){
+    z.innerHTML=queue.length?`<div class="panel"><div class="empty"><div class="eb">✓</div>
+      <div style="font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px">Session terminée — ${queue.length} carte${queue.length>1?'s':''}</div>
+      <div>Les cartes réussies reviendront quand il faut. Celles que tu as ratées, demain.</div>
+      <div style="margin-top:18px"><button class="btn ghost" onclick="queue=[];renderDrill()">Fermer</button>
+      <button class="btn" style="margin-left:8px" onclick="startDrill('due')">Encore</button></div></div></div>`:'';
+    if(queue.length)queue=[];
+    renderDash();return;
+  }
+  const c=queue[qi],s=cs(c._k),col=DOMS[c._m.d].c;
+  z.innerHTML=`
+    <div class="d-prog"><span>${qi+1} / ${queue.length}</span><div class="pb"><i style="width:${qi/queue.length*100}%"></i></div><span>Boîte ${s.box}</span></div>
+    <div class="dcard" style="--c:${col}">
+      <div class="d-h">
+        <span class="d-mod">Module ${c._m.id} · ${c._m.t}</span>
+        <span class="tag ${c.ty}">${c.ty}</span>
+        <span class="tag n${c.n}">niv ${c.n}</span>
+        <span class="cc-x" style="margin-left:auto">${c.xp} XP</span>
+      </div>
+      <div class="d-q">${c.q}</div>
+      ${shown?`<div class="d-a">${c.a}<div class="cc-src" style="margin-top:14px">${labEl(c.lab)}</div></div>`:''}
+      <div class="d-acts">${shown?
+        `<button class="btn danger" onclick="grade(0)">Raté</button>
+         <button class="btn warn" onclick="grade(1)">Difficile</button>
+         <button class="btn go" onclick="grade(2)">Acquis</button>`:
+        `<button class="btn" onclick="shown=true;renderDrill()">Retourner la carte</button>
+         <button class="btn ghost" onclick="qi++;shown=false;renderDrill()">Passer</button>`}</div>
+    </div>`;
+}
+function grade(g){
+  const c=queue[qi],s=cs(c._k);
+  s.seen++;
+  if(g===0){s.box=0;s.ko++;s.due=Date.now()}
+  else{
+    s.ok++;
+    if(g===2)s.box=Math.min(5,s.box+1);
+    else s.box=Math.max(1,s.box);
+    s.due=Date.now()+INTERVALS[Math.min(5,s.box)]*DAY;
+  }
+  if(s.box>=MASTER&&!s.paid){
+    s.paid=true;
+    const d=today();st.log[d]=(st.log[d]||0)+c.xp;
+    const before=rankOf(xpTotal()-c.xp),after=rankOf(xpTotal());
+    toast(`<b>${c.t}</b> acquise — +${c.xp} XP`,'CARTE ACQUISE');
+    if(before.r!==after.r)setTimeout(()=>rankUp(after),700);
+  }
+  streak();save();qi++;shown=false;renderDrill();
+}
+function rankUp(r){
+  $('luV').textContent=r.r;$('luD').innerHTML=`<b style="color:#ffc79e">${r.t}</b> — ${r.d}`;
+  $('lvlup').classList.add('show');
+  setTimeout(()=>$('lvlup').classList.remove('show'),4200);
+}
+function streak(){
+  const d=today();
+  if(st.last===d)return;
+  const y=new Date(Date.now()-DAY).toISOString().slice(0,10);
+  st.streak=(st.last===y)?st.streak+1:1;
+  st.last=d;
+}
+
+/* ══════════════════════ TERRAIN ══════════════════════ */
+let clDom='all';
+function setClDom(d){clDom=d;renderTerrain()}
+function renderTerrain(){
+  $('phraseScore').textContent=st.phr.filter(Boolean).length+' / 4 placées en clientèle';
+  $('phraseList').innerHTML=PHRASES.map((p,i)=>
+    `<div class="cli ${st.phr[i]?'on':''}" onclick="tglArr('phr',${i},this)"><div class="bx">✓</div><div class="cltxt">${p}</div></div>`).join('');
+  $('q3List').innerHTML=Q3.map((p,i)=>
+    `<div class="cli ${st.q3[i]?'on':''}" onclick="tglArr('q3',${i},this)"><div class="bx">✓</div><div class="cltxt">${p}</div></div>`).join('');
+  $('resList').innerHTML=RESERVES.map((p,i)=>
+    `<div class="cli ${st.res[i]?'on':''}" onclick="tglArr('res',${i},this)"><div class="bx">✓</div><div class="cltxt">${p}</div></div>`).join('');
+
+  $('clFilter').innerHTML=`<button class="fbtn ${clDom==='all'?'on':''}" onclick="setClDom('all')">Toutes</button>`+
+    Object.keys(DOMS).filter(k=>MODULES.some(m=>m.d===k&&m.check)).map(k=>
+      `<button class="fbtn ${clDom===k?'on':''}" data-d="${k}" onclick="setClDom('${k}')">${DOMS[k].n}</button>`).join('');
+
+  const ms=MODULES.filter(m=>m.check&&(clDom==='all'||m.d===clDom));
+  $('clWrap').innerHTML=ms.map(m=>{
+    const done=(st.check[m.id]||[]).filter(Boolean).length;
+    return `<div style="margin-bottom:22px">
+      <div class="modhead" style="margin:0 0 10px"><span class="mc-n" style="color:${DOMS[m.d].c}">MODULE ${m.id}</span>${m.check.t}
+        <span class="mtag">${done} / ${m.check.items.length}</span></div>
+      <div class="cl">`+m.check.items.map((it,i)=>{
+        const on=(st.check[m.id]||[])[i];
+        return `<div class="cli ${on?'on':''}" onclick="tglCheck('${m.id}',${i},this)"><div class="bx">✓</div><div class="cltxt">${it}</div></div>`;
+      }).join('')+`</div></div>`;
+  }).join('');
+}
+function tglArr(k,i,el){st[k][i]=!st[k][i];el.classList.toggle('on',!!st[k][i]);save();
+  if(k==='phr')$('phraseScore').textContent=st.phr.filter(Boolean).length+' / 4 placées en clientèle';}
+
+/* ══════════════════════ OUTILS ══════════════════════ */
+const RD={
+ '0':{n:'RAID 0',min:2,use:n=>n,tol:'0 — aucune',usage:'jamais en production',ok:false},
+ '1':{n:'RAID 1',min:2,use:n=>n/2,tol:'1 disque',usage:'OS du serveur',ok:true},
+ '5':{n:'RAID 5',min:3,use:n=>n-1,tol:'1 disque',usage:'éco ; prudence gros disques',ok:true},
+ '6':{n:'RAID 6',min:4,use:n=>n-2,tol:'2 disques',usage:'stockage volumineux',ok:true},
+ '10':{n:'RAID 10',min:4,use:n=>n/2,tol:'1 par paire',usage:'BDD, ERP, VM actives',ok:true}
+};
+function calcRaid(){
+  const l=$('rdLvl').value,n=+$('rdN').value||0,s=+$('rdS').value||0,r=RD[l];
+  const o=$('rdOut');
+  if(n<r.min){o.innerHTML=`<div class="out bad"><div class="big">Impossible</div>${r.n} demande au minimum <b>${r.min} disques</b>. Tu en as ${n}.</div>`;return}
+  if(l==='10'&&n%2){o.innerHTML=`<div class="out bad"><div class="big">Impossible</div>Le RAID 10 travaille par paires : il faut un <b>nombre pair</b> de disques.</div>`;return}
+  const u=r.use(n)*s, cls=(l==='0')?'bad':((l==='5'&&s>=4&&n>=5)?'warn':'');
+  let extra='';
+  if(l==='0')extra=`<div style="margin-top:10px;color:#ff9f9f"><b>Jamais en production.</b> Tolérance zéro : un disque tombe, tout est perdu.</div>`;
+  else if(l==='5'&&s>=4)extra=`<div style="margin-top:10px;color:var(--warn)"><b>Prudence.</b> Sur des disques de ${s} To, la reconstruction est longue et sollicite tous les disques restants à fond. Si un 2<sup>e</sup> lâche pendant ce temps, tout est perdu → propose du <b>RAID 6</b>. <i>(consensus de terrain, pas une norme chiffrée)</i></div>`;
+  o.innerHTML=`<div class="out ${cls}">
+    <div class="big">${(+u.toFixed(2))} To utiles</div>
+    <div class="kv"><span>Configuration</span><b>${r.n} — ${n} × ${s} To = ${(+(n*s).toFixed(2))} To bruts</b></div>
+    <div class="kv"><span>Perte</span><b>${(+(n*s-u).toFixed(2))} To (${Math.round((1-u/(n*s))*100)} %)</b></div>
+    <div class="kv"><span>Tolérance de panne</span><b>${r.tol}</b></div>
+    <div class="kv"><span>Usage type</span><b>${r.usage}</b></div>
+    ${l!=='0'?`<div class="kv"><span>Hot spare</span><b>${l==='1'?'optionnel':'ligne de devis pertinente'}</b></div>`:''}
+    ${extra}
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.10);font-size:13px;color:var(--mut)">
+      <b style="color:#ffc79e">La phrase :</b> « Le RAID protège d'une panne de disque, pas d'un ransomware, d'un effacement ou d'un incendie — c'est pour ça qu'il faut une sauvegarde en plus. »</div>
+    <div class="dim" style="font-size:11.5px;margin-top:8px">⚠ Les niveaux réellement disponibles dépendent du <b>contrôleur</b> installé — vérifier la config exacte.</div>
+  </div>`;
+}
+function calcUps(){
+  const W=+$('upW').value||0,pf=+$('upPf').value,m=+$('upM').value,
+        t=(+$('upT').value||0)/60,V=+$('upV').value,r=+$('upR').value,d=+$('upD').value;
+  if(W<=0){$('upOut').innerHTML='';return}
+  const va=W/pf, vaM=va*m, wM=W*m, ah=(W*t)/(V*r*d), wh=V*ah, peuk=t*60*0.8;
+  $('upOut').innerHTML=`<div class="out">
+    <div class="big">${Math.ceil(vaM)} VA · ${Math.ceil(wM)} W</div>
+    <div class="dim" style="font-size:12px;margin-bottom:8px">Onduleur à chercher — <b>vérifier le rating en Watts, pas seulement les VA</b>.</div>
+    <div class="kv"><span>2 · Conversion — VA = W ÷ PF</span><b>${W} ÷ ${pf} = ${Math.round(va)} VA</b></div>
+    <div class="kv"><span>3 · Marge ×${m}</span><b>${Math.round(va)} × ${m} = ${Math.ceil(vaM)} VA · rating ≥ ${Math.ceil(wM)} W</b></div>
+    <div class="kv"><span>Charge visée (60-80 %)</span><b>${W} W sur ${Math.ceil(wM)} W ⇒ ${Math.round(W/wM*100)} % de charge ${(W/wM>=0.6&&W/wM<=0.8)?'✓':'— ajuste la marge'}</b></div>
+    <div class="kv"><span>6 · Batterie — Ah = (W × h) ÷ (V × rdt × DoD)</span><b>(${W} × ${(+t.toFixed(3))}) ÷ (${V} × ${r} × ${d}) = ${(+ah.toFixed(2))} Ah</b></div>
+    <div class="kv"><span>Énergie nominale</span><b>${V} × ${(+ah.toFixed(2))} = ${Math.round(wh)} Wh</b></div>
+    <div class="kv"><span>Vérification inverse</span><b>${Math.round(wh)} × ${r} × ${d} = ${Math.round(wh*r*d)} Wh utiles ÷ ${W} W = ${Math.round(wh*r*d/W*60)} min ✓</b></div>
+    <div class="kv"><span>Autonomie réelle attendue (Peukert −20 %)</span><b style="color:var(--warn)">≈ ${Math.round(peuk)} min</b></div>
+  </div>`;
+}
+function decode(){
+  const v=$('dcIn').value.trim(),o=$('dcOut');
+  if(!v){o.innerHTML='<div class="note dark">Tape une référence : <b>ML110</b>, <b>DL385 Gen11</b>, <b>R760</b>, <b>SR650</b>, <b>Xeon Silver 4510</b>, <b>EPYC 9354P</b>…</div>';return}
+  const u=v.toUpperCase();let out=[];
+  // ProLiant
+  const pl=u.match(/\b(ML|DL|BL|EL|SL)\s?(\d)(\d)(\d)\b/);
+  if(pl){
+    const L={ML:'tour — au sol, aucune baie requise → PME sans salle serveur',DL:'rack — baie 19", hauteur en U → salle serveur, densité',
+      BL:'lames — remplacé par Synergy',EL:'edge / rugged',SL:'scale-out'}[pl[1]];
+    const G={'1':'100 — entrée de gamme, charges légères','3':'300 — milieu de gamme, équilibre perf/évolutivité',
+      '5':'500 — haute performance / critique','7':'700 — haute performance / critique','9':'900 — critique'}[pl[2]]||pl[2]+'00';
+    const cpu=pl[4]==='5'?'<b>AMD EPYC</b> — densité de cœurs, bande passante, 128 lignes PCIe 5.0/socket':
+              (pl[4]==='0'?'<b>Intel Xeon</b> — perf par cœur, écosystème, accélérateurs QAT/AMX':'—');
+    out.push(`<div class="out"><div class="big">HPE ProLiant ${pl[1]}${pl[2]}${pl[3]}${pl[4]}</div>
+      <div class="kv"><span>Lettres — format</span><b>${pl[1]} = ${L}</b></div>
+      <div class="kv"><span>1<sup>er</sup> chiffre — gamme</span><b>${G}</b></div>
+      <div class="kv"><span>3<sup>e</sup> chiffre — fabricant CPU</span><b>${cpu}</b></div>
+      ${pl[1]==='DL'?`<div style="margin-top:10px;color:var(--warn)"><b>Réflexe rack :</b> rails de montage (pas toujours inclus selon le canal) + onduleur rackable. « Vous avez une baie 19" ? »</div>`:''}
+      ${pl[1]==='ML'?`<div style="margin-top:10px;color:var(--mut)">Généralement <b>mono-socket</b> → PME, première virtualisation. Question suivante : « combien de VM ? » puis licensing Standard (2 VM) vs Datacenter.</div>`:''}
+      <div class="dim" style="font-size:11.5px;margin-top:10px">Équivalences 2U bi-socket : Dell PowerEdge R7x0 (iDRAC) · Lenovo ThinkSystem SR650 (XClarity). Générations : Gen10 → Gen10 Plus → Gen11 → <b>Gen12 (actuelle, Q4 2024)</b>.</div></div>`);
+  }
+  // Dell / Lenovo
+  if(/\bR7\d{2}\b/.test(u))out.push(`<div class="out"><div class="big">Dell PowerEdge</div>
+    <div class="kv"><span>Positionnement</span><b>Équivalent du HPE DL380 — 2U bi-socket Intel</b></div>
+    <div class="kv"><span>Pendant AMD</span><b>R7x25 (ex. R7625)</b></div>
+    <div class="kv"><span>Gestion à distance</span><b>iDRAC / OpenManage — mature</b></div>
+    <div style="margin-top:10px;color:var(--mut)"><b>L'argument Dell :</b> mises à jour firmware <b>gratuites sans contrat</b>. C'est ce qu'une DSI peut te sortir. <i>(consensus de terrain)</i></div></div>`);
+  if(/\bSR6\d{2}\b/.test(u))out.push(`<div class="out"><div class="big">Lenovo ThinkSystem</div>
+    <div class="kv"><span>Positionnement</span><b>SR650 = équivalent DL380 · SR665 = pendant AMD</b></div>
+    <div class="kv"><span>Gestion à distance</span><b>XClarity Controller</b></div>
+    <div style="margin-top:10px;color:var(--mut)"><b>L'argument Lenovo :</b> rapport prix/config souvent plus agressif. <i>(consensus de terrain)</i></div></div>`);
+  // Xeon
+  const xe=u.match(/\b(BRONZE|SILVER|GOLD|PLATINUM)?\s?(\d)(\d)(\d)(\d)\s?([A-Z]{0,2})\b/);
+  if(/XEON/.test(u)&&xe){
+    const T={'3':'Bronze','4':'Silver','5':'Gold','6':'Gold','8':'Platinum','9':'Platinum'}[xe[2]]||'?';
+    const GEN={'4':'4<sup>e</sup> gén « Sapphire Rapids »','5':'5<sup>e</sup> gén « Emerald Rapids »','3':'3<sup>e</sup> gén « Ice Lake »','6':'Xeon 6'}[xe[3]]||xe[3];
+    const SF={'Y':'Speed Select Technology-Performance','H':'BDD / analytique, configs 4S et 8S','N':'réseau/NFV','P':'cloud IaaS','U':'mono-socket'}[xe[6]]||(xe[6]?'suffixe d\'optimisation':'aucun');
+    out.push(`<div class="out"><div class="big">Intel Xeon ${T} ${xe[2]}${xe[3]}${xe[4]}${xe[5]}${xe[6]}</div>
+      <div class="kv"><span>Gamme</span><b>${T} — Bronze &lt; Silver &lt; Gold &lt; Platinum</b></div>
+      <div class="kv"><span>${xe[2]} — niveau du processeur</span><b>cohérent avec la gamme ${T}</b></div>
+      <div class="kv"><span>${xe[3]} — <b style="color:#ffc79e">la génération</b> ← le chiffre clé</span><b>${GEN}</b></div>
+      <div class="kv"><span>${xe[4]}${xe[5]} — position dans la gamme</span><b>—</b></div>
+      <div class="kv"><span>Suffixe ${xe[6]||'—'}</span><b>${SF}</b></div>
+      ${(xe[3]==='5'&&(T==='Bronze'||T==='Silver'))?`<div style="margin-top:10px;color:var(--warn)"><b>⚠ Piège du branding :</b> certains SKU Bronze/Silver estampillés « 5<sup>e</sup> génération » utilisent en réalité du <b>silicium Sapphire Rapids (4<sup>e</sup> gén)</b> et gardent 1,875 Mo de cache L3/cœur. Le « 5 » reflète le branding commercial, pas toujours la génération technique.</div>`:''}
+      ${/4510/.test(u)?`<div style="margin-top:10px;color:var(--mut)"><b>Fiche Intel du 4510 :</b> 12 cœurs / 24 threads · 2,40 GHz base / 4,1 GHz turbo · 30 Mo de cache · TDP 150 W · DDR5-4400, 8 canaux · <b>PCIe 5.0, 80 lignes</b> · évolutivité 2S · Q4 2023 · 676 $ conseillé.</div>`:''}
+      <div class="dim" style="font-size:11.5px;margin-top:10px">Décodage position par position : reconstruction appuyée sur des exemples réels sourcés, pas une citation directe du tableau Intel.</div></div>`);
+  }
+  const ep=u.match(/EPYC\s?(\d)(\d)(\d)(\d)\s?([A-Z]{0,2})/);
+  if(ep){
+    const seg={'9':'série 9000 — socket SP5, haut de gamme actuel','7':'série 7000 — socket SP3 (Rome/Milan, génération précédente)','8':'série 8000 — SP6, cœurs denses/edge','4':'série 4000 — socket AM5, entrée de gamme'}[ep[1]]||('série '+ep[1]+'000');
+    const gen={'4':'<b>Zen 4 « Genoa »</b> (jusqu\'à 96 cœurs, DDR5, PCIe 5.0)','5':'<b>Zen 5 « Turin »</b> (jusqu\'à 192 cœurs/socket)','3':'<b>Zen 3 « Milan »</b>','2':'<b>Zen 2 « Rome »</b>','1':'<b>Zen « Naples »</b>'}[ep[4]]||('Zen '+ep[4]);
+    const sf={'P':'optimisé <b>mono-socket</b> (1P) — pas de bi-socket, économise matériel + licences','X':'gros cache <b>3D V-Cache</b> — bases de données, calcul','F':'<b>haute fréquence</b> par cœur — applis sensibles à la fréquence','':'standard'}[ep[5]]||('suffixe '+ep[5]);
+    out.push(`<div class="out"><div class="big">AMD EPYC ${ep[1]}${ep[2]}${ep[3]}${ep[4]}${ep[5]}</div>
+      <div class="kv"><span>${ep[1]} — segment / plateforme</span><b>${seg}</b></div>
+      <div class="kv"><span>${ep[2]}${ep[3]} — positionnement dans la série</span><b>+ c'est haut, + de cœurs / de perf</b></div>
+      <div class="kv"><span>${ep[4]} — <b style="color:#ffc79e">la génération Zen</b> ← le chiffre clé</span><b>${gen}</b></div>
+      <div class="kv"><span>Suffixe ${ep[5]||'—'}</span><b>${sf}</b></div>
+      <div style="margin-top:10px;color:var(--mut)"><b>Logique inversée vs Intel :</b> chez EPYC le <b>dernier</b> chiffre = la génération ; chez Xeon c'est le <b>2<sup>e</sup></b>. Philosophie AMD : densité de cœurs + bande passante (12 canaux DDR5, 128 lignes PCIe 5.0/socket).</div>
+      ${ep[5]==='P'?`<div style="margin-top:10px;color:var(--warn)"><b>Le « P » est un argument de vente :</b> mono-socket = pas de 2<sup>e</sup> CPU à licencier. Rappel du piège bi-socket (P09) — moins de cœurs à licencier, facture logicielle contenue.</div>`:''}
+      <div class="dim" style="font-size:11.5px;margin-top:10px">Positionnement des chiffres du milieu = repère de terrain, à confirmer sur la fiche AMD. Segment/génération/suffixes = documentés par AMD.</div></div>`);
+  }
+  o.innerHTML=out.length?out.join(''):`<div class="note dark">Référence non reconnue. Formats gérés : <b>ML/DL/BL/EL + 3 chiffres</b>, <b>R7x0</b>, <b>SR6x0</b>, <b>Xeon [gamme] 4 chiffres</b>, <b>EPYC 4 chiffres</b>.</div>`;
+}
+
+function calcMarge(){
+  const A=+$('mgA').value||0,V=+$('mgV').value||0,r=(+$('mgR').value||0)/100;
+  const o=$('mgOut');
+  if(V<=0||V<A){o.innerHTML=`<div class="out bad"><div class="big">Prix incohérent</div>Le prix de vente doit être positif et supérieur au prix d'achat.</div>`;return}
+  const m0=V-A, mp0=m0/V*100;
+  const V2=V*(1-r), m1=V2-A, mp1=V2>0?m1/V2*100:0;
+  const perdu=m0>0?(m0-m1)/m0*100:0;
+  const volNeed=m1>0?(m0/m1):Infinity;
+  const cls=perdu>=50?'bad':(perdu>=25?'warn':'');
+  o.innerHTML=`<div class="out ${cls}">
+    <div class="big">${m1<0?'Marge NÉGATIVE':'−'+Math.round(perdu)+' % de marge'}</div>
+    <div class="dim" style="font-size:12px;margin-bottom:8px">Une remise de ${Math.round(r*100)} % détruit ${Math.round(perdu)} % de ta marge — pas ${Math.round(r*100)} %.</div>
+    <div class="kv"><span>Marge avant remise</span><b>${m0.toFixed(2)} € (${mp0.toFixed(1)} %)</b></div>
+    <div class="kv"><span>Prix de vente remisé</span><b>${V2.toFixed(2)} €</b></div>
+    <div class="kv"><span>Marge après remise</span><b style="color:${m1<0?'var(--bad)':(perdu>=25?'var(--warn)':'inherit')}">${m1.toFixed(2)} € (${mp1.toFixed(1)} %)</b></div>
+    <div class="kv"><span>Volume à vendre pour gagner autant</span><b>${volNeed===Infinity||m1<=0?'impossible à rattraper':'× '+volNeed.toFixed(2)+' (soit +'+Math.round((volNeed-1)*100)+' %)'}</b></div>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.10);font-size:13px;color:var(--mut)">
+      <b style="color:#ffc79e">Le réflexe (module 01 + 19) :</b> plutôt que rogner ta marge, <b>baisse ton prix d'achat</b> (prix projet / deal reg distributeur), ou <b>échange</b> la remise contre une contrepartie (volume, durée, comptant, référence). Jamais de geste gratuit.</div>
+  </div>`;
+}
+
+const MATRIX={
+ serveur:{t:'Serveur ML110',q:"« Si le serveur meurt lundi matin, vous récupérez vos données comment, et en combien de temps ? »",
+  items:["Sauvegarde 3-2-1 (NAS + cloud) — <i>la ligne la plus rentable</i>","Onduleur dimensionné — <i>sans lui, une coupure peut corrompre le RAID</i>","Windows Server + <b>CAL</b> (1/utilisateur ou périphérique)","Disques + niveau RAID adapté (+ hot spare dès le RAID 5)","Garantie NBD (retour sur site le lendemain)"],
+  voisins:"Virtualisation (licensing Standard 2 VM vs Datacenter) · réseau si le parc suit"},
+ portable:{t:'Portable 14"',q:"« Vos utilisateurs travaillent sur écran externe ? » puis « en cas de panne, ils ont du spare ou sont bloqués ? »",
+  items:["Dock USB-C (vérifier Thunderbolt 4 vs USB-C simple)","Écran 24-27 pouces","Garantie site 3 ans","Microsoft 365","Spare / parc de prêt"],
+  voisins:"Renouvellement de parc (parc vieillissant) · sauvegarde des postes"},
+ switch:{t:'Switch',q:"« Qu'est-ce qui sera branché dessus ? Bornes WiFi, téléphones IP, caméras ? »",
+  items:["Version <b>PoE</b> + vérifier le <b>budget PoE total</b> (watts)","Modules <b>SFP</b> (1 à chaque extrémité) + jarretières","Manageable si segmentation (VLAN) requise","Onduleur de baie","Second switch / lien de secours"],
+  voisins:"Points d'accès WiFi · pare-feu / VPN si multi-sites"},
+ ap:{t:"Points d'accès WiFi",q:"« Vous avez de quoi alimenter les bornes en PoE ? » + « accès visiteurs à séparer ? »",
+  items:["Switch PoE ou injecteurs (budget PoE !)","Kit de fixation","Licences de gestion cloud","Câblage","SSID invités mappé sur VLAN isolé"],
+  voisins:"Switch manageable · pare-feu (accès invités)"},
+ disques:{t:'Disques / SSD',q:"« C'est pour remplacer une panne, étendre du stockage, ou équiper des machines ? »",
+  items:["Gamme NAS / entreprise (pas grand public)","Sauvegarde associée","NAS / serveur de stockage si extension","Renouvellement de parc si vieux PC"],
+  voisins:"Serveur / sauvegarde (le disque est un symptôme)"}
+};
+function buildDevis(){
+  const k=$('dvSel').value,d=MATRIX[k];
+  $('dvOut').innerHTML=`
+    <div class="note" style="margin-bottom:12px"><b>La question qui ouvre :</b><br>${d.q}</div>
+    <div class="cl">`+d.items.map((it,i)=>
+      `<div class="cli" onclick="this.classList.toggle('on')"><div class="bx">✓</div><div class="cltxt">${it}</div></div>`).join('')+
+    `</div>
+    <div class="note dark" style="margin-top:12px"><b>Familles voisines à ouvrir :</b> ${d.voisins}<br><span class="dim" style="font-size:11.5px">Max 2 compléments par devis, en option, avec la raison — le client garde le contrôle.</span></div>`;
+}
+
+function calcLease(){
+  const M=+$('lsM').value||0,n=+$('lsD').value||1,r=(+$('lsR').value||0)/100;
+  const o=$('lsOut');
+  if(M<=0){o.innerHTML='';return}
+  const i=r/12;
+  const pay=i>0? M*i/(1-Math.pow(1+i,-n)) : M/n;
+  const total=pay*n, sur=total-M;
+  const fmt=x=>Math.round(x).toLocaleString('fr-FR');
+  o.innerHTML=`<div class="out">
+    <div class="big">≈ ${fmt(pay)} € / mois</div>
+    <div class="dim" style="font-size:12px;margin-bottom:8px">sur ${n} mois — l'argument qui débloque : « pas ${fmt(M)} € d'un coup, mais ${fmt(pay)} € par mois ».</div>
+    <div class="kv"><span>Achat comptant (capex)</span><b>${fmt(M)} € en une fois</b></div>
+    <div class="kv"><span>Leasing (opex)</span><b>${fmt(pay)} € × ${n} = ${fmt(total)} €</b></div>
+    <div class="kv"><span>Surcoût du financement</span><b style="color:var(--warn)">+${fmt(sur)} € (${M>0?(sur/M*100).toFixed(1):0} %)</b></div>
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.10);font-size:13px;color:var(--mut)">
+      <b style="color:#ffc79e">L'honnêteté (module 24) :</b> le leasing coûte plus cher en cumul, mais préserve la trésorerie et lisse le renouvellement. Présente <b>les deux</b>, le client tranche trésorerie vs coût total.</div>
+    <div class="dim" style="font-size:11.5px;margin-top:8px">⚠ Estimation pédagogique (annuité). Le loyer réel, la valeur de rachat et l'acceptation du dossier dépendent de l'organisme financier partenaire.</div>
+  </div>`;
+}
+
+/* ══════════════════════ RAPPORTS ══════════════════════ */
+function addIndic(){
+  const w=$('ipWk').value;
+  if(!w){toast('Choisis une semaine.','RAPPORTS');return}
+  const rec={w,del:+$('ipDel').value||null,tx:+$('ipTx').value||null,pm:+$('ipPm').value||null};
+  if(rec.del===null&&rec.tx===null&&rec.pm===null){toast('Renseigne au moins un indicateur.','RAPPORTS');return}
+  const i=st.indic.findIndex(x=>x.w===w);
+  if(i>=0)st.indic[i]=rec;else st.indic.push(rec);
+  st.indic.sort((a,b)=>a.w<b.w?-1:1);save();renderRap();
+  toast(`Semaine <b>${w}</b> enregistrée.`,'RAPPORTS');
+  $('ipDel').value='';$('ipTx').value='';$('ipPm').value='';
+}
+function delIndic(w){st.indic=st.indic.filter(x=>x.w!==w);save();renderRap()}
+function renderRap(){
+  if(!$('ipWk').value){const d=new Date(),y=d.getFullYear();
+    const t=new Date(d.valueOf());t.setDate(t.getDate()+3-((d.getDay()+6)%7));
+    const w1=new Date(t.getFullYear(),0,4);
+    const wk=1+Math.round(((t-w1)/DAY-3+((w1.getDay()+6)%7))/7);
+    $('ipWk').value=`${t.getFullYear()}-W${String(wk).padStart(2,'0')}`;}
+  const L=st.indic.slice(-10);
+  $('ipCount').textContent=st.indic.length+' relevé'+(st.indic.length>1?'s':'');
+  $('ipBody').innerHTML=st.indic.length?st.indic.slice().reverse().map(r=>
+    `<tr><td><b>${r.w}</b></td>
+      <td style="color:${r.del==null?'var(--dim)':(r.del<24?'var(--ok)':'var(--warn)')}">${r.del!=null?r.del+' h':'—'}</td>
+      <td>${r.tx!=null?r.tx+' %':'<span class="dim">—</span>'}</td>
+      <td>${r.pm!=null?r.pm.toLocaleString('fr-FR')+' €':'<span class="dim">—</span>'}</td>
+      <td style="text-align:right"><button class="btn ghost sm" onclick="delIndic('${r.w}')">✕</button></td></tr>`).join('')
+    :'<tr><td colspan="5" class="dim" style="padding:22px 10px">Aucun relevé. Le levier n°4 ne se ressent pas, il se mesure.</td></tr>';
+
+  const bars=(el,key,fmt,inv)=>{
+    const vals=L.filter(r=>r[key]!=null);
+    if(!vals.length){$(el).innerHTML='<div class="dim" style="align-self:center;margin:auto;font-size:13px">Pas encore de donnée.</div>';return}
+    const mx=Math.max(...vals.map(r=>r[key]))||1;
+    $(el).innerHTML=vals.map(r=>{
+      const h=Math.max(4,Math.round(r[key]/mx*100));
+      const good=inv?r[key]<24:false;
+      return `<div class="b" style="height:${h}%;${good?'background:linear-gradient(180deg,#7fe8da,#2fb8a6)':''}" title="${r.w}">
+        <em>${fmt(r[key])}</em><span>${r.w.slice(6)}</span></div>`;
+    }).join('');
+  };
+  bars('chDel','del',v=>v+'h',true);
+  bars('chTx','tx',v=>v+'%',false);
+}
+
+/* ══════════════════════ BACKUP ══════════════════════ */
+function expo(){
+  const b=new Blob([JSON.stringify(st,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=`hunter-academy-${today()}.json`;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Export téléchargé.','SAUVEGARDE');
+}
+function impo(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    try{const d=JSON.parse(e.target.result);
+      if(!d||typeof d!=='object')throw 0;
+      st=Object.assign(blank(),d);save();renderAll();toast('Progression restaurée.','SAUVEGARDE');
+    }catch(err){toast('Fichier illisible.','ERREUR')}
+    inp.value='';
+  };
+  r.readAsText(f);
+}
+function reset(){
+  if(!confirm("Effacer toute la progression : cartes, checklists, indicateurs ?\nCette action est irréversible."))return;
+  st=blank();save();renderAll();toast('Réinitialisé.','SYSTÈME');
+}
+
+/* ══════════════════════ BOOT ══════════════════════ */
+function renderAll(){renderDash();renderMods();renderDrillFilter();renderTerrain();renderRap();calcRaid();calcUps();decode();calcMarge();buildDevis();calcLease()}
+renderAll();
+if(dueList().length)setTimeout(()=>toast(`<b>${dueList().length} carte${dueList().length>1?'s':''}</b> à réviser aujourd'hui.`,'DRILL'),900);
+</script>
+</body>
+</html>
