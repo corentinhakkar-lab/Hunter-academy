@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1024">
+<title>SYSTÈME — Hub</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%237C6CF6'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>S</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0e1024;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.11);--txt:#EEF0FB;--mut:#A5ADCF;--q:#A98BE8;--t:#FF8A3D;--f:#2DD4F5;--ok:#20D9A6;--bad:#FF5D7E;--gold:#FFC24B;--fh:'Orbitron',sans-serif;--fb:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:15px var(--fb);color:var(--txt);background:var(--bg);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 500px at 85% -5%,rgba(169,139,232,.28),transparent 60%),radial-gradient(600px 500px at 0 10%,rgba(45,212,245,.16),transparent 60%),radial-gradient(600px 500px at 50% 110%,rgba(255,138,61,.18),transparent 60%);animation:dr 18s ease-in-out infinite alternate}
+@keyframes dr{to{transform:scale(1.08) translateY(-14px)}}
+header{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(14,16,36,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:12px;max-width:1200px;margin:auto}
+.logo{font:800 17px var(--fh);letter-spacing:.08em;background:linear-gradient(90deg,var(--q),var(--f));-webkit-background-clip:text;color:transparent}
+nav{display:flex;gap:6px;overflow-x:auto;margin-left:auto}
+nav button,.btn{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:8px 13px;border-radius:999px;font:600 13px var(--fb);cursor:pointer;white-space:nowrap;transition:.2s}
+nav button.on{color:#fff;background:linear-gradient(135deg,rgba(124,108,246,.6),rgba(45,212,245,.4));border-color:rgba(255,255,255,.3)}
+.btn:hover,nav button:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+main{max-width:1200px;margin:auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(10px);animation:up .5s both;position:relative;overflow:hidden}
+.c.p{cursor:pointer}.c.p:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28)}.c{transition:.25s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+h2{font:700 12px var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.big{font:800 30px var(--fh)}.sub{color:var(--mut);font-size:13px}.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.sp{justify-content:space-between}
+.hero{grid-column:1/-1;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero h1{font:800 24px var(--fh);margin:0 0 6px}.quote{color:var(--mut);font-style:italic;cursor:pointer;max-width:520px}
+.bar0{height:9px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0}.bar0 i{display:block;height:100%;border-radius:9px;animation:w 1.1s both}
+@keyframes w{from{width:0}}
+.rk{display:inline-block;font:800 12px var(--fh);padding:3px 9px;border-radius:8px;color:#12142a}
+.ring circle:last-child{stroke-dasharray:327;animation:rg 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes rg{from{stroke-dashoffset:327}}
+.ch{width:100%;height:auto}.ch text{fill:var(--mut);font-size:10px}.bar{animation:gr .8s both;transform-origin:bottom;transform-box:fill-box}@keyframes gr{from{transform:scaleY(0)}}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}.hm i{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.07)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.k div{background:rgba(255,255,255,.05);border-radius:14px;padding:11px}.k b{display:block;font:700 19px var(--fh);margin-top:3px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;text-align:left;font-size:13px}th{color:var(--mut);font-weight:600}
+.dy{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--mut);cursor:pointer;font-size:13px}
+.dy.ok{background:var(--ok);color:#06231b;border-color:var(--ok)}.dy.ko{background:rgba(255,93,126,.25);color:var(--bad);border-color:var(--bad)}.dy.fu{opacity:.35;cursor:default}
+.li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.li:last-child{border:0}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center;color:var(--mut);font-size:13px}.drop.h{border-color:var(--f);color:#fff}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#232852;border:1px solid var(--line);padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none;z-index:9}#toast.s{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="bg"></div>
+<header><div class="top"><span class="logo">SYSTÈME · HUB</span>
+<nav id="nav"></nav></div></header>
+<main id="v"></main><div id="toast"></div>
+<script>
+const K={q:'solo_leveling_v4',t:'sl_training_v1',f:'sl_finance_v1'},C={q:'#A98BE8',t:'#FF8A3D',f:'#2DD4F5'};
+const QL=[0,500,1000,2000,2500,4000,6000,8000,10000,15000,20000,25000,30000,50000,70000,80000,110000,140000,170000,200000],
+TL=[0,300,700,1200,1800,2600,3500,4500,5600,7000,8600,10500,12500,15000,18000,21500,25500,30000,35000,41000],
+RC={E:'#C5C0C9',D:'#FF7A00',C:'#3FBF9F',B:'#8FA7FF',A:'#A98BE8',S:'#FFC24B'},
+GR={essentiel:['Essentiel','#7C6CF6'],loisir:['Loisirs','#FF5D7E'],pro:['Pro & divers','#FFB547'],epargne:['Épargne','#20D9A6']},
+MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
+QUO=["Un jour de plus, un niveau de plus.","La discipline bat la motivation, chaque fois.","Petites séries, grands monarques.","Ton futur toi te regarde faire. Fais-le fier.","Le Système ne triche pas : tout ce que tu fais compte.","Chaque euro épargné est un point de liberté.","Ce n’est pas la séance parfaite, c’est la séance faite."];
+let D={q:null,t:null,f:null},src={},tab='o',mi=0,rg=90,qi=0;
+const $=s=>document.querySelector(s),ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},
+pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),
+eur=n=>Math.round(n).toLocaleString('fr-FR')+' €',nf=n=>Math.round(n).toLocaleString('fr-FR'),
+sum=a=>a.reduce((x,y)=>x+y,0),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+function toast(m){const t=$('#toast');t.textContent=m;t.className='s';setTimeout(()=>t.className='',2600)}
+function lvl(T,xp){let i=0;T.forEach((m,k)=>{if(xp>=m)i=k});const n=T[i+1];const r=i<4?'E':i<8?'D':i<12?'C':i<15?'B':i<19?'A':'S';return{l:i+1,r,min:T[i],next:n,p:n?(xp-T[i])/(n-T[i]):1}}
+function rk(r){return `<span class="rk" style="background:${RC[r]}">RANG ${r}</span>`}
+/* ---------- données ---------- */
+function load(){for(const x of['q','t','f']){let h=ld('hub_'+x),o=ld(K[x]);if(h){D[x]=h;src[x]='hub'}else if(o){D[x]=o;src[x]='app'}}
+ if(!D.q&&!D.t&&!D.f)demoData()}
+function save(x){try{localStorage.setItem('hub_'+x,JSON.stringify(D[x]));if(src[x]==='app')localStorage.setItem(K[x],JSON.stringify(D[x]))}catch(e){toast('⚠ Sauvegarde impossible')}}
+function classify(o){return o&&o.tx&&o.cats?'f':o&&o.week&&o.history?'q':o&&(o.archive||o.sessions)?'t':null}
+function imp(files){[...files].forEach(f=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),x=classify(o);if(!x)return toast('Fichier non reconnu : '+f.name);if(demo){D={q:null,t:null,f:null};demo=false}D[x]=o;src[x]='hub';save(x);toast('Importé : '+{q:'Quêtes',t:'Entraînement',f:'Finance'}[x]);draw()}catch(e){toast('JSON invalide')}};r.readAsText(f)})}
+let demo=false;
+function demoData(){demo=true;const T=new Date(),A=[],tx=[],H=[];
+ for(let i=0;i<60;i++){const d=new Date(T-i*864e5);if([0,2,3,5].includes(i%7)&&i%9!=8)A.push({date:iso(d),weekId:'w'+Math.floor(i/7),name:['Haut A','Bas A','Haut B','Bas B'][i%4],durationMin:45+i%20,sets:16+i%6,volume:3500+i*70%2500,xp:150+i%90,zones:{pecs:6+i%5,dos:8,epaules:10,quadris:i%2?14:4,biceps:6,triceps:7},detail:[{name:'Squat barre',sets:[{w:60+i%30,r:6}]}]})}
+ for(let m=0;m<6;m++){const d=new Date(T.getFullYear(),T.getMonth()-m,5),dt=iso(d);tx.push({date:dt,amount:2400,cat:'r'},{date:dt,amount:820,cat:'e'},{date:dt,amount:300+m*20,cat:'l'},{date:dt,amount:250,cat:'s'},{date:dt,amount:120,cat:'p'})}
+ for(let i=12;i>0;i--)H.push({weekId:'h'+i,xp:300+i*20});
+ D.t={archive:A.reverse(),bodyLog:[{date:iso(T),kg:79}]};
+ D.f={tx,cats:[{id:'r',group:'revenu',name:'Salaire net'},{id:'e',group:'essentiel',name:'Loyer'},{id:'l',group:'loisir',name:'Sorties'},{id:'s',group:'epargne',name:'Livret A'},{id:'p',group:'pro',name:'Divers'}],patrimoine:{assets:[{value:8200}],debts:[]}};
+ D.q={week:{dailies:[{label:'Méditer 10 min',xp:20,days:[true,true,'ko',true,false,false,false]},{label:'Lire 20 pages',xp:20,days:[true,false,true,true,false,false,false]}],weeklies:[{label:'3 séances',objective:4,current:3}]},history:H,boss:[{label:'Boss démo',status:'en_cours',xp:500}],monthly:[]}}
+/* ---------- calculs ---------- */
+const tIdx=()=>(new Date().getDay()+6)%7;
+function QS(){const q=D.q;if(!q)return null;let xp=sum((q.history||[]).map(h=>h.xp||0))+sum((q.boss||[]).filter(b=>b.status==='accompli').map(b=>b.xp||0))+sum((q.monthly||[]).filter(b=>b.status==='accompli').map(b=>b.xp||0))+((q.vault||{}).xp||0)+((q.loot||{}).xp||0);
+ const ds=q.week.dailies||[],ws=q.week.weeklies||[],n=tIdx()+1,done=sum(ds.map(d=>d.days.slice(0,n).filter(v=>v===true).length)),
+ pd=ds.length?done/(ds.length*n):0,pw=ws.length?sum(ws.map(w=>cl((w.current||0)/(w.objective||1))))/ws.length:0;
+ return{xp,L:lvl(QL,xp),pd,pw,score:ds.length||ws.length?cl((ds.length?pd:pw)*.6+(ws.length?pw:pd)*.4):0}}
+function TS(){const t=D.t;if(!t)return null;const A=t.archive||[],xp=sum(A.map(a=>a.xp||0)),now=new Date(),lim=(n)=>iso(new Date(now-n*864e5)),
+ s7=A.filter(a=>a.date>lim(7)).length,s30=A.filter(a=>a.date>lim(30)).length,vol30=sum(A.filter(a=>a.date>lim(30)).map(a=>a.volume||0)),
+ kg=(t.bodyLog||[]).slice(-1)[0];return{A,xp,L:lvl(TL,xp),s7,s30,vol30,kg:kg&&kg.kg,score:cl(s7/4)}}
+function mk(m){const d=new Date();d.setMonth(d.getMonth()+m,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function FA(k){const f=D.f,g={revenu:0,essentiel:0,loisir:0,pro:0,epargne:0},cat={},by={};(f.cats||[]).forEach(c=>by[c.id]=c);
+ (f.tx||[]).forEach(t=>{if((t.date||'').slice(0,7)!==k)return;const c=by[t.cat],gr=c?c.group:'pro',v=+t.amount||0;g[gr]+=v;if(c&&gr!=='revenu')cat[c.name]=(cat[c.name]||0)+v});
+ const dep=g.essentiel+g.loisir+g.pro,solde=g.revenu-dep-g.epargne;return{...g,dep,solde,taux:g.revenu>0?(g.epargne+solde)/g.revenu:0,cat}}
+function FS(){if(!D.f)return null;const p=D.f.patrimoine||{},a=sum((p.assets||[]).map(x=>+x.value||0)),d=sum((p.debts||[]).map(x=>+(x.value??x.amount??x.balance??x.capital)||0));
+ const m=[0,1,2].map(i=>FA(mk(-i))).filter(x=>x.revenu>0);const taux=m.length?sum(m.map(x=>x.taux))/m.length:0;return{net:a-d,taux,score:cl(taux/.2)}}
+/* ---------- graphiques ---------- */
+function bars(d,cols,H=140){const W=Math.max(d.length*38,300),s=W/d.length,m=Math.max(1,...d.map(x=>Math.max(...x.v))),bw=Math.min(16,(s-8)/cols.length);
+ return `<svg viewBox="0 0 ${W} ${H+20}" class="ch">`+d.map((x,i)=>{const gx=i*s+(s-bw*cols.length)/2;return x.v.map((v,j)=>`<rect class="bar" x="${gx+j*bw}" y="${H-v/m*H}" width="${bw-2}" height="${Math.max(1,v/m*H)}" rx="3" fill="${cols[j]}" style="animation-delay:${i*35}ms"><title>${x.l} — ${x.t[j]}</title></rect>`).join('')+`<text x="${i*s+s/2}" y="${H+14}" text-anchor="middle">${x.l}</text>`}).join('')+'</svg>'}
+function line(v,col){if(v.length<2)return '<p class="sub">Pas assez de données.</p>';const W=400,H=120,m=Math.max(...v)||1,pts=v.map((y,i)=>[i/(v.length-1)*W,H-y/m*(H-8)-2]),p=pts.map(a=>a.join(',')).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H}" class="ch"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".45"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${H} ${p} ${W},${H}" fill="url(#lg)"/><polyline points="${p}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>${pts.map((a,i)=>`<circle cx="${a[0]}" cy="${a[1]}" r="3" fill="${col}"><title>${nf(v[i])}</title></circle>`).join('')}</svg>`}
+function radar(L,v,col,S=240){const c=S/2,R=c-34,n=L.length,pt=(i,r)=>[c+Math.sin(i/n*6.2832)*R*r,c-Math.cos(i/n*6.2832)*R*r];
+ const g=[.33,.66,1].map(r=>`<polygon points="${L.map((_,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.12)"/>`).join('');
+ return `<svg viewBox="0 0 ${S} ${S}" class="ch" style="max-width:300px;display:block;margin:auto">${g}<polygon points="${v.map((x,i)=>pt(i,Math.max(.04,x)).join(',')).join(' ')}" fill="${col}" fill-opacity=".3" stroke="${col}" stroke-width="2.2"/>${L.map((l,i)=>{const p=pt(i,1.18);return `<text x="${p[0]}" y="${p[1]+3}" text-anchor="middle">${l}</text>`}).join('')}</svg>`}
+function ring(p,col,t,s){return `<svg class="ring" width="132" height="132" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" style="stroke-dashoffset:${327*(1-cl(p))}"/><text x="60" y="58" text-anchor="middle" style="fill:#fff;font:800 24px Orbitron">${t}</text><text x="60" y="76" text-anchor="middle" style="fill:#A5ADCF;font:11px Inter">${s}</text></svg>`}
+function bar(p,col){return `<div class="bar0"><i style="width:${cl(p)*100}%;background:${col}"></i></div>`}
+function heat(A){const now=new Date(),mon=new Date(now);mon.setDate(now.getDate()-tIdx()-7*19);const m={};A.forEach(a=>m[a.date]=(m[a.date]||0)+(a.xp||0));let h='';
+ for(let i=0;i<140;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const k=iso(d),x=m[k]||0,o=d>now?0:x?x>250?1:x>120?.7:.45:0;h+=`<i style="${o?`background:rgba(255,138,61,${o})`:''};${d>now?'visibility:hidden':''}" title="${k}${x?' · '+x+' XP':''}"></i>`}return `<div class="hm">${h}</div>`}
+/* ---------- vues ---------- */
+function pill(x,t,col){return `<div class="c p" data-a="tab:${x}"><h2 style="color:${col}">${t.n}</h2><div class="row sp"><div><div class="big cu" data-v="${t.v}">${t.v0}</div><div class="sub">${t.s}</div></div>${t.r||''}</div>${t.bar!=null?bar(t.bar,col):''}<div class="sub">${t.f}</div></div>`}
+function V_o(){const q=QS(),t=TS(),f=FS(),sc=[q&&q.score,t&&t.score,f&&f.score].filter(x=>x!=null),life=sc.length?sum(sc)/sc.length:0,H=new Date().getHours(),
+ hi=H<6?'Nuit blanche, Chasseur ?':H<12?'Bonjour, Corentin':H<18?'Bon après-midi, Corentin':'Bonsoir, Corentin';
+ const xpT=(q?q.xp:0)+(t?t.xp:0),lab=life>.8?'Mode Monarque':life>.5?'En pleine ascension':'Le Système t’attend';
+ let h=`<div class="g"><div class="c hero"><div>${ring(life,'#7C6CF6',Math.round(life*100),'Score de vie')}</div><div style="flex:1;min-width:240px"><h1>${hi}</h1><div class="sub" style="margin-bottom:8px">${lab} · <b>${nf(xpT)} XP</b> cumulés (Quêtes + Entraînement)</div><div class="quote" data-a="quote">« ${QUO[qi%QUO.length]} »</div></div><div>${radar(['Quêtes','Entraînement','Finance'],[q?q.score:0,t?t.score:0,f?f.score:0],'#7C6CF6',200)}</div></div>`;
+ if(demo)h+=`<div class="c" style="grid-column:1/-1;border-color:var(--gold)"><b style="color:var(--gold)">Mode démo</b> — aucune donnée trouvée sur cet appareil. Importe tes sauvegardes JSON (Quêtes, Entraînement, Finance) dans l’onglet Données.</div>`;
+ if(q)h+=pill('q',{n:'Quêtes',v:q.L.l,v0:'Niv. '+q.L.l,s:nf(q.xp)+' XP',r:rk(q.L.r),bar:q.L.p,f:q.L.next?nf(q.L.next-q.xp)+' XP avant le niveau '+(q.L.l+1):'Niveau max'},C.q);
+ if(t)h+=pill('t',{n:'Entraînement',v:t.L.l,v0:'Niv. '+t.L.l,s:nf(t.xp)+' XP',r:rk(t.L.r),bar:t.L.p,f:t.s7+' séance(s) sur 7 j · '+t.s30+' sur 30 j'},C.t);
+ if(f){const a=FA(mk(0));h+=pill('f',{n:'Finance',v:a.solde,v0:eur(a.solde),s:'Solde du mois',bar:cl(f.taux/.2),f:'Épargne '+Math.round(f.taux*100)+' % (obj. 20 %) · Patrimoine net '+eur(f.net)},C.f)}
+ h+='</div><div class="g g2" style="margin-top:14px">';
+ if(t)h+=`<div class="c"><h2>Régularité · 20 semaines</h2>${heat(t.A)}</div>`;
+ if(q){const n=tIdx(),td=(q.L&&D.q.week.dailies||[]).map((d,i)=>({d,i})).filter(x=>x.d.days[n]!==true);h+=`<div class="c"><h2>Missions du jour</h2>${td.length?td.map(x=>`<div class="li"><span>${x.d.label}</span><button class="btn" data-a="day:${x.i}:${n}">Valider +${x.d.xp||0} XP</button></div>`).join(''):'<p class="sub">Toutes les dailies du jour sont validées. Belle journée de chasseur ! 🔥</p>'}</div>`}
+ if(f){const b=[5,4,3,2,1,0].map(i=>{const a=FA(mk(-i));return{l:MO[+mk(-i).slice(5)-1],v:[a.revenu,a.dep+a.epargne],t:[eur(a.revenu),eur(a.dep+a.epargne)]}});h+=`<div class="c"><h2>Revenus vs dépenses · 6 mois</h2>${bars(b,['#20D9A6','#FF5D7E'])}</div>`}
+ return h+'</div>'}
+function V_q(){const q=QS();if(!q)return nod('Quêtes');const w=D.q.week,n=tIdx(),J=['L','M','M','J','V','S','D'];
+ const cum=[];let c=0;(D.q.history||[]).forEach(x=>cum.push(c+=x.xp||0));
+ return `<div class="g"><div class="c"><h2 style="color:${C.q}">Niveau</h2><div class="row sp"><div class="big">${q.L.l}</div>${rk(q.L.r)}</div>${bar(q.L.p,C.q)}<div class="sub">${nf(q.xp)} XP${q.L.next?' · prochain palier '+nf(q.L.next):''}</div></div>
+ <div class="c"><h2>Cette semaine</h2><div class="k"><div>Dailies<b>${Math.round(q.pd*100)}%</b></div><div>Weeklies<b>${Math.round(q.pw*100)}%</b></div><div>Semaines<b>${(D.q.history||[]).length}</b></div></div></div></div>
+ <div class="g g2" style="margin-top:14px"><div class="c"><h2>Dailies — clique pour valider</h2><table><tr><th></th>${J.map(x=>`<th>${x}</th>`).join('')}</tr>${(w.dailies||[]).map((d,i)=>`<tr><td>${d.label}</td>${d.days.map((v,j)=>`<td><button class="dy ${v===true?'ok':v==='ko'?'ko':j>n?'fu':''}" ${j>n?'disabled':''} data-a="day:${i}:${j}">${v===true?'✓':v==='ko'?'✕':''}</button></td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="c"><h2>Weeklies</h2>${(w.weeklies||[]).map(x=>`<div class="li" style="display:block"><div class="row sp"><span>${x.label}</span><span class="sub">${x.current||0} / ${x.objective}</span></div>${bar((x.current||0)/(x.objective||1),C.q)}</div>`).join('')||'<p class="sub">Aucune weekly.</p>'}</div>
+ <div class="c"><h2>XP cumulée par semaine</h2>${line(cum,C.q)}</div>
+ <div class="c"><h2>Boss & objectifs mensuels</h2>${[...(D.q.boss||[]),...(D.q.monthly||[])].map(b=>`<div class="li"><span>${b.status==='accompli'?'🏆':'⚔️'} ${b.label}</span><span class="sub">${b.xp||0} XP</span></div>`).join('')||'<p class="sub">Aucun.</p>'}</div></div>`}
+function V_t(){const t=TS();if(!t)return nod('Entraînement');const lim=rg>=999?'0':iso(new Date(Date.now()-rg*864e5)),A=t.A.filter(a=>a.date>lim),
+ Z=['pecs','dos','epaules','biceps','triceps','abdos','quadris','ischios','mollets'],zs=Z.map(z=>sum(A.map(a=>(a.zones||{})[z]||0))),zm=Math.max(1,...zs),wk={};
+ A.forEach(a=>{const k=a.weekId||a.date.slice(0,7);wk[k]=(wk[k]||0)+(a.volume||0)});const wb=Object.keys(wk).slice(-12).map(k=>({l:k.slice(-3),v:[wk[k]],t:[nf(wk[k])+' kg']}));
+ const pr={};t.A.forEach(a=>(a.detail||[]).forEach(d=>{if(/traction|pompe|dip|gainage|crunch|relevé/i.test(d.name))return;(d.sets||[]).forEach(s=>{const w=+s.w,r=+s.r;if(w>1&&r>0&&r<=12){const e=w*(1+r/30);if(!pr[d.name]||e>pr[d.name].e)pr[d.name]={e,w,r}}})}));
+ const top=Object.entries(pr).sort((a,b)=>b[1].e-a[1].e).slice(0,6);
+ return `<div class="row" style="margin-bottom:12px">${[30,90,999].map(x=>`<button class="btn" style="${rg===x?'color:#fff;border-color:'+C.t:''}" data-a="rg:${x}">${x===999?'Tout':x+' jours'}</button>`).join('')}</div>
+ <div class="g"><div class="c"><h2 style="color:${C.t}">Niveau</h2><div class="row sp"><div class="big">${t.L.l}</div>${rk(t.L.r)}</div>${bar(t.L.p,C.t)}<div class="sub">${nf(t.xp)} XP</div></div>
+ <div class="c"><h2>Période</h2><div class="k"><div>Séances<b>${A.length}</b></div><div>Volume<b>${nf(sum(A.map(a=>a.volume||0))/1000)} t</b></div><div>Séries<b>${nf(sum(A.map(a=>a.sets||0)))}</b></div>${t.kg?`<div>Poids<b>${t.kg} kg</b></div>`:''}</div></div></div>
+ <div class="g g2" style="margin-top:14px"><div class="c"><h2>Volume par semaine</h2>${bars(wb,[C.t])}</div><div class="c"><h2>Zones travaillées</h2>${radar(['Pecs','Dos','Épaules','Biceps','Triceps','Abdos','Quadris','Ischios','Mollets'],zs.map(x=>x/zm),C.t)}</div>
+ <div class="c"><h2>Régularité</h2>${heat(t.A)}</div><div class="c"><h2>Records estimés (1RM Epley)</h2>${top.map(([n,p])=>`<div class="li"><span>${n}</span><b>${p.w} kg × ${p.r} <span class="sub">≈ ${Math.round(p.e)} kg</span></b></div>`).join('')||'<p class="sub">Pas encore de séries lourdes.</p>'}</div>
+ <div class="c" style="grid-column:1/-1"><h2>Dernières séances</h2>${t.A.slice(-6).reverse().map(a=>`<div class="li"><span>${a.date} · ${a.name}</span><span class="sub">${a.durationMin||'?'} min · ${a.sets||0} séries · ${nf(a.volume||0)} kg · <b style="color:var(--gold)">${a.xp||0} XP</b></span></div>`).join('')}</div></div>`}
+function V_f(){const f=FS();if(!f)return nod('Finance');const k=mk(mi),a=FA(k),pr=FA(mk(mi-1)),d=(x,y)=>y?Math.round((x-y)/y*100):0;
+ let acc=0,seg=Object.keys(GR).map(g=>{const v=a[g],p=a.revenu?v/a.revenu:0,s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${GR[g][1]}" stroke-width="16" stroke-dasharray="${p*289} 289" stroke-dashoffset="${-acc*289}" transform="rotate(-90 60 60)"><title>${GR[g][0]} : ${eur(v)}</title></circle>`;acc+=p;return s}).join('');
+ const top=Object.entries(a.cat).sort((x,y)=>y[1]-x[1]).slice(0,6),b=[5,4,3,2,1,0].map(i=>{const m=FA(mk(mi-i));return{l:MO[+mk(mi-i).slice(5)-1],v:[m.revenu,m.dep,m.epargne],t:[eur(m.revenu),eur(m.dep),eur(m.epargne)]}});
+ return `<div class="row sp" style="margin-bottom:12px"><button class="btn" data-a="mo:-1">◀</button><b style="font:700 16px var(--fh)">${MO[+k.slice(5)-1]} ${k.slice(0,4)}</b><button class="btn" data-a="mo:1">▶</button></div>
+ <div class="g"><div class="c"><h2 style="color:${C.f}">Bilan du mois</h2><div class="k"><div>Revenus<b class="up">${eur(a.revenu)}</b></div><div>Dépenses<b>${eur(a.dep)}</b></div><div>Épargne<b>${eur(a.epargne)}</b></div><div>Solde<b class="${a.solde>=0?'up':'dn'}">${eur(a.solde)}</b></div></div><p class="sub">Capacité d’épargne : <b>${Math.round(a.taux*100)} %</b> ${pr.revenu?`(${d(a.dep,pr.dep)>0?'+':''}${d(a.dep,pr.dep)} % de dépenses vs mois préc.)`:''}</p>${bar(a.taux/.2,C.f)}</div>
+ <div class="c"><h2>Patrimoine net</h2><div class="big">${eur(f.net)}</div><div class="sub">Actifs − dettes (onglet patrimoine de l’app)</div></div></div>
+ <div class="g g2" style="margin-top:14px"><div class="c"><h2>Répartition des revenus</h2><div class="row"><svg viewBox="0 0 120 120" width="150">${seg}</svg><div>${Object.keys(GR).map(g=>`<div class="sub"><span style="color:${GR[g][1]}">●</span> ${GR[g][0]} ${a.revenu?Math.round(a[g]/a.revenu*100):0} %</div>`).join('')}</div></div></div>
+ <div class="c"><h2>Tendance · 6 mois</h2>${bars(b,['#20D9A6','#FF5D7E','#2DD4F5'])}</div>
+ <div class="c"><h2>Top catégories</h2>${top.map(([n,v])=>`<div class="li"><span>${n}</span><b>${eur(v)}</b></div>`).join('')||'<p class="sub">Aucune dépense ce mois-ci.</p>'}</div></div>`}
+function V_d(){const E=x=>D[x]?`<span class="up">● chargé (${{app:'lu depuis l’app',hub:'copie du Hub'}[src[x]]||'démo'})</span>`:'<span class="dn">○ absent</span>';
+ return `<div class="g"><div class="c" style="grid-column:1/-1"><h2>Sources de données</h2><div class="li"><span>Quêtes</span>${E('q')}</div><div class="li"><span>Entraînement</span>${E('t')}</div><div class="li"><span>Finance</span>${E('f')}</div>
+ <p class="sub">Si ce fichier est ouvert depuis le même site/dossier que tes 3 apps, il lit leurs données automatiquement. Sinon, exporte la sauvegarde JSON de chaque app et dépose-la ici (les 3 d’un coup, la détection est automatique).</p>
+ <div class="drop" id="dz">Glisse tes fichiers JSON ici ou <label style="color:var(--f);cursor:pointer;text-decoration:underline">parcourir<input type="file" id="fi" accept=".json,application/json" multiple hidden></label></div></div></div>`}
+function nod(n){return `<div class="c">Aucune donnée <b>${n}</b> chargée. Va dans l’onglet <b>Données</b> pour importer ta sauvegarde.</div>`}
+/* ---------- moteur ---------- */
+const TABS=[['o','Vue d’ensemble'],['q','Quêtes'],['t','Entraînement'],['f','Finance'],['d','Données']];
+function draw(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="tab:${k}">${l}</button>`).join('');
+ const c=$('#v');c.innerHTML={o:V_o,q:V_q,t:V_t,f:V_f,d:V_d}[tab]();
+ c.querySelectorAll('.cu').forEach(e=>{const v=+e.dataset.v,s=e.textContent;if(!isFinite(v)||/Niv/.test(s))return;let t0=null;const st=ts=>{t0=t0||ts;const p=Math.min(1,(ts-t0)/900);e.textContent=eur(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st);else e.textContent=s};requestAnimationFrame(st)});
+ const fi=$('#fi'),dz=$('#dz');if(fi){fi.onchange=()=>imp(fi.files);dz.ondragover=e=>{e.preventDefault();dz.classList.add('h')};dz.ondragleave=()=>dz.classList.remove('h');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('h');imp(e.dataTransfer.files)}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,x,y]=b.dataset.a.split(':');
+ if(a==='tab'){tab=x;scrollTo({top:0,behavior:'smooth'})}else if(a==='mo')mi=Math.min(0,mi+ +x);else if(a==='rg')rg=+x;else if(a==='quote')qi++;
+ else if(a==='day'){const d=D.q.week.dailies[+x],v=d.days[+y];d.days[+y]=v===true?false:true;save('q');if(v!==true)toast('+'+(d.xp||0)+' XP · bien joué 🔥')}
+ draw()});
+load();draw();
+</script></body></html>
