@@ -1,86 +1,42 @@
 # Hunter Academy — Vente IT B2B
 
-Dashboard d'apprentissage du métier de **commercial IT B2B**, en **un seul fichier
-HTML**. Aucune dépendance externe hors la police Google Fonts (l'app fonctionne
-même hors ligne, la police retombe alors sur celle du système). Cible : Corentin,
-ADV Compufirst by Xefi — devenir excellent, du produit jusqu'à la posture de vente.
+Tableau de bord d'apprentissage de la vente informatique B2B, en une seule page HTML : pas de build, pas de dépendance, pas de serveur. Seules les polices viennent de Google Fonts ; hors ligne, la page utilise les polices du système.
 
 ## Contenu
 
-**6 domaines · 25 modules · 181 cartes · ~4 580 XP**
+4 domaines · 12 modules · 86 cartes · 2 420 XP
 
-| Domaine | Modules |
-|---|---|
-| **Vente IT** | Les 4 leviers · Méthode SPIN · Matrice cross-sell · Le devis complet (cas PME) · Financement & leasing |
-| **Posture & Vente pure** | Découverte & écoute active · SONCAS · CAP · Objections (CRAC) · Conclure · Prospection & RDV · Négociation · Mental & posture |
-| **Données & Logiciel** | Licences (CAL) · RAID · Sauvegarde 3-2-1 · Virtualisation · Le récurrent (M365, cloud) |
-| **Matériel & Infra** | Réseau · Serveurs · PC & CPU client · PCIe · WiFi |
-| **Énergie** | Onduleurs (dimensionnement) |
-| **Métier & ADV** | Le métier d'ADV (devis → commande → facturation, litiges, SAV) |
+- **Tableau** : rang D → B → A → S, XP par domaine, prochain module conseillé.
+- **Modules** : cartes question / réponse avec recherche, « acquise » et « à revoir ».
+- **Révision** : tirage des cartes par domaine ou « à revoir ».
+- **Calculs** : capacité utile RAID, dimensionnement onduleur, autonomie batterie (fourchette Peukert −15 à −25 %).
+- **Fil rouge** : checklist onduleur, les 4 phrases et les 3 questions clés.
+- **Réserves** : ce qu'on n'affirme jamais à un client sans vérification, et les points relevés dans le contenu source.
 
-- **Drill** — révision espacée (boîtes de Leitner) : l'XP tombe quand une carte
-  est acquise sans réfléchir, puis elle revient au bon moment.
-- **Terrain** — le fil rouge (chaîne de protection serveur), les 4 phrases et
-  les 3 questions qui font la crédibilité, les checklists de découverte, les
-  réserves permanentes.
-- **Outils** — calculateurs RAID · onduleur (7 étapes, effet Peukert) · coût de
-  la remise · achat vs leasing · décodeur de référence (ProLiant / Dell / Lenovo
-  / Xeon / EPYC) · constructeur de devis anti-oubli.
-- **Rapports** — indicateurs personnels : délai de devis (< 24 h), taux de
-  transformation, panier moyen.
+Rangs : B à 20 %, A à 50 %, S à 80 % du total, soit 484, 1 210 et 1 936 XP sur 2 420.
+Le total vient de : 2 200 (cartes) + 60 (checklist onduleur) + 4 × 40 (phrases).
 
-Progression XP / rangs **D → B → A → S**. Les seuils se recalculent tout seuls
-au prorata du contenu : ajouter des cartes ne dérègle pas la courbe.
-
-## Étiquetage de fiabilité
-
-Chaque affirmation porte son niveau de confiance, pour ne jamais avancer un
-chiffre non vérifié à un client :
-
-- 🟢 **Sourcé** — normes IEEE/IETF, doc Microsoft/Intel/HPE/Eaton, concepts
-  documentés (BATNA, biais d'ancrage).
-- 🟡 **Consensus de praticien** — méthodes de vente reconnues (SONCAS, CAP, CRAC),
-  usages de terrain.
-- 🟠 **Analyse raisonnée** — raisonnements, pas des études.
-- 🔴 **Revendiqué, non vérifiable** — formules attribuées, à présenter comme telles.
+Chaque carte porte une pastille qui indique la nature de l'information : sourcé, pratique de terrain, analyse, ou à revérifier.
 
 ## Données
 
-Tout est stocké **dans le navigateur** (`localStorage`, clé `sl_academy_v1`).
-Rien ne part sur le réseau. Export / import JSON + réinitialisation dans l'onglet
-*Rapports*.
+La progression est enregistrée dans le navigateur (`localStorage`, clé `hunter-academy-v1`).
+Pour la transférer sur un autre appareil, ouvrir l'onglet Réserves, cliquer « Copier ma progression », puis coller la sauvegarde sur l'autre appareil et cliquer « Restaurer ».
 
-⚠️ Vider les données du site efface la progression. Exporter avant de changer de
-machine ou de navigateur.
+Chaque onglet a son propre lien : `#dash`, `#mods`, `#rev`, `#calc`, `#fil`, `#res`.
 
-## Déploiement (GitHub Pages)
+## Mise en ligne (GitHub Pages)
 
-Déposer le contenu de ce dossier **à la racine** du dépôt, puis :
-*Settings → Pages → Source: Deploy from a branch → main / (root)*.
+1. Envoyer tous les fichiers à la racine du dépôt.
+2. Settings → Pages → Deploy from a branch → `main` / `(root)`.
+3. Adresse : `https://corentinhakkar-lab.github.io/Hunter-academy/`.
 
-```
-index.html                 l'application
-manifest.webmanifest       mode application (PWA)
-icon-180.png               écran d'accueil iPhone
-icon-192.png  icon-512.png icônes Android / PWA
-icon-512-maskable.png      icône Android adaptative (zone de sécurité)
-favicon-32.png             onglet du navigateur
-.nojekyll                  désactive Jekyll sur GitHub Pages
-```
+## Fichiers
 
-### Ajouter à l'écran d'accueil de l'iPhone
-
-Ouvrir l'URL dans **Safari** (obligatoire — Chrome iOS ne sait pas le faire),
-puis *Partager → Sur l'écran d'accueil*. L'icône est un **anneau de progression
-orange ouvert en bas surmonté d'un double chevron « rank up »**, sur fond
-brun-noir chaud. L'app s'ouvre alors en plein écran, sans barre de navigation.
-
-## Notes techniques
-
-- Les icônes sont générées par script (`System.Drawing` / GDI+, dégradé et arc
-  dessinés vectoriellement puis cuits dans le PNG) : rendu identique partout,
-  aucune dépendance à la police ou au thème du téléphone.
-- Le fichier `Hunter Academy.html` à la racine du dossier de travail est la copie
-  portable (identique à `index.html`, sans les fichiers externes).
-- Source du contenu : `hunter_academy_contenu.md` (v1.0, 17/07/2026), enrichie
-  ensuite (vente pure, WiFi, EPYC, récurrent, financement, métier ADV).
+| Fichier | Rôle |
+|---|---|
+| `index.html` | L'application |
+| `manifest.webmanifest` | Installation sur l'écran d'accueil |
+| `sw.js` | Fonctionnement hors ligne (réseau d'abord, cache en secours) |
+| `icon-*.png`, `favicon-32.png` | Icônes |
+| `.nojekyll` | Désactive Jekyll sur GitHub Pages |

@@ -1,14 +1,14 @@
 {
   "name": "Hunter Academy — Vente IT B2B",
-  "short_name": "ACADEMY",
-  "description": "Dashboard d'apprentissage du métier de commercial IT B2B : 25 modules, 181 cartes en répétition espacée, méthodes de vente (SONCAS, CAP, CRAC), calculateurs terrain (RAID, onduleur, remise, leasing) et indicateurs personnels.",
+  "short_name": "Academy",
+  "description": "Tableau de bord d'apprentissage de la vente informatique B2B : 12 modules en 4 domaines, 86 cartes de révision, calculateurs RAID et onduleur.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#14100d",
-  "theme_color": "#14100d",
+  "background_color": "#0B0906",
+  "theme_color": "#0B0906",
   "categories": ["education", "productivity", "business"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
